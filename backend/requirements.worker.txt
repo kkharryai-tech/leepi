@@ -1,0 +1,69 @@
+# Celery Worker — Full enrichment pipeline + maintenance + classification
+# ~1.4GB image (was ~1.2GB Phase 2 only, vs ~5GB for full requirements.txt)
+
+# Celery + broker
+celery>=5.3.0
+redis>=5.0.0
+
+# Async PostgreSQL (retention + purge tasks use asyncpg directly)
+asyncpg>=0.29.0
+
+# Async file I/O (text_processor.py import chain triggered by enrichment)
+aiofiles==24.1.0
+
+# Config + logging
+pydantic>=2.0.0
+pydantic-settings>=2.7.0
+structlog>=24.1.0
+
+# SQLAlchemy + psycopg2 (app.platform.__init__ imports database module at package load)
+# [asyncio] extra pulls greenlet, which sqlalchemy.ext.asyncio imports at module
+# load. Bare sqlalchemy no longer installs it, so the worker crashed on boot.
+sqlalchemy[asyncio]>=2.0.0
+psycopg2-binary>=2.9.9
+
+# Storage (R2 cleanup in purge task — lazy import, graceful fallback)
+boto3>=1.34.0
+
+# Vector store (Qdrant vector cleanup in purge task — lazy import, graceful fallback)
+qdrant-client>=1.7.0
+
+# Graph DB (Neo4j entity cleanup in purge task — lazy import, graceful skip if not configured)
+neo4j>=5.0.0
+
+# FastFit classification (document classification on Celery worker)
+fast-fit>=1.2.0
+sentence-transformers>=2.2.0
+torch>=2.0.0
+transformers>=4.40.0,<4.50.0
+datasets>=1.8.0
+numpy>=1.24.0,<2.0.0
+safetensors>=0.4.0
+
+# NER + YAKE enrichment pipeline (full enrichment on Celery worker)
+spacy>=3.7.0
+yake>=0.4.8
+
+# KG entity resolution (fuzzy + embedding matching)
+rapidfuzz>=3.0.0
+cachetools>=5.0.0
+openai>=1.0.0
+httpx>=0.27.0
+
+# Transitive deps needed by enrichment import chains
+# pipeline.py → extractors/__init__.py → llm_extractor → openai_provider → tenacity
+tenacity>=8.0.0
+# knowledge_graph/dependencies.py has module-level `from fastapi import Depends`
+fastapi>=0.100.0
+starlette>=0.27.0
+# auth/__init__.py → router.py → rate_limiter.py → slowapi (via KG dependencies.py import chain)
+slowapi>=0.1.9
+# auth models → pydantic EmailStr → email-validator (via KG dependencies.py → auth import chain)
+email-validator>=2.0.0
+# auth/utils.py → jwt + passlib (via KG dependencies.py → auth import chain)
+PyJWT>=2.8.0
+passlib[bcrypt]>=1.7.4
+bcrypt==3.2.2
+
+# Stdlib extensions used by settings/logging
+python-dotenv==1.0.1

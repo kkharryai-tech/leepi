@@ -1,0 +1,55 @@
+{
+  "name": "lab_interpreter",
+  "vertical": "healthcare",
+  "description": "Interpret lab results with reference ranges and clinical significance",
+  "steps": [
+    {
+      "agent": "extractor",
+      "name": "extract_lab_values",
+      "config": {
+        "schema": "lab_values"
+      },
+      "transitions": [
+        {
+          "default": "match_reference_ranges"
+        }
+      ]
+    },
+    {
+      "agent": "cross_referencer",
+      "name": "match_reference_ranges",
+      "config": {
+        "pack_name": "icd10",
+        "entity_key": "extracted_entities.lab_tests",
+        "entity_field": "test_name"
+      },
+      "transitions": [
+        {
+          "default": "generate_interpretation"
+        }
+      ]
+    },
+    {
+      "agent": "generator",
+      "name": "generate_interpretation",
+      "config": {
+        "template": "lab_interpretation",
+        "format": "structured_json",
+        "section_blueprint": [
+          {"type": "header", "source": "llm", "title": "Lab Interpretation Summary"},
+          {"type": "key_value", "source": "extract_lab_values", "title": "Specimen Info", "fields": ["patient_id", "collection_date"]},
+          {"type": "table", "source": "extract_lab_values.lab_results", "title": "Lab Results"},
+          {"type": "metric", "source": "llm", "title": "Abnormal Results Count", "label": "Abnormal Values"},
+          {"type": "alert", "source": "llm", "title": "Critical Values"},
+          {"type": "text", "source": "llm", "title": "Clinical Interpretation"},
+          {"type": "chart_bar", "source": "llm", "title": "Results Overview"},
+          {"type": "checklist", "source": "llm", "title": "Recommended Actions"}
+        ]
+      }
+    }
+  ],
+  "reference_packs": [
+    "icd10"
+  ],
+  "output_schema": "lab_interpretation"
+}

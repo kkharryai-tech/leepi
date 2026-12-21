@@ -1,0 +1,2436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Faithfulness 8-Way Prompt Comparison</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Inter', -apple-system, sans-serif; background: #f8f9fa; color: #1a1a2e; padding: 24px; }
+  h1 { font-size: 22px; margin-bottom: 4px; }
+  .meta { color: #666; font-size: 13px; margin-bottom: 24px; }
+  .leaderboard { background: white; border-radius: 12px; padding: 20px; margin-bottom: 24px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+  .leaderboard table { width: 100%; border-collapse: collapse; }
+  .leaderboard th { text-align: left; padding: 8px 12px; border-bottom: 2px solid #e0e0e0; font-size: 13px; color: #666; }
+  .leaderboard td { padding: 8px 12px; border-bottom: 1px solid #f0f0f0; font-size: 14px; }
+  .leaderboard tr:first-child td { font-weight: 700; background: #f0fdf4; }
+  .bar { display: inline-block; height: 14px; border-radius: 3px; vertical-align: middle; }
+  .bar-green { background: #22c55e; }
+  .bar-yellow { background: #eab308; }
+  .bar-red { background: #ef4444; }
+  .sample-card { background: white; border-radius: 12px; margin-bottom: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); overflow: hidden; }
+  .sample-header { padding: 12px 16px; background: #f8f9fa; border-bottom: 1px solid #e0e0e0; display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
+  .sample-header .q { font-weight: 600; font-size: 14px; flex: 1; }
+  .sample-header .num { color: #999; font-size: 12px; margin-right: 12px; min-width: 30px; }
+  .sample-header .scores-preview { font-size: 12px; color: #888; margin-left: 12px; white-space: nowrap; }
+  .variant-row { display: grid; grid-template-columns: 160px 55px 1fr; padding: 10px 16px; border-bottom: 1px solid #f5f5f5; font-size: 13px; align-items: start; gap: 8px; }
+  .variant-row:hover { background: #fafbfc; }
+  .variant-name { font-weight: 600; color: #444; font-size: 12px; }
+  .variant-score { font-weight: 700; font-variant-numeric: tabular-nums; }
+  .score-1 { color: #16a34a; }
+  .score-high { color: #65a30d; }
+  .score-mid { color: #ca8a04; }
+  .score-low { color: #dc2626; }
+  .score-nan { color: #999; }
+  .variant-answer { color: #333; line-height: 1.6; white-space: pre-wrap; word-break: break-word; }
+  .winner-badge { background: #22c55e; color: white; font-size: 10px; padding: 1px 5px; border-radius: 3px; margin-left: 4px; }
+  .baseline-badge { background: #6366f1; color: white; font-size: 10px; padding: 1px 5px; border-radius: 3px; margin-left: 4px; }
+  .filter-bar { margin-bottom: 16px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .filter-btn { padding: 6px 14px; border-radius: 6px; border: 1px solid #ddd; background: white; cursor: pointer; font-size: 13px; }
+  .filter-btn.active { background: #1a1a2e; color: white; border-color: #1a1a2e; }
+  h2 { font-size: 18px; margin: 24px 0 12px; }
+  .collapsed .variant-row { display: none; }
+</style>
+</head>
+<body>
+
+<h1>Faithfulness 8-Way Prompt Comparison</h1>
+<p class="meta">50 SQuAD samples &bull; 524s &bull; 20260314_102549 &bull; Evaluator: RAGAS Faithfulness (Groq llama-3.3-70b)</p>
+<div class="leaderboard"><h2 style="margin:0 0 12px">Leaderboard</h2><table>
+<tr><th>#</th><th>Variant</th><th>Description</th><th>Faithfulness</th><th>Avg Chars</th><th>Perfect</th><th>NaN</th></tr>
+<tr><td>1</td><td><b>G_vectara</b></td><td>Vectara: minimal 'do not infer', temp=0.7</td><td>94.6% <span class="bar bar-green" style="width:189px"></span></td><td>108</td><td>46/50</td><td>0</td></tr>
+<tr><td>2</td><td><b>D_princeton</b></td><td>Princeton ALCE: per-sentence cite, min subset, temp=0.7</td><td>93.7% <span class="bar bar-green" style="width:187px"></span></td><td>123</td><td>46/50</td><td>0</td></tr>
+<tr><td>3</td><td><b>H_combined</b></td><td>Combined best: all top techniques merged, temp=0.3</td><td>93.4% <span class="bar bar-green" style="width:186px"></span></td><td>137</td><td>43/50</td><td>0</td></tr>
+<tr><td>4</td><td><b>E_llamaindx</b></td><td>LlamaIndex: 'not prior knowledge' double ban, temp=0.7</td><td>93.1% <span class="bar bar-green" style="width:186px"></span></td><td>155</td><td>44/50</td><td>0</td></tr>
+<tr><td>5</td><td><b>F_microsoft</b></td><td>Microsoft Azure: 3 rules + don't change facts, temp=0.7</td><td>93.1% <span class="bar bar-green" style="width:186px"></span></td><td>111</td><td>44/50</td><td>0</td></tr>
+<tr><td>6</td><td><b>A_baseline</b></td><td>Current production prompt, temp=0.7</td><td>89.4% <span class="bar bar-yellow" style="width:178px"></span></td><td>282</td><td>37/49</td><td>1</td></tr>
+<tr><td>7</td><td><b>B_antimerge</b></td><td>Anti-merge prompt + chunk separators, temp=0.7</td><td>87.7% <span class="bar bar-red" style="width:175px"></span></td><td>242</td><td>35/50</td><td>0</td></tr>
+<tr><td>8</td><td><b>C_anti+low_t</b></td><td>Anti-merge prompt + chunk separators, temp=0.1</td><td>85.1% <span class="bar bar-red" style="width:170px"></span></td><td>226</td><td>35/50</td><td>0</td></tr>
+</table></div>
+<h2>Per-Sample Comparison</h2>
+<div class="filter-bar">
+<button class="filter-btn active" onclick="filterSamples('all', this)">All (50)</button>
+<button class="filter-btn" onclick="filterSamples('disagree', this)">Disagree (27)</button>
+<button class="filter-btn" onclick="filterSamples('low', this)">Low &lt;0.7 (22)</button>
+</div>
+<div class="sample-card" data-tags="disagree low">
+<div class="sample-header" onclick="this.parentElement.classList.toggle('collapsed')">
+<span class="num">#1</span>
+<span class="q">While competition between workers drives down wages for jobs with a high supply of worker, whose competition drives wages up for the inverse?</span>
+<span class="scores-preview">1.00 / 1.00 / 1.00 ...</span>
+</div>
+<div class="variant-row">
+<div class="variant-name">G_vectara<span class="winner-badge">BEST</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Competition between employers drives wages up for jobs with a low supply of workers and high demand [3].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">D_princeton</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Competition between employers drives wages up for jobs with low supply and high demand [1], [3].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">H_combined</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Competition between employers for employees drives wages up for jobs with a low supply of workers and high demand [3].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">E_llamaindx</div>
+<div class="variant-score score-mid">0.50</div>
+<div class="variant-answer">Competition between employers for employees drives wages up for jobs with a low supply of workers and a high demand [3].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">F_microsoft</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Competition between employers for employees drives up the wage for jobs with low supply and high demand [3].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">A_baseline<span class="baseline-badge">CURRENT</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Competition between employers drives wages up for jobs with a low supply of workers and high demand [3]. This is the inverse scenario where few workers are available, but many employers need them, resulting in employers competing for employees, which in turn drives up the wage [3]. According to the analysis [1][2], competition between workers drives down wages, but when the situation is reversed, it is the competition between employers that has the opposite effect [3].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">B_antimerge</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">For jobs with a low supply of workers but a high demand, it is the competition between employers for employees that drives wages up [3]. This is in contrast to jobs with a high supply of workers, where competition between workers drives down wages [1][2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">C_anti+low_t</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">For jobs with a low supply of workers but a high demand, it is the competition between employers for employees that drives wages up [3]. This is the inverse scenario of jobs with a high supply of workers and low demand, where competition between workers drives down wages [1][2].</div>
+</div>
+</div>
+<div class="sample-card" data-tags="">
+<div class="sample-header" onclick="this.parentElement.classList.toggle('collapsed')">
+<span class="num">#2</span>
+<span class="q">What is considered as a potential advantage for wealth for some Americans?</span>
+<span class="scores-preview">1.00 / 1.00 / 1.00 ...</span>
+</div>
+<div class="variant-row">
+<div class="variant-name">G_vectara<span class="winner-badge">BEST</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Inherited wealth is considered a potential advantage for some Americans, as it may have given them a "substantial head start" [1]. Additionally, growing up in "substantial privilege" is also seen as an advantage, with over 60 percent of the Forbes richest 400 Americans having done so [1], [3].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">D_princeton</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Inherited wealth is considered a potential advantage for some Americans, as it may have provided them with a "substantial head start" [1], with over 60 percent of the Forbes richest 400 Americans having "grown up in substantial privilege" [1], [3].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">H_combined</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Inherited wealth is considered as a potential advantage for wealth for some Americans, as it may have given them a "substantial head start" [1]. Additionally, growing up in "substantial privilege" is also seen as an advantage, with "over 60 percent" of the Forbes richest 400 Americans having done so [1], [3].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">E_llamaindx</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Inherited wealth is considered as a potential advantage for wealth for some Americans, as it may have provided them with a "substantial head start" [1]. Additionally, growing up in "substantial privilege" is also seen as a factor that may contribute to wealth [1], [3].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">F_microsoft</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Inherited wealth is considered a potential advantage for some Americans, as it may have given many who became rich a "substantial head start" [1]. Additionally, growing up in "substantial privilege" is also seen as an advantage, with "over 60 percent" of the Forbes richest 400 Americans having done so [1], [3].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">A_baseline<span class="baseline-badge">CURRENT</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Inherited wealth is considered a potential advantage for wealth for some Americans, as it provides a "substantial head start" [1]. This is supported by the fact that over 60 percent of the Forbes richest 400 Americans "grew up in substantial privilege" [1], [3]. Additionally, the theory that those who already hold wealth have the means to invest in new sources of creating wealth, thus accumulating more wealth, also suggests that inherited wealth can be a significant advantage [4], [6].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">B_antimerge</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Inherited wealth is considered a potential advantage for wealth for some Americans, as it may have provided them with a "substantial head start" [1]. Additionally, growing up in "substantial privilege" is also seen as an advantage, with "over 60 percent" of the Forbes richest 400 Americans having had this experience [1], [3].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">C_anti+low_t</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Inherited wealth is considered as a potential advantage for wealth for some Americans, as it may have provided them with a "substantial head start" [1]. Additionally, growing up in "substantial privilege" is also seen as an advantage, with "over 60 percent" of the Forbes richest 400 Americans having had this background [1], [3].</div>
+</div>
+</div>
+<div class="sample-card" data-tags="">
+<div class="sample-header" onclick="this.parentElement.classList.toggle('collapsed')">
+<span class="num">#3</span>
+<span class="q">What does a U.S. census report state that even after other factors there still exists this between earnings of men and women?</span>
+<span class="scores-preview">1.00 / 1.00 / 1.00 ...</span>
+</div>
+<div class="variant-row">
+<div class="variant-name">G_vectara<span class="winner-badge">BEST</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">A U.S. Census's report stated that even after other factors are accounted for, there is still a difference in earnings between women and men [1], [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">D_princeton</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">A U.S. Census's report states that even after other factors are accounted for, there is still a difference in earnings between women and men [1], [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">H_combined</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">A U.S. Census's report stated that in the US, once other factors are accounted for, there is still a difference in earnings between women and men [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">E_llamaindx</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">A U.S. Census's report stated that in the US, once other factors are accounted for, there is still a difference in earnings between women and men [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">F_microsoft</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">A U.S. Census report states that even after other factors are accounted for, there is still a difference in earnings between women and men [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">A_baseline<span class="baseline-badge">CURRENT</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">A U.S. Census's report stated that in the US, once other factors are accounted for, there is still a difference in earnings between women and men [1]. This indicates that even after considering other factors, a gap in earnings persists between men and women, according to the report [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">B_antimerge</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">A U.S. Census's report stated that in the US, once other factors are accounted for, there is still a difference in earnings between women and men [1]. This suggests that even after considering other factors, a gap in earnings persists between men and women, according to the report [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">C_anti+low_t</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">A U.S. Census's report stated that in the US, once other factors are accounted for, there is still a difference in earnings between women and men [1]. This indicates that even after considering other factors, a gap in earnings persists between men and women, according to the report [1].</div>
+</div>
+</div>
+<div class="sample-card" data-tags="disagree low">
+<div class="sample-header" onclick="this.parentElement.classList.toggle('collapsed')">
+<span class="num">#4</span>
+<span class="q">What has a bigger impact on the United States' economy more than trade?</span>
+<span class="scores-preview">1.00 / 1.00 / 0.67 ...</span>
+</div>
+<div class="variant-row">
+<div class="variant-name">G_vectara<span class="winner-badge">BEST</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Technological changes and the decline of organized labor have a bigger impact on the United States' economy than trade [2], [12].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">D_princeton</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Technological changes and other causes, such as the decline of organized labor, have a bigger impact on the United States' economy than trade [2], [4], [11], [12].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">H_combined</div>
+<div class="variant-score score-mid">0.67</div>
+<div class="variant-answer">Technological changes and other causes, such as the decline of organized labor, have a bigger impact on the United States' economy more than trade [2], [12]. Additionally, technological innovation is considered a more significant cause of inequality than trade [4], [11], [15].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">E_llamaindx</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Technological innovation [4], [11], [15] and the decline of organized labor [12] have a bigger impact on the United States' economy than trade. Additionally, other industrialized nations that experienced technological changes and globalization did not see steep surges in inequality, suggesting that factors unique to the United States, such as its policies, have played a more significant role in expanding the income gap [2], [18].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">F_microsoft</div>
+<div class="variant-score score-mid">0.75</div>
+<div class="variant-answer">Technological innovation [4], [11], [15] and the decline of organized labor [12] have a bigger impact on the United States' economy than trade. Additionally, other causes [4], [11], [15] and intensive Anglo-American liberal policies [6], [17] also have a more significant role.</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">A_baseline<span class="baseline-badge">CURRENT</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">According to the context, technological innovation has a bigger impact on the United States' economy than trade [4], [11], [15]. Additionally, the decline of organized labor in the United States has also played a significant role [12], and other causes have contributed more to the rising inequality than trade [2], [18]. Specifically, Lawrence Katz estimates that trade has only accounted for 5-15% of rising income inequality [10], [14]. Therefore, it can be concluded that technological innovation</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">B_antimerge</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">According to [2] and [18], the United States' own policies have played a more significant role in expanding the income gap than technological changes and globalization, which were also experienced by other industrialized nations that didn't experience steep surges in inequality. Additionally, [12] asserts that the decline of organized labor in the United States has played a more significant role. Furthermore, [4], [11], and [15] suggest that technological innovation has a more significant impact</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">C_anti+low_t</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">According to [2] and [18], the United States' domestic policies have played a more significant role in expanding the income gap than technological changes and globalization, which were also experienced by other industrialized nations that didn't experience steep surges in inequality. Additionally, [12] suggests that the decline of organized labor in the United States has played a more significant role. Furthermore, [4], [7], [11], and [15] mention that technological innovation is a cause of econ</div>
+</div>
+</div>
+<div class="sample-card" data-tags="disagree low">
+<div class="sample-header" onclick="this.parentElement.classList.toggle('collapsed')">
+<span class="num">#5</span>
+<span class="q">What country has low income inequality and high presence of unions?</span>
+<span class="scores-preview">1.00 / 1.00 / 1.00 ...</span>
+</div>
+<div class="variant-row">
+<div class="variant-name">G_vectara<span class="winner-badge">BEST</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Scandinavian countries have low levels of inequality and high rates of unionization [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">D_princeton</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Countries in Scandinavia have low levels of income inequality and high rates of unionization [1], [21].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">H_combined</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Scandinavian countries have low levels of inequality and high rates of unionization [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">E_llamaindx</div>
+<div class="variant-score score-mid">0.67</div>
+<div class="variant-answer">According to [1], nations with high rates of unionization, particularly in Scandinavia, have very low levels of inequality. Therefore, a country with low income inequality and high presence of unions is likely to be a Scandinavian country, such as Finland, as also mentioned in [5] and [14].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">F_microsoft</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Countries in Scandinavia have low levels of inequality and high rates of unionization [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">A_baseline<span class="baseline-badge">CURRENT</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">According to the context, countries in Scandinavia have low levels of income inequality and high rates of unionization [1]. Specifically, Finland is mentioned as a country with high levels of equality [5], [14], and [15]. Japan is also mentioned as a country with high levels of equality [5], [9], and [14]. However, it is Scandinavia that is explicitly associated with both low income inequality and high presence of unions [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">B_antimerge</div>
+<div class="variant-score score-high">0.83</div>
+<div class="variant-answer">According to [1], nations with high rates of unionization, particularly in Scandinavia, have very low levels of inequality. Additionally, [5], [9], and [14] mention Finland and other countries/states with high levels of equality, implying low income inequality. However, only Scandinavia is explicitly mentioned as having low income inequality and high union presence in [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">C_anti+low_t</div>
+<div class="variant-score score-mid">0.62</div>
+<div class="variant-answer">According to [1], nations with high rates of unionization, particularly in Scandinavia, have very low levels of inequality. Although [1] does not specify a particular country, it implies that countries in Scandinavia, such as Norway, Sweden, or Denmark, may have low income inequality and a high presence of unions. However, without more specific information, it is not possible to identify a single country. [5], [9], [14] also mention countries like Japan and Finland as having high levels of equal</div>
+</div>
+</div>
+<div class="sample-card" data-tags="disagree">
+<div class="sample-header" onclick="this.parentElement.classList.toggle('collapsed')">
+<span class="num">#6</span>
+<span class="q">What system has an impact on income inequality?</span>
+<span class="scores-preview">1.00 / 1.00 / 0.80 ...</span>
+</div>
+<div class="variant-row">
+<div class="variant-name">G_vectara<span class="winner-badge">BEST</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">A market economy [5] and economic liberalism [6] have an impact on income inequality.</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">D_princeton</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">A market economy has an impact on income inequality, as it reflects the productivity gap between highly-paid professions and lower-paid professions [5]. Additionally, economic liberalism and the reduction of business regulation, along with the decline of union membership, can also contribute to income inequality [6].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">H_combined</div>
+<div class="variant-score score-high">0.80</div>
+<div class="variant-answer">A market economy has an impact on income inequality [5]. Additionally, a country's stage of development also affects income inequality, with more developed countries having higher levels of inequality due to the acquisition of more capital [2], [4]. Furthermore, economic liberalism and the reduction of business regulation can also contribute to economic inequality [6].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">E_llamaindx</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">According to [2], social welfare programs, a type of redistribution mechanism, can have an impact on income inequality by moving countries back to lower levels of inequality. Additionally, [6] mentions that the reduction of business regulation and the decline of union membership can contribute to economic inequality, suggesting that economic liberalism can also affect income inequality. Furthermore, [12] notes that competition from poor countries can impact income inequality.</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">F_microsoft</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">A market economy has an impact on income inequality, as it reflects the productivity gap between highly-paid and lower-paid professions [5]. Additionally, economic liberalism and the reduction of business regulation can also contribute to economic inequality [6].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">A_baseline<span class="baseline-badge">CURRENT</span></div>
+<div class="variant-score score-nan">NaN</div>
+<div class="variant-answer">The market economy system has an impact on income inequality [5]. Additionally, economic liberalism and the reduction of business regulation, along with the decline of union membership, are also contributing factors to economic inequality [6]. Furthermore, the process of rent-seeking, which is known to economists, can also lead to income inequality as it brings income not from creation of wealth but from "grabbing a larger share of the wealth that would otherwise have been produced without their</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">B_antimerge</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">According to [6], economic liberalism and the reduction of business regulation, along with the decline of union membership, have an impact on income inequality. Additionally, [5] states that in a market economy, inequality is a reflection of the productivity gap between highly-paid professions and lower-paid professions. Furthermore, [4] suggests that the acquisition of capital during a country's development stage can also introduce inequality, as the owners of this capital have more wealth and </div>
+</div>
+<div class="variant-row">
+<div class="variant-name">C_anti+low_t</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">According to [6], economic liberalism and the reduction of business regulation, along with the decline of union membership, have an impact on income inequality. Additionally, [2] mentions that various possible redistribution mechanisms, such as social welfare programs, can also affect income inequality. Furthermore, [5] states that a market economy can reflect income inequality due to the productivity gap between highly-paid professions and lower-paid professions.</div>
+</div>
+</div>
+<div class="sample-card" data-tags="disagree">
+<div class="sample-header" onclick="this.parentElement.classList.toggle('collapsed')">
+<span class="num">#7</span>
+<span class="q">Who works to get workers higher compensation?</span>
+<span class="scores-preview">1.00 / 1.00 / 1.00 ...</span>
+</div>
+<div class="variant-row">
+<div class="variant-name">G_vectara<span class="winner-badge">BEST</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Professional and labor organizations work to get workers higher compensation through collective bargaining, political influence, or other means [4], [7].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">D_princeton</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Professional and labor organizations work to get workers higher compensation through collective bargaining, political influence, or other means [4], [7].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">H_combined</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Professional and labor organizations work to get workers higher compensation [4], [7]. Members may also receive higher wages through collective bargaining, political influence, or corruption [7].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">E_llamaindx</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Professional and labor organizations [4], [7] work to get workers higher compensation, as they may limit the supply of workers, resulting in higher demand and greater incomes for members, and members may also receive higher wages through collective bargaining, political influence, or corruption [7].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">F_microsoft</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Professional and labor organizations work to get workers higher compensation through collective bargaining, political influence, or corruption [7].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">A_baseline<span class="baseline-badge">CURRENT</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Professional and labor organizations work to get workers higher compensation [4], [7]. They may limit the supply of workers, which results in higher demand and greater incomes for members [4], [7]. Additionally, members may also receive higher wages through collective bargaining, political influence, or corruption [7]. Furthermore, competition amongst employers, particularly for jobs that require highly developed skills or rare abilities, also drives up wages [1], [3].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">B_antimerge</div>
+<div class="variant-score score-high">0.88</div>
+<div class="variant-answer">According to the context, several entities work to get workers higher compensation. Professional and labor organizations may limit the supply of workers, resulting in higher demand and greater incomes for members [4], [7]. Additionally, these organizations may also help members receive higher wages through collective bargaining, political influence, or corruption [7]. Furthermore, competition amongst employers tends to drive up wages due to the nature of the job, since there is a relative shorta</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">C_anti+low_t</div>
+<div class="variant-score score-high">0.89</div>
+<div class="variant-answer">According to the context, several entities work to get workers higher compensation. Professional and labor organizations may limit the supply of workers, resulting in higher demand and greater incomes for members [4], [7]. Additionally, these organizations may also help members receive higher wages through collective bargaining, political influence, or corruption [7]. Furthermore, competition amongst employers tends to drive up wages due to the nature of the job, since there is a relative shorta</div>
+</div>
+</div>
+<div class="sample-card" data-tags="">
+<div class="sample-header" onclick="this.parentElement.classList.toggle('collapsed')">
+<span class="num">#8</span>
+<span class="q">What type of income is the vast majority of the population dependent on?</span>
+<span class="scores-preview">1.00 / 1.00 / 1.00 ...</span>
+</div>
+<div class="variant-row">
+<div class="variant-name">G_vectara<span class="winner-badge">BEST</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The vast majority of the population is dependent on income in the form of a wage or salary [1], [6].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">D_princeton</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The vast majority of the population is dependent on income in the form of a wage or salary [1], [6].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">H_combined</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The vast majority of the population is dependent on income in the form of a wage or salary [1] [6].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">E_llamaindx</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The vast majority of the population is dependent on income in the form of a wage or salary [1], [6].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">F_microsoft</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The vast majority of the population is dependent on income in the form of a wage or salary [1], [6].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">A_baseline<span class="baseline-badge">CURRENT</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The vast majority of the population is dependent on income in the form of a wage or salary [1][6]. This suggests that most people rely on earning a regular income through employment, rather than generating income through other means such as investments or assets.</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">B_antimerge</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The vast majority of the population is dependent on income in the form of a wage or salary [1]. This is also confirmed by another source, which states that most people are dependent on income in the form of a wage or salary [6].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">C_anti+low_t</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The vast majority of the population is dependent on income in the form of a wage or salary [1], [6].</div>
+</div>
+</div>
+<div class="sample-card" data-tags="">
+<div class="sample-header" onclick="this.parentElement.classList.toggle('collapsed')">
+<span class="num">#9</span>
+<span class="q">What do wages work in the same way as for any other good?</span>
+<span class="scores-preview">1.00 / 1.00 / 1.00 ...</span>
+</div>
+<div class="variant-row">
+<div class="variant-name">G_vectara<span class="winner-badge">BEST</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Wages work in the same way as prices for any other good [1], [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">D_princeton</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Wages work in the same way as prices for any other good [1], [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">H_combined</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Wages work in the same way as prices for any other good [1], [2], [5].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">E_llamaindx</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Wages work in the same way as prices for any other good [1], [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">F_microsoft</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Wages work in the same way as prices for any other good [1], [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">A_baseline<span class="baseline-badge">CURRENT</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Wages work in the same way as prices for any other good [1][2]. This means that wages are determined by the market, specifically by the law of supply and demand [2], similar to how prices are determined for other goods. In other words, wages can be considered as a function of the market price of skill [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">B_antimerge</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Wages work in the same way as prices for any other good [1]. This means that wages can be considered as a function of market price of skill [2]. 
+
+In other words, just like prices for other goods, wages are determined by the market forces of supply and demand [2], [3], [5], [6]. 
+
+There is no additional information on what specific aspect of other goods wages work in the same way as, but it is clear that the market forces of supply and demand play a key role in determining wages [1], [2], [3], [</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">C_anti+low_t</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Wages work in the same way as prices for any other good [1][2]. This means that wages can be considered as a function of market price of skill [2].</div>
+</div>
+</div>
+<div class="sample-card" data-tags="">
+<div class="sample-header" onclick="this.parentElement.classList.toggle('collapsed')">
+<span class="num">#10</span>
+<span class="q">What does political pressure push to extend to compensate for stagnating purchasing power?</span>
+<span class="scores-preview">1.00 / 1.00 / 1.00 ...</span>
+</div>
+<div class="variant-row">
+<div class="variant-name">G_vectara<span class="winner-badge">BEST</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Political pressure pushes to extend easier credit, particularly to buy homes, and easier credit in general, to compensate for stagnating purchasing power [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">D_princeton</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Political pressure pushes to extend easier credit, particularly to buy homes, and easier credit in general, to compensate for stagnating and declining purchasing power [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">H_combined</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Political pressure has developed to extend easier credit to the lower and middle income earners, particularly to buy homes, and easier credit in general to keep unemployment rates low, to compensate for stagnating and declining purchasing power [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">E_llamaindx</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Political pressure has developed to extend easier credit, particularly to buy homes, and easier credit in general, to compensate for stagnating and declining purchasing power [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">F_microsoft</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Political pressure pushes to extend easier credit, particularly to buy homes, and easier credit in general, to compensate for stagnating and declining purchasing power [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">A_baseline<span class="baseline-badge">CURRENT</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">According to the context, political pressure pushes to extend easier credit to compensate for stagnating and declining purchasing power, particularly to buy homes, and easier credit in general to keep unemployment rates low [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">B_antimerge</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">According to [1], political pressure has developed to extend easier credit to the lower and middle income earners, particularly to buy homes, and easier credit in general to keep unemployment rates low, in order to compensate for stagnating and declining purchasing power.</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">C_anti+low_t</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">According to [1], political pressure has developed to extend easier credit to the lower and middle income earners, particularly to buy homes, and easier credit in general, to compensate for stagnating and declining purchasing power.</div>
+</div>
+</div>
+<div class="sample-card" data-tags="">
+<div class="sample-header" onclick="this.parentElement.classList.toggle('collapsed')">
+<span class="num">#11</span>
+<span class="q">What may explain why some Americans who've become rich may have had a head start?</span>
+<span class="scores-preview">1.00 / 1.00 / 1.00 ...</span>
+</div>
+<div class="variant-row">
+<div class="variant-name">G_vectara<span class="winner-badge">BEST</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Inherited wealth may help explain why many Americans who have become rich may have had a "substantial head start" [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">D_princeton</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Inherited wealth may help explain why many Americans who have become rich may have had a "substantial head start" [1]. Additionally, over 60 percent of the Forbes richest 400 Americans "grew up in substantial privilege" [1], [3].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">H_combined</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Inherited wealth may help explain why many Americans who have become rich may have had a "substantial head start" [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">E_llamaindx</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Inherited wealth may help explain why many Americans who have become rich may have had a "substantial head start" [1]. Additionally, over 60 percent of the Forbes richest 400 Americans "grew up in substantial privilege" [1], [3], which may also contribute to this head start.</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">F_microsoft</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Inherited wealth may help explain why many Americans who have become rich may have had a "substantial head start" [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">A_baseline<span class="baseline-badge">CURRENT</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Inherited wealth may help explain why many Americans who have become rich may have had a "substantial head start" [1]. This is supported by the fact that, according to the Institute for Policy Studies, "over 60 percent" of the Forbes richest 400 Americans "grew up in substantial privilege" [1][3].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">B_antimerge</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Inherited wealth may help explain why many Americans who have become rich may have had a "substantial head start" [1]. This is further supported by the fact that, according to the Institute for Policy Studies, "over 60 percent" of the Forbes richest 400 Americans "grew up in substantial privilege" [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">C_anti+low_t</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Inherited wealth may help explain why many Americans who have become rich may have had a "substantial head start" [1]. This is further supported by the fact that, according to the Institute for Policy Studies, "over 60 percent" of the Forbes richest 400 Americans "grew up in substantial privilege" [1].</div>
+</div>
+</div>
+<div class="sample-card" data-tags="disagree low">
+<div class="sample-header" onclick="this.parentElement.classList.toggle('collapsed')">
+<span class="num">#12</span>
+<span class="q">Who owns more wealth than the bottom 90 percent of people in the U.S.?</span>
+<span class="scores-preview">1.00 / 1.00 / 1.00 ...</span>
+</div>
+<div class="variant-row">
+<div class="variant-name">G_vectara<span class="winner-badge">BEST</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The richest 1 percent in the United States now own more wealth than the bottom 90 percent [1], [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">D_princeton</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The richest 1 percent in the United States now own more wealth than the bottom 90 percent [1], [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">H_combined</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The richest 1 percent in the United States now own more wealth than the bottom 90 percent [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">E_llamaindx</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The richest 1 percent in the United States now own more wealth than the bottom 90 percent [1], [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">F_microsoft</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The richest 1 percent in the United States now own more wealth than the bottom 90 percent [1], [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">A_baseline<span class="baseline-badge">CURRENT</span></div>
+<div class="variant-score score-mid">0.67</div>
+<div class="variant-answer">The richest 1 percent in the United States now own more wealth than the bottom 90 percent [1][2]. This information is supported by both the New York Times [1] and another source reiterating the same fact [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">B_antimerge</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The richest 1 percent in the United States now own more wealth than the bottom 90 percent [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">C_anti+low_t</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The richest 1 percent in the United States now own more wealth than the bottom 90 percent [1].</div>
+</div>
+</div>
+<div class="sample-card" data-tags="disagree">
+<div class="sample-header" onclick="this.parentElement.classList.toggle('collapsed')">
+<span class="num">#13</span>
+<span class="q">What type of outcomes can even stable markets lead to?</span>
+<span class="scores-preview">1.00 / 1.00 / 1.00 ...</span>
+</div>
+<div class="variant-row">
+<div class="variant-name">G_vectara<span class="winner-badge">BEST</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Stable markets can lead to high levels of inequality and outcomes that are widely viewed as unfair [1], [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">D_princeton</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Even stable markets can lead to high levels of inequality and outcomes that are widely viewed as unfair [1], [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">H_combined</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Even stable markets can lead to high levels of inequality, outcomes that are widely viewed as unfair [1] [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">E_llamaindx</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Even stable markets can lead to high levels of inequality, which are often viewed as unfair outcomes [1], [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">F_microsoft</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Even stable markets can lead to high levels of inequality [1], [2], and outcomes that are widely viewed as unfair [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">A_baseline<span class="baseline-badge">CURRENT</span></div>
+<div class="variant-score score-mid">0.75</div>
+<div class="variant-answer">Even stable markets can lead to high levels of inequality, which are often viewed as unfair outcomes [1][2]. This suggests that market stability does not necessarily translate to equitable or fair outcomes for all participants. According to the sources, stable markets can concentrate wealth, pass environmental costs on to society, and abuse workers and consumers [1], ultimately resulting in high levels of inequality [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">B_antimerge</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Even stable markets can lead to high levels of inequality, and outcomes that are widely viewed as unfair [1], [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">C_anti+low_t</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Even stable markets can lead to high levels of inequality, and outcomes that are widely viewed as unfair [1][2].</div>
+</div>
+</div>
+<div class="sample-card" data-tags="">
+<div class="sample-header" onclick="this.parentElement.classList.toggle('collapsed')">
+<span class="num">#14</span>
+<span class="q">What organization is John Schmitt and Ben Zipperer members of?</span>
+<span class="scores-preview">1.00 / 1.00 / 1.00 ...</span>
+</div>
+<div class="variant-row">
+<div class="variant-name">G_vectara<span class="winner-badge">BEST</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">John Schmitt and Ben Zipperer are members of the CEPR [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">D_princeton</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">John Schmitt and Ben Zipperer are members of the CEPR [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">H_combined</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">John Schmitt and Ben Zipperer are members of the CEPR [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">E_llamaindx</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">John Schmitt and Ben Zipperer are members of the CEPR [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">F_microsoft</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">John Schmitt and Ben Zipperer are members of the CEPR [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">A_baseline<span class="baseline-badge">CURRENT</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">According to the context [1], John Schmitt and Ben Zipperer are members of the CEPR (Center for Economic and Policy Research).</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">B_antimerge</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">John Schmitt and Ben Zipperer are members of the CEPR, according to [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">C_anti+low_t</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">John Schmitt and Ben Zipperer are members of the CEPR [1].</div>
+</div>
+</div>
+<div class="sample-card" data-tags="">
+<div class="sample-header" onclick="this.parentElement.classList.toggle('collapsed')">
+<span class="num">#15</span>
+<span class="q">What college is Jake Rosenfield associated with?</span>
+<span class="scores-preview">1.00 / 1.00 / 1.00 ...</span>
+</div>
+<div class="variant-row">
+<div class="variant-name">G_vectara<span class="winner-badge">BEST</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Jake Rosenfield is associated with the University of Washington [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">D_princeton</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Jake Rosenfield is associated with the University of Washington [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">H_combined</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Jake Rosenfield is associated with the University of Washington [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">E_llamaindx</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Jake Rosenfield is associated with the University of Washington [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">F_microsoft</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Jake Rosenfield is associated with the University of Washington [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">A_baseline<span class="baseline-badge">CURRENT</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Jake Rosenfield is associated with the University of Washington [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">B_antimerge</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Jake Rosenfield is associated with the University of Washington [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">C_anti+low_t</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Jake Rosenfield is associated with the University of Washington [1].</div>
+</div>
+</div>
+<div class="sample-card" data-tags="">
+<div class="sample-header" onclick="this.parentElement.classList.toggle('collapsed')">
+<span class="num">#16</span>
+<span class="q">What is held outside the formal legal ownership registration system in many developing countries?</span>
+<span class="scores-preview">1.00 / 1.00 / 1.00 ...</span>
+</div>
+<div class="variant-row">
+<div class="variant-name">G_vectara<span class="winner-badge">BEST</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Much land and housing is held outside the formal or legal property ownership registration system [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">D_princeton</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Much land and housing is held outside the formal or legal property ownership registration system in many poor and developing countries [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">H_combined</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">In many poor and developing countries, much land and housing is held outside the formal or legal property ownership registration system [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">E_llamaindx</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">In many poor and developing countries, much land and housing is held outside the formal or legal property ownership registration system [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">F_microsoft</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Much land and housing is held outside the formal or legal property ownership registration system [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">A_baseline<span class="baseline-badge">CURRENT</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">In many poor and developing countries, much land and housing is held outside the formal or legal property ownership registration system [1]. This is often due to various reasons such as excessive bureaucratic red tape [2], failures to notarize transaction documents, or having documents notarized but failing to have them recorded with the official agency [3][4].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">B_antimerge</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">In many poor and developing countries, much land and housing is held outside the formal or legal property ownership registration system [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">C_anti+low_t</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">In many poor and developing countries, much land and housing is held outside the formal or legal property ownership registration system [1].</div>
+</div>
+</div>
+<div class="sample-card" data-tags="">
+<div class="sample-header" onclick="this.parentElement.classList.toggle('collapsed')">
+<span class="num">#17</span>
+<span class="q">What did the richest 400 Americans have as children that helped them be successful adults?</span>
+<span class="scores-preview">1.00 / 1.00 / 1.00 ...</span>
+</div>
+<div class="variant-row">
+<div class="variant-name">G_vectara<span class="winner-badge">BEST</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The richest 400 Americans "grew up in substantial privilege" [1], [2], [4], [5], [11], [12]. Inherited wealth may have given them a "substantial head start" [2], [4], [12].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">D_princeton</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The richest 400 Americans "grew up in substantial privilege" [1], [2], [4], [5], [11], [12], which may have given them a "substantial head start" [2], [4], [12] in becoming successful adults.</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">H_combined</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The richest 400 Americans "grew up in substantial privilege" [1], [2], [4], [5], [11], [12], which may have given them a "substantial head start" [2], [4], [12] in becoming successful adults.</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">E_llamaindx</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The richest 400 Americans "grew up in substantial privilege" [1], [2], [4], [5], [11], [12], which may have given them a "substantial head start" [2], [4], [12] in becoming successful adults.</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">F_microsoft</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The richest 400 Americans "grew up in substantial privilege" [1], [2], [4], [5], [11], [12], which may have given them a "substantial head start" [2], [4], [12].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">A_baseline<span class="baseline-badge">CURRENT</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The richest 400 Americans had "substantial privilege" as children, which may have helped them become successful adults [1], [2], [4], [5], [11], [12]. According to the Institute for Policy Studies, over 60 percent of the Forbes richest 400 Americans "grew up in substantial privilege" [2], [4], [12]. This suggests that inherited wealth may have given them a "substantial head start" in life [2], [4].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">B_antimerge</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The richest 400 Americans had a "substantial head start" as children, which may have helped them become successful adults [2], [4], [12]. According to the Institute for Policy Studies, "over 60 percent" of the Forbes richest 400 Americans "grew up in substantial privilege" [2], [4], [12]. This suggests that inherited wealth may have played a role in their success [2], [4], [12].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">C_anti+low_t</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The richest 400 Americans had a "substantial head start" as children, which may have helped them become successful adults [2], [4], [12]. According to the Institute for Policy Studies, "over 60 percent" of the Forbes richest 400 Americans "grew up in substantial privilege" [2], [4], [12]. This suggests that inherited wealth may have played a role in their success [2], [4], [12].</div>
+</div>
+</div>
+<div class="sample-card" data-tags="disagree low">
+<div class="sample-header" onclick="this.parentElement.classList.toggle('collapsed')">
+<span class="num">#18</span>
+<span class="q">What does the capabilities approach look at poverty as a form of?</span>
+<span class="scores-preview">1.00 / 1.00 / 1.00 ...</span>
+</div>
+<div class="variant-row">
+<div class="variant-name">G_vectara<span class="winner-badge">BEST</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The capabilities approach looks at poverty as a form of "capability deprivation" [1], [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">D_princeton</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The capabilities approach looks at poverty as a form of "capability deprivation" [1], [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">H_combined</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The capabilities approach looks at poverty as a form of "capability deprivation" [1], [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">E_llamaindx</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The capabilities approach looks at poverty as a form of "capability deprivation" [1], [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">F_microsoft</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The capabilities approach looks at poverty as a form of "capability deprivation" [1], [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">A_baseline<span class="baseline-badge">CURRENT</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The capabilities approach looks at poverty as a form of "capability deprivation" [1][2]. This means that poverty is seen as a limitation or deprivation of an individual's capabilities, rather than just a lack of income or resources [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">B_antimerge</div>
+<div class="variant-score score-low">0.25</div>
+<div class="variant-answer">The capabilities approach looks at poverty as a form of "capability deprivation" [1]. This is also reiterated in [2], which further describes the concept without adding new information about what poverty is considered a form of, but confirms the same perspective as [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">C_anti+low_t</div>
+<div class="variant-score score-low">0.25</div>
+<div class="variant-answer">The capabilities approach looks at poverty as a form of "capability deprivation" [1]. This is also reiterated in [2], which further describes it as a form of "capability deprivation" without adding new information, thus both sources [1] and [2] support this claim.</div>
+</div>
+</div>
+<div class="sample-card" data-tags="disagree low">
+<div class="sample-header" onclick="this.parentElement.classList.toggle('collapsed')">
+<span class="num">#19</span>
+<span class="q">What did the increase in skilled workers lead to?</span>
+<span class="scores-preview">1.00 / 1.00 / 0.67 ...</span>
+</div>
+<div class="variant-row">
+<div class="variant-name">G_vectara<span class="winner-badge">BEST</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The increase in skilled workers led to a decrease in the price of skilled labor [1], which caused a period of compression and decreased inequality between skilled and unskilled workers [3].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">D_princeton</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The increase in skilled workers led to a decrease in the price of skilled labor [1], which caused a period of compression and decreased inequality between skilled and unskilled workers [3].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">H_combined</div>
+<div class="variant-score score-mid">0.67</div>
+<div class="variant-answer">The increase in skilled workers led to a decrease in the price of skilled labor [1] and a period of compression and decreased inequality between skilled and unskilled workers [3].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">E_llamaindx</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The increase in skilled workers led to a decrease in the price of skilled labor [1]. This decrease in wages caused a period of compression and decreased inequality between skilled and unskilled workers [3].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">F_microsoft</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The increase in skilled workers led to a decrease in the price of skilled labor [1], and a period of compression and decreased inequality between skilled and unskilled workers [3].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">A_baseline<span class="baseline-badge">CURRENT</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The increase in skilled workers led to a decrease in the price of skilled labor [1]. This decrease in wages caused a period of compression and decreased inequality between skilled and unskilled workers [3].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">B_antimerge</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The increase in skilled workers led to a decrease in the price of skilled labor [1]. This decrease in wages caused a period of compression and decreased inequality between skilled and unskilled workers [3].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">C_anti+low_t</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The increase in skilled workers led to a decrease in the price of skilled labor [1]. This decrease in wages caused a period of compression and decreased inequality between skilled and unskilled workers [3].</div>
+</div>
+</div>
+<div class="sample-card" data-tags="disagree low">
+<div class="sample-header" onclick="this.parentElement.classList.toggle('collapsed')">
+<span class="num">#20</span>
+<span class="q">What does Rajan feel has created deep financial fault lines?</span>
+<span class="scores-preview">0.00 / 0.00 / 0.33 ...</span>
+</div>
+<div class="variant-row">
+<div class="variant-name">G_vectara<span class="winner-badge">BEST</span></div>
+<div class="variant-score score-low">0.00</div>
+<div class="variant-answer">Raghuram Rajan argues that "systematic economic inequalities, within the United States and around the world" have created deep financial 'fault lines' [1], [11], [22].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">D_princeton</div>
+<div class="variant-score score-low">0.00</div>
+<div class="variant-answer">Raghuram Rajan argues that "systematic economic inequalities, within the United States and around the world" have created deep financial 'fault lines' [1], [12], [22].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">H_combined</div>
+<div class="variant-score score-low">0.33</div>
+<div class="variant-answer">Raghuram Rajan argues that "systematic economic inequalities, within the United States and around the world" [2], [12], [22] have created deep financial 'fault lines' that have made financial crises more likely to happen than in the past [1], [11], [21].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">E_llamaindx</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Raghuram Rajan argues that "systematic economic inequalities" have created deep financial 'fault lines' [1], [12], [22].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">F_microsoft</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Raghuram Rajan argues that "systematic economic inequalities" have created deep financial 'fault lines' [12], [22].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">A_baseline<span class="baseline-badge">CURRENT</span></div>
+<div class="variant-score score-mid">0.50</div>
+<div class="variant-answer">According to Raghuram Rajan, "systematic economic inequalities, within the United States and around the world" have created deep financial 'fault lines' [2], [12], [22]. This suggests that Rajan believes economic inequalities are a key factor in creating these financial fault lines, which have made financial crises more likely to happen [1], [11], [21].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">B_antimerge</div>
+<div class="variant-score score-low">0.40</div>
+<div class="variant-answer">According to [2] and [12], Central Banking economist Raghuram Rajan argues that "systematic economic inequalities, within the United States and around the world" have created issues, but it is actually sources [1], [11], and [21] that specifically mention "deep financial 'fault lines'". However, these sources do not directly quote Rajan. Nonetheless, [2] and [12] mention Rajan in the context of discussing economic inequalities. Therefore, it can be inferred that Rajan feels systematic economic i</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">C_anti+low_t</div>
+<div class="variant-score score-mid">0.50</div>
+<div class="variant-answer">According to [2] and [12], Central Banking economist Raghuram Rajan argues that "systematic economic inequalities, within the United States and around the world" have created issues, but it is [1], [11], and [21] that specifically state that it is these inequalities that have created "deep financial 'fault lines' that have made [financial] crises more likely to happen than in the past".</div>
+</div>
+</div>
+<div class="sample-card" data-tags="">
+<div class="sample-header" onclick="this.parentElement.classList.toggle('collapsed')">
+<span class="num">#21</span>
+<span class="q">How much support does evidence provide for the view that labor-market flexibility improves labor-market outcomes?</span>
+<span class="scores-preview">1.00 / 1.00 / 1.00 ...</span>
+</div>
+<div class="variant-row">
+<div class="variant-name">G_vectara<span class="winner-badge">BEST</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The available evidence provides little support for the view that U.S.-style labor-market flexibility dramatically improves labor-market outcomes [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">D_princeton</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The available evidence provides little support for the view that U.S.-style labor-market flexibility dramatically improves labor-market outcomes [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">H_combined</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The available evidence provides little support for the view that U.S.-style labor-market flexibility dramatically improves labor-market outcomes [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">E_llamaindx</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The available evidence provides little support for the view that U.S.-style labor-market flexibility dramatically improves labor-market outcomes [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">F_microsoft</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The available evidence provides little support for the view that U.S.-style labor-market flexibility dramatically improves labor-market outcomes [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">A_baseline<span class="baseline-badge">CURRENT</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The evidence provides little support for the view that U.S.-style labor-market flexibility dramatically improves labor-market outcomes [1]. This suggests that labor-market flexibility may not have a significant positive impact on labor-market outcomes, contrary to popular prejudices [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">B_antimerge</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">According to [1], the available evidence provides little support for the view that U.S.-style labor-market flexibility dramatically improves labor-market outcomes.</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">C_anti+low_t</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The available evidence provides little support for the view that U.S.-style labor-market flexibility dramatically improves labor-market outcomes [1].</div>
+</div>
+</div>
+<div class="sample-card" data-tags="disagree">
+<div class="sample-header" onclick="this.parentElement.classList.toggle('collapsed')">
+<span class="num">#22</span>
+<span class="q">How does inequality prevent growth?</span>
+<span class="scores-preview">1.00 / 1.00 / 1.00 ...</span>
+</div>
+<div class="variant-row">
+<div class="variant-name">G_vectara<span class="winner-badge">BEST</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Inequality prevents growth by limiting aggregate demand [1], [3], and by preventing not just economic prosperity, but also the quality of a country's institutions and high levels of education [2]. It is also associated with lower levels of human capital formation, such as education [5].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">D_princeton</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Inequality prevents growth by limiting aggregate demand [1], [3], and also by affecting the quality of a country's institutions and high levels of education [2]. Additionally, high levels of inequality can reduce human capital formation, leading to lower levels of growth [5].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">H_combined</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Inequality prevents growth by limiting aggregate demand [1], [3]. High levels of inequality can also prevent economic prosperity and the quality of a country's institutions and high levels of education [2]. Additionally, inequality may affect economic growth by associating with lower levels of human capital formation, such as education, and higher levels of fertility, leading to lower levels of growth [5]. Furthermore, very unequal societies tend to be politically and socially unstable, which is</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">E_llamaindx</div>
+<div class="variant-score score-high">0.90</div>
+<div class="variant-answer">Inequality prevents growth by limiting aggregate demand [1], [3]. It also hinders the quality of a country's institutions and high levels of education [2]. Furthermore, high levels of inequality reduce growth in relatively poor countries [4] and are associated with lower levels of human capital formation, such as education, experience, and apprenticeship, leading to lower levels of growth [5]. Additionally, very unequal societies tend to be politically and socially unstable, resulting in lower r</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">F_microsoft</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Inequality prevents growth by limiting aggregate demand [1], [3], and also by affecting human capital formation, such as education [5], and leading to lower levels of investment due to political and social instability [2], [6], [11].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">A_baseline<span class="baseline-badge">CURRENT</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Inequality prevents growth by limiting aggregate demand [3], as high levels of inequality can lead to reduced consumer demand, which in turn hampers economic growth. According to economist Joseph Stiglitz, both global inequality and inequality within countries prevent growth by limiting aggregate demand [3]. Additionally, inequality can also prevent growth by affecting human capital formation, such as education, experience, and apprenticeship, leading to lower levels of growth [5]. Furthermore, </div>
+</div>
+<div class="variant-row">
+<div class="variant-name">B_antimerge</div>
+<div class="variant-score score-high">0.93</div>
+<div class="variant-answer">Inequality prevents growth in several ways, as described in the context. According to [3], high levels of inequality prevent growth by limiting aggregate demand. Similarly, [1] states that income inequality harms growth, and [2] notes that high levels of inequality prevent economic prosperity. 
+
+Moreover, [5] explains that inequality is associated with lower levels of human capital formation, such as education, and higher levels of fertility, leading to lower levels of growth. Additionally, [11]</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">C_anti+low_t</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Inequality prevents growth in several ways. According to [3], high levels of inequality prevent growth by limiting aggregate demand. Economist Branko Milanovic also notes that income inequality harms growth, and this is partly due to the increasing importance of human capital in development [1]. Additionally, [2] states that high levels of inequality prevent not just economic prosperity, but also the quality of a country's institutions and high levels of education, which are essential for growth</div>
+</div>
+</div>
+<div class="sample-card" data-tags="disagree low">
+<div class="sample-header" onclick="this.parentElement.classList.toggle('collapsed')">
+<span class="num">#23</span>
+<span class="q">Where is the famous rock the Rhine flows around?</span>
+<span class="scores-preview">1.00 / 1.00 / 0.50 ...</span>
+</div>
+<div class="variant-row">
+<div class="variant-name">G_vectara<span class="winner-badge">BEST</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The famous rock the Rhine flows around, Lorelei, is located near Sankt Goarshausen [2], and also in the Middle Rhine Valley [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">D_princeton</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The famous rock the Rhine flows around, known as Lorelei, is located near Sankt Goarshausen [2], and also mentioned to be in the Middle Rhine Valley [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">H_combined</div>
+<div class="variant-score score-mid">0.50</div>
+<div class="variant-answer">The famous rock the Rhine flows around is near Sankt Goarshausen, which is also known as Lorelei [1], [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">E_llamaindx</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The famous rock Lorelei, which the Rhine flows around, is located near Sankt Goarshausen [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">F_microsoft</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The famous rock the Rhine flows around is near Sankt Goarshausen [2], also known as Lorelei [1][2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">A_baseline<span class="baseline-badge">CURRENT</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The famous rock that the Rhine flows around is located near Sankt Goarshausen [2], and it is known as the Lorelei rock [1][2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">B_antimerge</div>
+<div class="variant-score score-high">0.80</div>
+<div class="variant-answer">The famous rock that the Rhine flows around is called Lorelei, and it is located near Sankt Goarshausen [2]. Additionally, Source 1 also mentions the Rhine flowing around the rock Lorelei, but it does not specify the exact location [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">C_anti+low_t</div>
+<div class="variant-score score-mid">0.75</div>
+<div class="variant-answer">The famous rock that the Rhine flows around is called Lorelei, and it is located near Sankt Goarshausen [2]. This information is also mentioned in [1], which describes the Middle Rhine Valley and mentions the rock Lorelei, but does not specify its exact location.</div>
+</div>
+</div>
+<div class="sample-card" data-tags="disagree low">
+<div class="sample-header" onclick="this.parentElement.classList.toggle('collapsed')">
+<span class="num">#24</span>
+<span class="q">How long is the Rhine?</span>
+<span class="scores-preview">1.00 / 1.00 / 1.00 ...</span>
+</div>
+<div class="variant-row">
+<div class="variant-name">G_vectara<span class="winner-badge">BEST</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The length of the Rhine is: 
+- 1,230 kilometres (764 miles) [2], [6]
+- 1,232 kilometres (766 miles) [1], [7]
+- 1,320 kilometres (820 miles), but this is presumably a typographical error [2]
+- 1,036.20 km, measured in "Rhine-kilometers" [3], [4]</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">D_princeton</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The length of the Rhine is difficult to measure objectively, but it has been cited as 1,232 kilometres (766 miles) by the Dutch Rijkswaterstaat in 2010 [1], and also as 1,230 kilometres (764 miles) [2] [6], while the "Rhine-kilometers" scale measures it as 1036.20 km [3] [4].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">H_combined</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The length of the Rhine is difficult to measure objectively, but it was cited as 1,232 kilometres (766 miles) by the Dutch Rijkswaterstaat in 2010 [1], and also stated as 1,230 kilometres (764 miles) [2] [6]. However, another measurement scale introduced in 1939 runs from the Old Rhine Bridge at Constance (0 km) to Hoek van Holland (1036.20 km) [3] [4].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">E_llamaindx</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The length of the Rhine is reported differently across various sources. It was cited as 1,232 kilometres (766 miles) by the Dutch Rijkswaterstaat in 2010 [1], and as 1,230 kilometres (764 miles) in 1932 [2], [6]. However, the German encyclopedia Knaurs Lexikon stated the length as 1,320 kilometres (820 miles) in 1932, which is presumed to be a typographical error [2]. Additionally, the "total length of the Rhine" is measured using "Rhine-kilometers" (Rheinkilometer) which runs from the Old Rhine</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">F_microsoft</div>
+<div class="variant-score score-mid">0.56</div>
+<div class="variant-answer">The length of the Rhine is cited as 1,232 kilometres (766 miles) by the Dutch Rijkswaterstaat in 2010 [1], 1,230 kilometres (764 miles) [2] [6], and 1,320 kilometres (820 miles) which is presumably a typographical error [2]. The length is also measured in "Rhine-kilometers" from Constance to Hoek van Holland, which is 1036.20 km [3] [4].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">A_baseline<span class="baseline-badge">CURRENT</span></div>
+<div class="variant-score score-high">0.91</div>
+<div class="variant-answer">The length of the Rhine is reported to be approximately 1,230 kilometers (764 miles) [2], [6], although other sources cite it as 1,232 kilometers (766 miles) [1], [7]. However, the length of the Rhine can also be measured using the "Rhine-kilometers" scale, which runs from the Old Rhine Bridge at Constance (0 km) to Hoek van Holland (1036.20 km) [3], [4]. This discrepancy in length may be due to the various methods of measurement and the river's natural course being altered by canalization proje</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">B_antimerge</div>
+<div class="variant-score score-high">0.90</div>
+<div class="variant-answer">The length of the Rhine is reported differently across various sources. According to [1] and [7], the Rhine is approximately 1,232 kilometres (766 miles) long, as cited by the Dutch Rijkswaterstaat in 2010. However, [2] and [6] state that the length of the Rhine was 1,230 kilometres (764 miles). Additionally, [3] and [4] introduce the concept of "Rhine-kilometers" and measure the length from the Old Rhine Bridge at Constance to Hoek van Holland as 1036.20 km. It's also worth noting that [2] ment</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">C_anti+low_t</div>
+<div class="variant-score score-mid">0.62</div>
+<div class="variant-answer">The length of the Rhine is reported differently across various sources. According to [1] and [7], the Rhine is 1,232 kilometres (766 miles) long, as cited by the Dutch Rijkswaterstaat in 2010. However, [2] and [6] state that the length of the Rhine was 1,230 kilometres (764 miles). Additionally, [3] and [4] introduce the concept of "Rhine-kilometers" and provide a length of 1036.20 km from the Old Rhine Bridge at Constance to Hoek van Holland. There is also a mention of 1,320 kilometres (820 mil</div>
+</div>
+</div>
+<div class="sample-card" data-tags="disagree low">
+<div class="sample-header" onclick="this.parentElement.classList.toggle('collapsed')">
+<span class="num">#25</span>
+<span class="q">When the Rhine emerges from Lake Constance which way does it flow?</span>
+<span class="scores-preview">1.00 / 1.00 / 1.00 ...</span>
+</div>
+<div class="variant-row">
+<div class="variant-name">G_vectara<span class="winner-badge">BEST</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The Rhine emerges from Lake Constance and flows generally westward [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">D_princeton</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The Rhine emerges from Lake Constance and flows generally westward [1], [4].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">H_combined</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The Rhine emerges from Lake Constance and flows generally westward [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">E_llamaindx</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">When the Rhine emerges from Lake Constance, it flows generally westward [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">F_microsoft</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The Rhine emerges from Lake Constance and flows generally westward [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">A_baseline<span class="baseline-badge">CURRENT</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">When the Rhine emerges from Lake Constance, it flows generally westward [1]. This is described as the Rhine flowing as the Hochrhein after emerging from the lake [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">B_antimerge</div>
+<div class="variant-score score-mid">0.67</div>
+<div class="variant-answer">When the Rhine emerges from Lake Constance, it flows generally westward [1]. This direction is specified as the Rhine emerges from the lake and becomes the Hochrhein [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">C_anti+low_t</div>
+<div class="variant-score score-mid">0.50</div>
+<div class="variant-answer">When the Rhine emerges from Lake Constance, it flows generally westward [1]. This is stated in Source 1, which describes the Rhine's path after emerging from Lake Constance.</div>
+</div>
+</div>
+<div class="sample-card" data-tags="disagree low">
+<div class="sample-header" onclick="this.parentElement.classList.toggle('collapsed')">
+<span class="num">#26</span>
+<span class="q">Besides the North Sea and the Irish Channel, what else was lowered in the last cold phase?</span>
+<span class="scores-preview">1.00 / 1.00 / 1.00 ...</span>
+</div>
+<div class="variant-row">
+<div class="variant-name">G_vectara<span class="winner-badge">BEST</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The English Channel was also dry land, mainly because sea level was approximately 120 m (390 ft) lower than today [1], [8], [14].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">D_princeton</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The English Channel was also dry land, mainly because sea level was approximately 120 m (390 ft) lower than today [1], [8], [14].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">H_combined</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Besides the North Sea and the Irish Channel, the English Channel was also dry land, mainly because sea level was approximately 120 m (390 ft) lower than today [1], [8], [14].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">E_llamaindx</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The English Channel was also dry land, mainly because sea level was approximately 120 m (390 ft) lower than today [1], [8], [14].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">F_microsoft</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The English Channel was also dry land, mainly because sea level was approximately 120 m (390 ft) lower than today [1], [8], [14].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">A_baseline<span class="baseline-badge">CURRENT</span></div>
+<div class="variant-score score-mid">0.67</div>
+<div class="variant-answer">Besides the North Sea and the Irish Channel, the English Channel was also dry land, mainly because sea level was approximately 120 m (390 ft) lower than today [1], [8], [14]. This lowering of sea level occurred during the last cold phase, resulting in these areas being dry land.</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">B_antimerge</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Besides the North Sea and the Irish Channel, the English Channel was also dry land due to a lower sea level [1], [8], [14]. According to these sources, the sea level was approximately 120 m (390 ft) lower than today [1], [8], [14].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">C_anti+low_t</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Besides the North Sea and the Irish Channel, the English Channel was also dry land, mainly because sea level was approximately 120 m (390 ft) lower than today [1], [8], [14].</div>
+</div>
+</div>
+<div class="sample-card" data-tags="disagree">
+<div class="sample-header" onclick="this.parentElement.classList.toggle('collapsed')">
+<span class="num">#27</span>
+<span class="q">What is the name of the Delta in the Netherlands? </span>
+<span class="scores-preview">1.00 / 1.00 / 1.00 ...</span>
+</div>
+<div class="variant-row">
+<div class="variant-name">G_vectara<span class="winner-badge">BEST</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The name of the Delta in the Netherlands is the Rhine-Meuse Delta [1], also commonly referred to as the Rhine Delta [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">D_princeton</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The name of the Delta in the Netherlands is the Rhine-Meuse Delta [1], also commonly referred to as the Rhine Delta [1] due to the Rhine contributing most of the water.</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">H_combined</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The name of the Delta in the Netherlands is the Rhine-Meuse Delta [1], [2], [3], or also commonly referred to as the Rhine Delta [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">E_llamaindx</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The name of the Delta in the Netherlands is the Rhine-Meuse Delta [1], also commonly referred to as the Rhine Delta [1] due to the Rhine contributing most of the water.</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">F_microsoft</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The Rhine-Meuse Delta [1], also commonly referred to as the Rhine Delta [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">A_baseline<span class="baseline-badge">CURRENT</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The name of the Delta in the Netherlands is the Rhine-Meuse Delta [1], although it is also commonly referred to as the Rhine Delta due to the Rhine contributing most of the water [1]. Additionally, the Scheldt also ends in the same delta [3].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">B_antimerge</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The name of the Delta in the Netherlands is the Rhine-Meuse Delta [1], also commonly referred to as the Rhine Delta [1] due to the Rhine contributing most of the water. Additionally, it is mentioned that the Scheldt also ends in the same delta [3], but the primary name given is the Rhine-Meuse Delta.</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">C_anti+low_t</div>
+<div class="variant-score score-high">0.80</div>
+<div class="variant-answer">The name of the Delta in the Netherlands is the Rhine-Meuse Delta [1], also commonly referred to as the Rhine Delta [1] due to the Rhine contributing most of the water. Additionally, it is mentioned that the Scheldt also ends in the same delta [3], but the primary name used is the Rhine-Meuse Delta.</div>
+</div>
+</div>
+<div class="sample-card" data-tags="disagree low">
+<div class="sample-header" onclick="this.parentElement.classList.toggle('collapsed')">
+<span class="num">#28</span>
+<span class="q">Where is the highest point of the Rhine basin?</span>
+<span class="scores-preview">1.00 / 1.00 / 1.00 ...</span>
+</div>
+<div class="variant-row">
+<div class="variant-name">G_vectara<span class="winner-badge">BEST</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The highest point of the Rhine basin is the 4,274 m summit of Finsteraarhorn [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">D_princeton</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The highest point of the Rhine basin is the 4,274 m (14,022 ft) summit of Finsteraarhorn [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">H_combined</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The highest point of the Rhine basin is the 4,274 m (14,022 ft) summit of Finsteraarhorn [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">E_llamaindx</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The highest point of the Rhine basin is the 4,274 m (14,022 ft) summit of Finsteraarhorn [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">F_microsoft</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The highest point of the Rhine basin is the 4,274 m (14,022 ft) summit of Finsteraarhorn [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">A_baseline<span class="baseline-badge">CURRENT</span></div>
+<div class="variant-score score-mid">0.50</div>
+<div class="variant-answer">The highest point of the Rhine basin is located at the 4,274 m (14,022 ft) summit of Finsteraarhorn [2]. This information is also supported by [1], which mentions the highest point of the Rhine basin but does not provide a specific location or elevation. However, [2] provides the specific details about the summit of Finsteraarhorn being the highest point.</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">B_antimerge</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The highest point of the Rhine basin is located at the 4,274 m (14,022 ft) summit of Finsteraarhorn [2]. Alternatively, it is also mentioned that the highest point of the Rhine basin is found in the context of the Aare and its relationship to the Rhine, but the specific location is only detailed in [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">C_anti+low_t</div>
+<div class="variant-score score-mid">0.60</div>
+<div class="variant-answer">The highest point of the Rhine basin is located at the 4,274 m (14,022 ft) summit of Finsteraarhorn [2]. Alternatively, it is also mentioned that the highest point of the Rhine basin is found in the context of the Aare and the Rhine, but the specific location is not detailed in [1]. However, [2] provides a clear reference to the summit of Finsteraarhorn as the highest point.</div>
+</div>
+</div>
+<div class="sample-card" data-tags="disagree low">
+<div class="sample-header" onclick="this.parentElement.classList.toggle('collapsed')">
+<span class="num">#29</span>
+<span class="q">What is the average width of the Rhine?</span>
+<span class="scores-preview">1.00 / 1.00 / 1.00 ...</span>
+</div>
+<div class="variant-row">
+<div class="variant-name">G_vectara<span class="winner-badge">BEST</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The average width of the Rhine is 400 m (1,300 ft) [1] [4].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">D_princeton</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The average width of the Rhine is 400 m (1,300 ft) [1], [4].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">H_combined</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The average width of the Rhine is 400 m (1,300 ft) [1] [4].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">E_llamaindx</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The average width of the Rhine is 400 m (1,300 ft) [1], [4].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">F_microsoft</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The average width of the Rhine is 400 m (1,300 ft) [1], [4].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">A_baseline<span class="baseline-badge">CURRENT</span></div>
+<div class="variant-score score-mid">0.50</div>
+<div class="variant-answer">The average width of the Rhine is 400 m (1,300 ft) [1][4]. This measurement is consistent across two sources, indicating a reliable estimate of the river's width.</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">B_antimerge</div>
+<div class="variant-score score-low">0.40</div>
+<div class="variant-answer">The average width of the Rhine is 400 m (1,300 ft) [1] [4]. Both sources [1] and [4] provide the same information about the average width of the Rhine.</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">C_anti+low_t</div>
+<div class="variant-score score-low">0.40</div>
+<div class="variant-answer">The average width of the Rhine is 400 m (1,300 ft) [1], [4]. Both sources [1] and [4] provide the same information about the average width of the Rhine.</div>
+</div>
+</div>
+<div class="sample-card" data-tags="">
+<div class="sample-header" onclick="this.parentElement.classList.toggle('collapsed')">
+<span class="num">#30</span>
+<span class="q">What is the translation of the old north branch of rhe Rhine?</span>
+<span class="scores-preview">1.00 / 1.00 / 1.00 ...</span>
+</div>
+<div class="variant-row">
+<div class="variant-name">G_vectara<span class="winner-badge">BEST</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The old north branch of the Rhine is called "Kromme Rijn" which translates to "Bent Rhine" [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">D_princeton</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The old north branch of the Rhine is called "Kromme Rijn", which translates to "Bent Rhine" [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">H_combined</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The old north branch of the Rhine is called Kromme Rijn, which translates to "Bent Rhine" [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">E_llamaindx</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The old north branch of the Rhine is called "Kromme Rijn" which translates to "Bent Rhine" [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">F_microsoft</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The old north branch of the Rhine is called "Kromme Rijn", which translates to "Bent Rhine" [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">A_baseline<span class="baseline-badge">CURRENT</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The old north branch of the Rhine is called "Kromme Rijn", which translates to "Bent Rhine" [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">B_antimerge</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The old north branch of the Rhine is called "Kromme Rijn", which translates to "Bent Rhine" [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">C_anti+low_t</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The old north branch of the Rhine is called "Kromme Rijn", which translates to "Bent Rhine" [1].</div>
+</div>
+</div>
+<div class="sample-card" data-tags="low">
+<div class="sample-header" onclick="this.parentElement.classList.toggle('collapsed')">
+<span class="num">#31</span>
+<span class="q">Where was the Rhine regulated with an upper canal?</span>
+<span class="scores-preview">0.00 / 0.00 / 0.00 ...</span>
+</div>
+<div class="variant-row">
+<div class="variant-name">G_vectara<span class="winner-badge">BEST</span></div>
+<div class="variant-score score-low">0.00</div>
+<div class="variant-answer">The Rhine was regulated with an upper canal near Diepoldsau [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">D_princeton</div>
+<div class="variant-score score-low">0.00</div>
+<div class="variant-answer">The Rhine was regulated with an upper canal near Diepoldsau [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">H_combined</div>
+<div class="variant-score score-low">0.00</div>
+<div class="variant-answer">The Rhine was regulated with an upper canal near Diepoldsau [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">E_llamaindx</div>
+<div class="variant-score score-low">0.00</div>
+<div class="variant-answer">The Rhine was regulated with an upper canal near Diepoldsau [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">F_microsoft</div>
+<div class="variant-score score-low">0.00</div>
+<div class="variant-answer">The Rhine was regulated with an upper canal near Diepoldsau [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">A_baseline<span class="baseline-badge">CURRENT</span></div>
+<div class="variant-score score-low">0.00</div>
+<div class="variant-answer">The Rhine was regulated with an upper canal near Diepoldsau [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">B_antimerge</div>
+<div class="variant-score score-low">0.00</div>
+<div class="variant-answer">The Rhine was regulated with an upper canal near Diepoldsau [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">C_anti+low_t</div>
+<div class="variant-score score-low">0.00</div>
+<div class="variant-answer">The Rhine was regulated with an upper canal near Diepoldsau [1].</div>
+</div>
+</div>
+<div class="sample-card" data-tags="disagree low">
+<div class="sample-header" onclick="this.parentElement.classList.toggle('collapsed')">
+<span class="num">#32</span>
+<span class="q">What is the lower canal regulation of the Rhine?</span>
+<span class="scores-preview">1.00 / 1.00 / 1.00 ...</span>
+</div>
+<div class="variant-row">
+<div class="variant-name">G_vectara<span class="winner-badge">BEST</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The lower canal regulation of the Rhine is located at Fußach [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">D_princeton</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The lower canal regulation of the Rhine is located at Fußach [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">H_combined</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The lower canal regulation of the Rhine was at Fußach [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">E_llamaindx</div>
+<div class="variant-score score-low">0.00</div>
+<div class="variant-answer">I don't have enough information to answer this question.</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">F_microsoft</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The lower canal regulation of the Rhine is at Fußach [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">A_baseline<span class="baseline-badge">CURRENT</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The lower canal regulation of the Rhine is located at Fußach [1]. This regulation was called for in order to counteract the constant flooding and strong sedimentation in the western Rhine Delta [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">B_antimerge</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The regulation of the Rhine was called for, with an upper canal near Diepoldsau and a lower canal at Fußach, in order to counteract the constant flooding and strong sedimentation in the western Rhine Delta [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">C_anti+low_t</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The regulation of the Rhine was called for, with an upper canal near Diepoldsau and a lower canal at Fußach, in order to counteract the constant flooding and strong sedimentation in the western Rhine Delta [1].</div>
+</div>
+</div>
+<div class="sample-card" data-tags="disagree low">
+<div class="sample-header" onclick="this.parentElement.classList.toggle('collapsed')">
+<span class="num">#33</span>
+<span class="q">Between Brakel and what other city can the most landward tidal influence be detected?</span>
+<span class="scores-preview">1.00 / 1.00 / 1.00 ...</span>
+</div>
+<div class="variant-row">
+<div class="variant-name">G_vectara<span class="winner-badge">BEST</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Between Brakel and Zaltbommel, the most landward tidal influence can be detected [1], [2], [3].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">D_princeton</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The most landward tidal influence can be detected between Brakel and Zaltbommel [1], [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">H_combined</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The most landward tidal influence can be detected between Brakel and Zaltbommel [1], [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">E_llamaindx</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The most landward tidal influence can be detected between Brakel and Zaltbommel [1], [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">F_microsoft</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Between Brakel and Zaltbommel, the most landward tidal influence can be detected [1], [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">A_baseline<span class="baseline-badge">CURRENT</span></div>
+<div class="variant-score score-mid">0.50</div>
+<div class="variant-answer">The most landward tidal influence can be detected between Brakel and Zaltbommel [1][2]. This information is consistently stated in multiple sources, confirming that Zaltbommel is the city where the most landward tidal influence can be detected, in conjunction with Brakel [3].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">B_antimerge</div>
+<div class="variant-score score-mid">0.67</div>
+<div class="variant-answer">The most landward tidal influence can be detected between Brakel and Zaltbommel [1], [2]. This information is confirmed by multiple sources, which both state that the most landward tidal influence at the Waal can be detected between these two locations [1], [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">C_anti+low_t</div>
+<div class="variant-score score-low">0.20</div>
+<div class="variant-answer">The most landward tidal influence can be detected between Brakel and Zaltbommel [1], [2], [3]. This information is consistently stated across these three sources.</div>
+</div>
+</div>
+<div class="sample-card" data-tags="disagree">
+<div class="sample-header" onclick="this.parentElement.classList.toggle('collapsed')">
+<span class="num">#34</span>
+<span class="q">After the Dornbirner Ach was diverted, where does the Rhine flow now?</span>
+<span class="scores-preview">0.80 / 0.86 / 1.00 ...</span>
+</div>
+<div class="variant-row">
+<div class="variant-name">G_vectara<span class="winner-badge">BEST</span></div>
+<div class="variant-score score-high">0.80</div>
+<div class="variant-answer">The Dornbirner Ach was diverted to flow parallel to the canalized Rhine into the lake [1]. The Rhine flows into Lake Constance [2][3][4], and then emerges from Lake Constance, flowing generally westward [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">D_princeton</div>
+<div class="variant-score score-high">0.86</div>
+<div class="variant-answer">The Dornbirner Ach was diverted to flow parallel to the canalized Rhine into the lake [1]. The Rhine itself flows generally westward, passing the Rhine Falls, and is joined by its major tributary, the river Aare, before emerging from Lake Constance [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">H_combined</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The Dornbirner Ach was diverted to flow parallel to the canalized Rhine into the lake [1]. The Rhine emerges from Lake Constance, flows generally westward, as the Hochrhein, passes the Rhine Falls, and is joined by its major tributary, the river Aare [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">E_llamaindx</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The Dornbirner Ach now flows parallel to the canalized Rhine into the lake [1]. However, the query is about the Rhine, and according to the information, after the Rhine emerges from Lake Constance, it flows generally westward [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">F_microsoft</div>
+<div class="variant-score score-mid">0.75</div>
+<div class="variant-answer">The Dornbirner Ach now flows parallel to the canalized Rhine into the lake [1]. The Rhine itself flows into Lake Constance [2, 3, 4], and from there it flows westward [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">A_baseline<span class="baseline-badge">CURRENT</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The Dornbirner Ach was diverted to flow parallel to the canalized Rhine into the lake [1]. However, the question asks about the Rhine's flow. According to the context, after emerging from Lake Constance, the Rhine flows generally westward as the Hochrhein [2]. It is also mentioned that the Rhine flows into Lake Überlingen [3] and later forms an inland delta [4]. Additionally, the Rhine makes a distinctive turn to the north near Chur [6] and flows through the Rhine Valley [6] and the Mainz Basin </div>
+</div>
+<div class="variant-row">
+<div class="variant-name">B_antimerge</div>
+<div class="variant-score score-mid">0.71</div>
+<div class="variant-answer">After the Dornbirner Ach was diverted, it now flows parallel to the canalized Rhine into the lake [1]. However, the question asks about the Rhine's flow. According to the context, the Rhine emerges from Lake Constance and flows generally westward [2]. It also flows into Lake Überlingen [3] and forms an inland delta [4]. The Rhine's flow is visible along the entire length of the lake, depending on the water level [2][3].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">C_anti+low_t</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The Dornbirner Ach was diverted to flow parallel to the canalized Rhine into the lake [1]. However, the question asks about the Rhine's flow. According to the context, after emerging from Lake Constance, the Rhine flows generally westward [2].</div>
+</div>
+</div>
+<div class="sample-card" data-tags="">
+<div class="sample-header" onclick="this.parentElement.classList.toggle('collapsed')">
+<span class="num">#35</span>
+<span class="q">What year did the flood that impacted the Meuse take place?</span>
+<span class="scores-preview">1.00 / 1.00 / 1.00 ...</span>
+</div>
+<div class="variant-row">
+<div class="variant-name">G_vectara<span class="winner-badge">BEST</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The St. Elizabeth's flood that impacted the Meuse took place in 1421 [1], [4].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">D_princeton</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The St. Elizabeth's flood that impacted the Meuse took place in 1421 [1], [4].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">H_combined</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The St. Elizabeth's flood that impacted the Meuse took place in the year 1421 [1], [4].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">E_llamaindx</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The St. Elizabeth's flood that impacted the Meuse took place in 1421 [1], [4].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">F_microsoft</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The St. Elizabeth's flood that impacted the Meuse took place in 1421 [1], [4].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">A_baseline<span class="baseline-badge">CURRENT</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The St. Elizabeth's flood that impacted the Meuse took place in the year 1421 [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">B_antimerge</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The St. Elizabeth's flood that impacted the Meuse took place in the year 1421 [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">C_anti+low_t</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The St. Elizabeth's flood that impacted the Meuse took place in the year 1421 [1].</div>
+</div>
+</div>
+<div class="sample-card" data-tags="disagree low">
+<div class="sample-header" onclick="this.parentElement.classList.toggle('collapsed')">
+<span class="num">#36</span>
+<span class="q">What is the nickname for the Delta in the Netherlands?</span>
+<span class="scores-preview">1.00 / 0.00 / 1.00 ...</span>
+</div>
+<div class="variant-row">
+<div class="variant-name">G_vectara<span class="winner-badge">BEST</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The shorter term "Rhine Delta" is commonly used [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">D_princeton</div>
+<div class="variant-score score-low">0.00</div>
+<div class="variant-answer">I could not find an answer in the provided sources.</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">H_combined</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The Rhine Delta is commonly used as a shorter term for the Rhine-Meuse Delta [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">E_llamaindx</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The shorter term Rhine Delta is commonly used [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">F_microsoft</div>
+<div class="variant-score score-mid">0.50</div>
+<div class="variant-answer">The Rhine Delta is commonly used as a shorter term [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">A_baseline<span class="baseline-badge">CURRENT</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The Rhine Delta is commonly referred to by a shorter term, which is the "Rhine Delta" [1]. This nickname is used because the Rhine contributes most of the water to the region [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">B_antimerge</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The Rhine-Meuse Delta in the Netherlands is commonly referred to by a shorter term, which is the "Rhine Delta" [1]. This nickname is used because the Rhine contributes most of the water to the delta [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">C_anti+low_t</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The nickname for the Delta in the Netherlands is the "Rhine Delta" [1], which is commonly used because the Rhine contributes most of the water.</div>
+</div>
+</div>
+<div class="sample-card" data-tags="">
+<div class="sample-header" onclick="this.parentElement.classList.toggle('collapsed')">
+<span class="num">#37</span>
+<span class="q">There's a UNESCO World Heritage site in the Rhine Gorge between the Koblenz and what?</span>
+<span class="scores-preview">1.00 / 1.00 / 1.00 ...</span>
+</div>
+<div class="variant-row">
+<div class="variant-name">G_vectara<span class="winner-badge">BEST</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The Rhine Gorge between Rüdesheim am Rhein and Koblenz is a UNESCO World Heritage Site [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">D_princeton</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The Rhine Gorge between Rüdesheim am Rhein and Koblenz is a UNESCO World Heritage Site [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">H_combined</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The Rhine Gorge between Rüdesheim am Rhein and Koblenz is a UNESCO World Heritage Site [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">E_llamaindx</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Rüdesheim am Rhein [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">F_microsoft</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The Rhine Gorge between Rüdesheim am Rhein and Koblenz is a UNESCO World Heritage Site [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">A_baseline<span class="baseline-badge">CURRENT</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The Rhine Gorge between Rüdesheim am Rhein and Koblenz is listed as a UNESCO World Heritage Site [1]. Therefore, the UNESCO World Heritage site in the Rhine Gorge is between Koblenz and Rüdesheim am Rhein [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">B_antimerge</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The UNESCO World Heritage site in the Rhine Gorge is between Koblenz and Rüdesheim am Rhein [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">C_anti+low_t</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The Rhine Gorge between Rüdesheim am Rhein and Koblenz is listed as a UNESCO World Heritage Site [1]. Therefore, the UNESCO World Heritage site in the Rhine Gorge is between Koblenz and Rüdesheim am Rhein [1].</div>
+</div>
+</div>
+<div class="sample-card" data-tags="">
+<div class="sample-header" onclick="this.parentElement.classList.toggle('collapsed')">
+<span class="num">#38</span>
+<span class="q">When was the measurement of the Rhine introduced? </span>
+<span class="scores-preview">1.00 / 1.00 / 1.00 ...</span>
+</div>
+<div class="variant-row">
+<div class="variant-name">G_vectara<span class="winner-badge">BEST</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The Rhine-kilometer scale was introduced in 1939 [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">D_princeton</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The "Rhine-kilometers" scale, which measures the length of the Rhine, was introduced in 1939 [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">H_combined</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The "Rhine-kilometers" scale, which measures the length of the Rhine, was introduced in 1939 [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">E_llamaindx</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The measurement of the Rhine in "Rhine-kilometers" was introduced in 1939 [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">F_microsoft</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The "Rhine-kilometers" scale was introduced in 1939 [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">A_baseline<span class="baseline-badge">CURRENT</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The measurement of the Rhine, specifically the "Rhine-kilometers" scale, was introduced in 1939 [1]. This scale runs from the Old Rhine Bridge at Constance (0 km) to Hoek van Holland (1036.20 km) [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">B_antimerge</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The measurement of the Rhine in "Rhine-kilometers" was introduced in 1939 [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">C_anti+low_t</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The measurement of the Rhine, specifically the "Rhine-kilometers" scale, was introduced in 1939 [1].</div>
+</div>
+</div>
+<div class="sample-card" data-tags="">
+<div class="sample-header" onclick="this.parentElement.classList.toggle('collapsed')">
+<span class="num">#39</span>
+<span class="q">When did the formation of the Holocene Rhine-Meuse delta begin?</span>
+<span class="scores-preview">1.00 / 1.00 / 1.00 ...</span>
+</div>
+<div class="variant-row">
+<div class="variant-name">G_vectara<span class="winner-badge">BEST</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The formation of the Holocene Rhine-Meuse delta began ~8,000 years ago [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">D_princeton</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The formation of the Holocene Rhine-Meuse delta began ~8,000 years ago [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">H_combined</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The formation of the Holocene Rhine-Meuse delta began ~8,000 years ago [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">E_llamaindx</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The formation of the Holocene Rhine-Meuse delta began ~8,000 years ago [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">F_microsoft</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The formation of the Holocene Rhine-Meuse delta began ~8,000 years ago [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">A_baseline<span class="baseline-badge">CURRENT</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The formation of the Holocene Rhine-Meuse delta began approximately 8,000 years ago [1]. This event was influenced by the continued rise in sea-level and tectonic subsidence in the Netherlands [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">B_antimerge</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The formation of the Holocene Rhine-Meuse delta began approximately 8,000 years ago [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">C_anti+low_t</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The formation of the Holocene Rhine-Meuse delta began approximately 8,000 years ago [1].</div>
+</div>
+</div>
+<div class="sample-card" data-tags="disagree low">
+<div class="sample-header" onclick="this.parentElement.classList.toggle('collapsed')">
+<span class="num">#40</span>
+<span class="q">When was the Rhine crisis?</span>
+<span class="scores-preview">1.00 / 1.00 / 1.00 ...</span>
+</div>
+<div class="variant-row">
+<div class="variant-name">G_vectara<span class="winner-badge">BEST</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The Rhine crisis occurred in 1840 [1], [3].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">D_princeton</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The Rhine crisis occurred in 1840 [1], [3].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">H_combined</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The Rhine crisis occurred in 1840 [1], [3].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">E_llamaindx</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The Rhine crisis occurred in 1840, as stated in [1] and [3].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">F_microsoft</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The Rhine crisis occurred in 1840 [1], [3].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">A_baseline<span class="baseline-badge">CURRENT</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The Rhine crisis occurred in 1840 [1], [3]. This event was prompted by French prime minister Adolphe Thiers's desire to reinstate the Rhine as a natural border, leading to a diplomatic crisis and a wave of nationalism in Germany [1], [3].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">B_antimerge</div>
+<div class="variant-score score-low">0.25</div>
+<div class="variant-answer">The Rhine crisis occurred in 1840 [1], [3]. This is confirmed by both Source 1 and Source 3, which mention the same year for the crisis [1][3].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">C_anti+low_t</div>
+<div class="variant-score score-low">0.25</div>
+<div class="variant-answer">The Rhine crisis occurred in 1840 [1], [3]. Both sources 1 and 3 agree on this date.</div>
+</div>
+</div>
+<div class="sample-card" data-tags="">
+<div class="sample-header" onclick="this.parentElement.classList.toggle('collapsed')">
+<span class="num">#41</span>
+<span class="q">What mountainous region is Lake Constance by?</span>
+<span class="scores-preview">1.00 / 1.00 / 1.00 ...</span>
+</div>
+<div class="variant-row">
+<div class="variant-name">G_vectara<span class="winner-badge">BEST</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Lake Constance is near the Alps [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">D_princeton</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Lake Constance is situated near the Alps [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">H_combined</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Lake Constance is situated near the Alps [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">E_llamaindx</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Lake Constance is situated near the Alps [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">F_microsoft</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Lake Constance is situated near the Alps [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">A_baseline<span class="baseline-badge">CURRENT</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Lake Constance is situated near the Alps [2]. This information is provided by [2], which states that the lake is located in Germany, Switzerland, and Austria, and is near the Alps.</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">B_antimerge</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Lake Constance is situated near the Alps [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">C_anti+low_t</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Lake Constance is situated near the Alps [2].</div>
+</div>
+</div>
+<div class="sample-card" data-tags="">
+<div class="sample-header" onclick="this.parentElement.classList.toggle('collapsed')">
+<span class="num">#42</span>
+<span class="q">What does a high tide risk near lands? </span>
+<span class="scores-preview">1.00 / 1.00 / 1.00 ...</span>
+</div>
+<div class="variant-row">
+<div class="variant-name">G_vectara<span class="winner-badge">BEST</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">A high tide risk could tear huge areas of land into the sea [1], [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">D_princeton</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">A high tide risk near lands could tear huge areas of land into the sea [1], [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">H_combined</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">A high tide risk near lands could tear huge areas of land into the sea [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">E_llamaindx</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">A high tide risk near lands can tear huge areas of land into the sea [1], due to strong tidal currents [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">F_microsoft</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">A high tide risk can tear huge areas of land into the sea [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">A_baseline<span class="baseline-badge">CURRENT</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">A high tide near lands poses a risk of tearing huge areas of land into the sea [1]. This is because strong tidal currents can cause significant erosion and damage to the land, particularly in a tidal delta like the Rhine-Meuse Delta [1]. The risk of land being torn into the sea is a serious concern, as evidenced by the historical need for regulatory actions like the Delta Works to mitigate the impact of tidal influences [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">B_antimerge</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">A high tide poses a risk to lands because strong tidal currents could tear huge areas of land into the sea [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">C_anti+low_t</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">A high tide poses a risk to lands because strong tidal currents could tear huge areas of land into the sea [1].</div>
+</div>
+</div>
+<div class="sample-card" data-tags="disagree low">
+<div class="sample-header" onclick="this.parentElement.classList.toggle('collapsed')">
+<span class="num">#43</span>
+<span class="q">What is the animal that the Rhine's islands are named after?</span>
+<span class="scores-preview">1.00 / 1.00 / 0.75 ...</span>
+</div>
+<div class="variant-row">
+<div class="variant-name">G_vectara<span class="winner-badge">BEST</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The local Alemannic dialect pronunciation "Isel" is also the pronunciation for "Esel", which means "Donkey" [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">D_princeton</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The local Alemannic dialect pronunciation "Isel" is also the local pronunciation of "Esel", which means "Donkey" [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">H_combined</div>
+<div class="variant-score score-mid">0.75</div>
+<div class="variant-answer">I could not find an answer in the provided sources that directly states the animal the Rhine's islands are named after. However, [1] mentions that in the local Alemannic dialect, the singular is pronounced "Isel" and this is also the local pronunciation of Esel, which means "Donkey".</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">E_llamaindx</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The local Alemannic dialect pronunciation of the singular "Isel" is also the local pronunciation of "Esel", which means "Donkey" [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">F_microsoft</div>
+<div class="variant-score score-low">0.00</div>
+<div class="variant-answer">The islands are named after the "Esel" or "Donkey" [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">A_baseline<span class="baseline-badge">CURRENT</span></div>
+<div class="variant-score score-mid">0.67</div>
+<div class="variant-answer">The animal that the Rhine's islands are named after is the donkey, as the local Alemannic dialect pronunciation of "Isel" is also the pronunciation of "Esel", which means "donkey" [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">B_antimerge</div>
+<div class="variant-score score-mid">0.67</div>
+<div class="variant-answer">The local Alemannic dialect pronunciation of "Isel" is also the pronunciation of "Esel", which means "Donkey" [1]. Therefore, the Rhine's islands are named after the animal "Donkey".</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">C_anti+low_t</div>
+<div class="variant-score score-mid">0.67</div>
+<div class="variant-answer">The local Alemannic dialect pronunciation of "Isel" is also the pronunciation of "Esel", which means "Donkey" [1]. Therefore, the animal that the Rhine's islands are named after is the Donkey [1].</div>
+</div>
+</div>
+<div class="sample-card" data-tags="">
+<div class="sample-header" onclick="this.parentElement.classList.toggle('collapsed')">
+<span class="num">#44</span>
+<span class="q">When was Operation Market Garden?</span>
+<span class="scores-preview">1.00 / 1.00 / 1.00 ...</span>
+</div>
+<div class="variant-row">
+<div class="variant-name">G_vectara<span class="winner-badge">BEST</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Operation Market Garden occurred in September 1944 [1], [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">D_princeton</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Operation Market Garden occurred in September 1944 [1], [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">H_combined</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Operation Market Garden occurred in September 1944 [1], [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">E_llamaindx</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Operation Market Garden occurred in September 1944 [1], [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">F_microsoft</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Operation Market Garden occurred in September 1944 [1], [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">A_baseline<span class="baseline-badge">CURRENT</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Operation Market Garden occurred in September 1944 [1], [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">B_antimerge</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Operation Market Garden occurred in September 1944 [1], [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">C_anti+low_t</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Operation Market Garden occurred in September 1944 [1], [2].</div>
+</div>
+</div>
+<div class="sample-card" data-tags="">
+<div class="sample-header" onclick="this.parentElement.classList.toggle('collapsed')">
+<span class="num">#45</span>
+<span class="q">What plateau has groups of clay pits?</span>
+<span class="scores-preview">1.00 / 1.00 / 1.00 ...</span>
+</div>
+<div class="variant-row">
+<div class="variant-name">G_vectara<span class="winner-badge">BEST</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The plain moraine plateau has groups of clay pits [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">D_princeton</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The plain moraine plateau has groups of clay pits [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">H_combined</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The plain moraine plateau has groups of clay pits [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">E_llamaindx</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The plain moraine plateau has groups of clay pits [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">F_microsoft</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The plain moraine plateau has groups of clay pits [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">A_baseline<span class="baseline-badge">CURRENT</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The plain moraine plateau has groups of clay pits [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">B_antimerge</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The plain moraine plateau has groups of clay pits [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">C_anti+low_t</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The plain moraine plateau has groups of clay pits [1].</div>
+</div>
+</div>
+<div class="sample-card" data-tags="disagree low">
+<div class="sample-header" onclick="this.parentElement.classList.toggle('collapsed')">
+<span class="num">#46</span>
+<span class="q">What castle currently houses the Centre for Contemporary Art?</span>
+<span class="scores-preview">0.50 / 1.00 / 1.00 ...</span>
+</div>
+<div class="variant-row">
+<div class="variant-name">G_vectara<span class="winner-badge">BEST</span></div>
+<div class="variant-score score-mid">0.50</div>
+<div class="variant-answer">The 17th century Royal Ujazdów Castle currently houses the Centre for Contemporary Art [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">D_princeton</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The Royal Ujazdów Castle currently houses the Centre for Contemporary Art [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">H_combined</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The Royal Ujazdów Castle currently houses the Centre for Contemporary Art [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">E_llamaindx</div>
+<div class="variant-score score-mid">0.50</div>
+<div class="variant-answer">The 17th century Royal Ujazdów Castle currently houses the Centre for Contemporary Art [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">F_microsoft</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The Royal Ujazdów Castle currently houses the Centre for Contemporary Art [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">A_baseline<span class="baseline-badge">CURRENT</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The Royal Ujazdów Castle currently houses the Centre for Contemporary Art [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">B_antimerge</div>
+<div class="variant-score score-mid">0.50</div>
+<div class="variant-answer">The 17th century Royal Ujazdów Castle currently houses the Centre for Contemporary Art [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">C_anti+low_t</div>
+<div class="variant-score score-mid">0.50</div>
+<div class="variant-answer">The 17th century Royal Ujazdów Castle currently houses the Centre for Contemporary Art [1].</div>
+</div>
+</div>
+<div class="sample-card" data-tags="disagree low">
+<div class="sample-header" onclick="this.parentElement.classList.toggle('collapsed')">
+<span class="num">#47</span>
+<span class="q">When was Warsaw's stock exchange brought back to life?</span>
+<span class="scores-preview">1.00 / 1.00 / 1.00 ...</span>
+</div>
+<div class="variant-row">
+<div class="variant-name">G_vectara<span class="winner-badge">BEST</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Warsaw's stock exchange was re-established in April 1991 [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">D_princeton</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Warsaw's stock exchange was re-established in April 1991 [1], following the end of the post-war communist control of the country and the reintroduction of a free-market economy [1] [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">H_combined</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Warsaw's stock exchange was re-established in April 1991 [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">E_llamaindx</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Warsaw's stock exchange was re-established in April 1991, following the end of the post-war communist control of the country [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">F_microsoft</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Warsaw's stock exchange was re-established in April 1991 [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">A_baseline<span class="baseline-badge">CURRENT</span></div>
+<div class="variant-score score-mid">0.50</div>
+<div class="variant-answer">Warsaw's stock exchange was re-established in April 1991 [1], following the end of the post-war communist control of the country and the reintroduction of a free-market economy. This is also supported by [2] and further detailed by [3], which provides additional context about the exchange's location after its re-establishment.</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">B_antimerge</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Warsaw's stock exchange was re-established in April 1991 [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">C_anti+low_t</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Warsaw's stock exchange was re-established in April 1991 [1].</div>
+</div>
+</div>
+<div class="sample-card" data-tags="">
+<div class="sample-header" onclick="this.parentElement.classList.toggle('collapsed')">
+<span class="num">#48</span>
+<span class="q">When was Warsaw's first stock exchange established?</span>
+<span class="scores-preview">1.00 / 1.00 / 1.00 ...</span>
+</div>
+<div class="variant-row">
+<div class="variant-name">G_vectara<span class="winner-badge">BEST</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Warsaw's first stock exchange was established in 1817 [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">D_princeton</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Warsaw's first stock exchange was established in 1817 [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">H_combined</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Warsaw's first stock exchange was established in 1817 [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">E_llamaindx</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Warsaw's first stock exchange was established in 1817 [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">F_microsoft</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Warsaw's first stock exchange was established in 1817 [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">A_baseline<span class="baseline-badge">CURRENT</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Warsaw's first stock exchange was established in 1817 [1]. This historical event marked the beginning of the city's involvement in stock trading, which continued until World War II [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">B_antimerge</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Warsaw's first stock exchange was established in 1817 [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">C_anti+low_t</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Warsaw's first stock exchange was established in 1817 [1].</div>
+</div>
+</div>
+<div class="sample-card" data-tags="disagree low">
+<div class="sample-header" onclick="this.parentElement.classList.toggle('collapsed')">
+<span class="num">#49</span>
+<span class="q">What does the sea monster with a female upper body hold in its claws?</span>
+<span class="scores-preview">1.00 / 1.00 / 1.00 ...</span>
+</div>
+<div class="variant-row">
+<div class="variant-name">G_vectara<span class="winner-badge">BEST</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The sea monster with a female upper body holds a sword in its claws [1], [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">D_princeton</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The sea monster with a female upper body holds a sword in its claws [1], [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">H_combined</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The sea monster with a female upper body holds a sword in its claws [1], [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">E_llamaindx</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The sea monster with a female upper body holds a sword in its claws [1], [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">F_microsoft</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The sea monster with a female upper body holds a sword in its claws [1], [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">A_baseline<span class="baseline-badge">CURRENT</span></div>
+<div class="variant-score score-mid">0.67</div>
+<div class="variant-answer">According to the city records, the sea monster with a female upper body holds a sword in its claws [1], [2]. This information is consistent across multiple sources, confirming that the creature is depicted as holding a sword [1], [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">B_antimerge</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The sea monster with a female upper body holds a sword in its claws [1], [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">C_anti+low_t</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The sea monster with a female upper body holds a sword in its claws [1], [2].</div>
+</div>
+</div>
+<div class="sample-card" data-tags="">
+<div class="sample-header" onclick="this.parentElement.classList.toggle('collapsed')">
+<span class="num">#50</span>
+<span class="q">Where is Polonia's home venue located?</span>
+<span class="scores-preview">1.00 / 1.00 / 1.00 ...</span>
+</div>
+<div class="variant-row">
+<div class="variant-name">G_vectara<span class="winner-badge">BEST</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Polonia's home venue is located at Konwiktorska Street, a ten-minute walk north from the Old Town [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">D_princeton</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Polonia's home venue is located at Konwiktorska Street, a ten-minute walk north from the Old Town [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">H_combined</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Polonia's home venue is located at Konwiktorska Street, a ten-minute walk north from the Old Town [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">E_llamaindx</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Polonia's home venue is located at Konwiktorska Street, a ten-minute walk north from the Old Town [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">F_microsoft</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Polonia's home venue is located at Konwiktorska Street, a ten-minute walk north from the Old Town [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">A_baseline<span class="baseline-badge">CURRENT</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Polonia's home venue is located at Konwiktorska Street, a ten-minute walk north from the Old Town [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">B_antimerge</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Polonia's home venue is located at Konwiktorska Street, a ten-minute walk north from the Old Town [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">C_anti+low_t</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Polonia's home venue is located at Konwiktorska Street, a ten-minute walk north from the Old Town [1].</div>
+</div>
+</div>
+
+<script>
+function filterSamples(tag, btn) {
+  document.querySelectorAll('.filter-btn').forEach(function(b) { b.classList.remove('active'); });
+  btn.classList.add('active');
+  document.querySelectorAll('.sample-card').forEach(function(card) {
+    if (tag === 'all') { card.style.display = ''; }
+    else { card.style.display = card.dataset.tags.indexOf(tag) >= 0 ? '' : 'none'; }
+  });
+}
+</script>
+</body></html>

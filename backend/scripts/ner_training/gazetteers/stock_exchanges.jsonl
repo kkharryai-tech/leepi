@@ -1,0 +1,18 @@
+{"label": "stock_exchange", "pattern": "NYSE"}
+{"label": "stock_exchange", "pattern": "NASDAQ"}
+{"label": "stock_exchange", "pattern": "BSE"}
+{"label": "stock_exchange", "pattern": "NSE"}
+{"label": "stock_exchange", "pattern": "LSE"}
+{"label": "stock_exchange", "pattern": "TSE"}
+{"label": "stock_exchange", "pattern": "SSE"}
+{"label": "stock_exchange", "pattern": "HKSE"}
+{"label": "stock_exchange", "pattern": "Euronext"}
+{"label": "stock_exchange", "pattern": "Deutsche B\u00f6rse"}
+{"label": "stock_exchange", "pattern": "SIX Swiss Exchange"}
+{"label": "stock_exchange", "pattern": "New York Stock Exchange"}
+{"label": "stock_exchange", "pattern": "National Stock Exchange"}
+{"label": "stock_exchange", "pattern": "Bombay Stock Exchange"}
+{"label": "stock_exchange", "pattern": "London Stock Exchange"}
+{"label": "stock_exchange", "pattern": "Tokyo Stock Exchange"}
+{"label": "stock_exchange", "pattern": "Shanghai Stock Exchange"}
+{"label": "stock_exchange", "pattern": "Hong Kong Stock Exchange"}

@@ -1,0 +1,42 @@
+{"label": "financial_ratio", "pattern": "VaR"}
+{"label": "financial_ratio", "pattern": "value at risk"}
+{"label": "financial_ratio", "pattern": "expected shortfall"}
+{"label": "financial_ratio", "pattern": "CVaR"}
+{"label": "financial_ratio", "pattern": "conditional value at risk"}
+{"label": "financial_ratio", "pattern": "tracking error"}
+{"label": "financial_ratio", "pattern": "information ratio"}
+{"label": "financial_ratio", "pattern": "implied volatility"}
+{"label": "financial_ratio", "pattern": "historical volatility"}
+{"label": "financial_ratio", "pattern": "realized volatility"}
+{"label": "financial_ratio", "pattern": "delta"}
+{"label": "financial_ratio", "pattern": "gamma"}
+{"label": "financial_ratio", "pattern": "theta"}
+{"label": "financial_ratio", "pattern": "vega"}
+{"label": "financial_ratio", "pattern": "rho"}
+{"label": "financial_ratio", "pattern": "stress test"}
+{"label": "financial_ratio", "pattern": "scenario analysis"}
+{"label": "financial_ratio", "pattern": "sensitivity analysis"}
+{"label": "financial_ratio", "pattern": "Monte Carlo simulation"}
+{"label": "financial_ratio", "pattern": "backtesting"}
+{"label": "financial_ratio", "pattern": "credit risk"}
+{"label": "financial_ratio", "pattern": "market risk"}
+{"label": "financial_ratio", "pattern": "operational risk"}
+{"label": "financial_ratio", "pattern": "liquidity risk"}
+{"label": "financial_ratio", "pattern": "counterparty risk"}
+{"label": "financial_ratio", "pattern": "systemic risk"}
+{"label": "financial_ratio", "pattern": "credit spread"}
+{"label": "financial_ratio", "pattern": "default probability"}
+{"label": "financial_ratio", "pattern": "loss given default"}
+{"label": "financial_ratio", "pattern": "LGD"}
+{"label": "financial_ratio", "pattern": "probability of default"}
+{"label": "financial_ratio", "pattern": "PD"}
+{"label": "financial_ratio", "pattern": "exposure at default"}
+{"label": "financial_ratio", "pattern": "EAD"}
+{"label": "financial_ratio", "pattern": "expected loss"}
+{"label": "financial_ratio", "pattern": "unexpected loss"}
+{"label": "financial_ratio", "pattern": "risk appetite"}
+{"label": "financial_ratio", "pattern": "risk tolerance"}
+{"label": "financial_ratio", "pattern": "key risk indicator"}
+{"label": "financial_ratio", "pattern": "KRI"}
+{"label": "financial_ratio", "pattern": "risk-adjusted return"}
+{"label": "financial_ratio", "pattern": "RAROC"}

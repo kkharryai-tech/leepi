@@ -1,0 +1,95 @@
+{
+  "name": "patient_summary",
+  "vertical": "healthcare",
+  "description": "Summarize patient records into a structured clinical summary",
+  "rag_config": {
+    "enabled": true,
+    "top_k": 15,
+    "rerank": true,
+    "min_score": 0.4,
+    "context_max_tokens": 6000
+  },
+  "steps": [
+    {
+      "agent": "classifier",
+      "name": "classify_record",
+      "config": {
+        "detect": "document_type"
+      },
+      "transitions": [
+        {
+          "default": "retrieve_context"
+        }
+      ]
+    },
+    {
+      "agent": "retriever",
+      "name": "retrieve_context",
+      "config": {
+        "queries": [
+          "patient demographics and history",
+          "clinical findings diagnoses medications"
+        ],
+        "top_k": 15,
+        "scope": "document_ids"
+      },
+      "transitions": [
+        {
+          "default": "extract_patient_data"
+        }
+      ]
+    },
+    {
+      "agent": "extractor",
+      "name": "extract_patient_data",
+      "config": {
+        "schema": "patient_demographics",
+        "use_rag_context": true
+      },
+      "transitions": [
+        {
+          "default": "extract_clinical"
+        }
+      ]
+    },
+    {
+      "agent": "extractor",
+      "name": "extract_clinical",
+      "config": {
+        "schema": "clinical_findings",
+        "use_rag_context": true
+      },
+      "transitions": [
+        {
+          "default": "generate_summary"
+        }
+      ]
+    },
+    {
+      "agent": "generator",
+      "name": "generate_summary",
+      "config": {
+        "template": "patient_summary",
+        "format": "structured_json",
+        "use_rag_context": true,
+        "section_blueprint": [
+          {"type": "header", "source": "llm", "title": "Patient Summary"},
+          {"type": "key_value", "source": "extract_patient_data", "title": "Patient Demographics", "flatten": true},
+          {"type": "list", "source": "extract_patient_data.allergies", "title": "Allergies"},
+          {"type": "list", "source": "extract_patient_data.current_medications", "title": "Current Medications"},
+          {"type": "key_value", "source": "extract_clinical.vitals", "title": "Vital Signs", "flatten": true},
+          {"type": "table", "source": "extract_clinical.diagnoses", "title": "Diagnoses"},
+          {"type": "table", "source": "extract_clinical.procedures", "title": "Procedures"},
+          {"type": "text", "source": "extract_clinical.assessment", "title": "Clinical Assessment"},
+          {"type": "text", "source": "extract_clinical.plan", "title": "Treatment Plan"},
+          {"type": "alert", "source": "llm", "title": "Critical Findings"},
+          {"type": "metric", "source": "llm", "title": "Active Diagnoses Count"},
+          {"type": "checklist", "source": "llm", "title": "Care Plan Checklist"},
+          {"type": "timeline", "source": "llm", "title": "Medical Timeline"}
+        ]
+      }
+    }
+  ],
+  "reference_packs": [],
+  "output_schema": "patient_summary"
+}

@@ -1,0 +1,30 @@
+Q3 2024 Financial Report - Leepi.ai
+
+Executive Summary
+This quarterly report covers the period from July 1 to September 30, 2024.
+Key highlights include strong revenue growth and expanded user adoption.
+
+Financial Highlights
+- Total Revenue: $2.5M (up 45% YoY)
+- Active Users: 15,000 (up 60% YoY)
+- Document Processing: 2.3M documents processed
+- API Calls: 45M queries handled
+
+Product Updates
+1. New RAG Pipeline v2.0 with improved accuracy
+2. Enhanced document parsing for 50+ file formats
+3. Real-time collaboration features launched
+4. Analytics dashboard with cost tracking
+
+Customer Metrics
+- Customer Satisfaction: 4.8/5.0
+- Net Promoter Score: 72
+- Enterprise Customers: 45 (up from 28)
+- Average Contract Value: $55K
+
+Outlook
+We expect continued growth in Q4 with new enterprise features.
+Focus areas include voice integration and regulatory compliance.
+
+Appendix
+Detailed financial statements attached separately.

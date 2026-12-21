@@ -1,0 +1,61 @@
+# Company Policy Document
+
+## Employee Benefits Policy
+Last Updated: February 1, 2024
+
+### 1. Vacation Policy
+
+All full-time employees are entitled to paid vacation time according to the following schedule:
+
+- Years 0-2: 12 days per year (INCREASED FROM 10)
+- Years 3-5: 18 days per year (INCREASED FROM 15)
+- Years 6+: 25 days per year (INCREASED FROM 20)
+
+Vacation requests must be submitted at least one week in advance and approved by your direct manager.
+
+### 2. Health Insurance
+
+The company provides comprehensive health insurance coverage for all full-time employees:
+
+- Medical coverage through Blue Cross Blue Shield
+- Dental coverage through Delta Dental
+- Vision coverage through VSP
+- Mental health coverage through Lyra Health (NEW)
+- Family coverage available with 25% employee contribution (REDUCED FROM 50%)
+
+Open enrollment period: November 1 - December 15 annually.
+
+### 3. Remote Work Policy
+
+Employees may work remotely up to 4 days per week with manager approval. Requirements include:
+- Stable internet connection
+- Available during core hours (10 AM - 3 PM)
+- Regular check-ins with team
+- Attendance at all-hands meetings
+- Dedicated workspace at home (NEW)
+
+### 4. Professional Development
+
+The company allocates $3,500 per employee annually for professional development:
+- Conferences and workshops
+- Online courses and certifications
+- Books and learning materials
+- Professional coaching sessions (NEW)
+
+Submit reimbursement requests within 45 days of expense.
+
+### 5. Parental Leave (NEW SECTION)
+
+Primary caregivers: 16 weeks paid leave
+Secondary caregivers: 8 weeks paid leave
+Adoption and foster care included
+
+### Contact Information
+
+HR Department: hr@company.com
+Benefits Team: benefits@company.com
+Phone: (555) 123-4567
+Slack: #hr-support (NEW)
+
+Document ID: POL-2024-001
+Version: 2.0

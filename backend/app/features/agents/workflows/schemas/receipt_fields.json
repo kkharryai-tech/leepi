@@ -1,0 +1,81 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ReceiptFields",
+  "description": "Extracted fields from a retail or service receipt",
+  "type": "object",
+  "properties": {
+    "store_name": {
+      "type": "string",
+      "description": "Name of the store or business that issued the receipt"
+    },
+    "date": {
+      "type": "string",
+      "description": "Date of the transaction in ISO 8601 format (YYYY-MM-DD)"
+    },
+    "total_amount": {
+      "type": "number",
+      "description": "Total amount charged including tax"
+    },
+    "currency": {
+      "type": "string",
+      "description": "Currency code (e.g., USD, EUR, GBP)"
+    },
+    "payment_method": {
+      "type": "string",
+      "description": "Method of payment used (e.g., cash, credit card, debit card, mobile pay)"
+    },
+    "items": {
+      "type": "array",
+      "description": "List of individual items purchased",
+      "items": {
+        "type": "object",
+        "description": "A single purchased item on the receipt",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Name or description of the item"
+          },
+          "quantity": {
+            "type": "number",
+            "description": "Quantity of the item purchased"
+          },
+          "unit_price": {
+            "type": "number",
+            "description": "Price per unit of the item"
+          },
+          "total": {
+            "type": "number",
+            "description": "Total price for this line item (quantity x unit_price)"
+          }
+        },
+        "required": ["name", "quantity", "unit_price", "total"],
+        "additionalProperties": false
+      }
+    },
+    "tax_amount": {
+      "type": "number",
+      "description": "Total tax amount charged on the receipt"
+    },
+    "subtotal": {
+      "type": "number",
+      "description": "Subtotal before tax"
+    },
+    "category": {
+      "type": "string",
+      "description": "Spending category for the receipt",
+      "enum": ["food", "transport", "office", "entertainment", "medical", "other"]
+    }
+  },
+  "required": [
+    "store_name",
+    "date",
+    "total_amount",
+    "currency",
+    "payment_method",
+    "items",
+    "tax_amount",
+    "subtotal",
+    "category"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,40 @@
+{
+  "name": "receipt_organizer",
+  "vertical": "personal",
+  "description": "Extract receipt data and categorize expenses",
+  "steps": [
+    {
+      "agent": "extractor",
+      "name": "extract_receipt_data",
+      "config": {
+        "schema": "receipt_fields"
+      },
+      "transitions": [
+        {
+          "default": "generate_expense_report"
+        }
+      ]
+    },
+    {
+      "agent": "generator",
+      "name": "generate_expense_report",
+      "config": {
+        "template": "expense_report",
+        "format": "structured_json",
+        "section_blueprint": [
+          {"type": "header", "source": "llm", "title": "Expense Report"},
+          {"type": "key_value", "source": "extract_receipt_data", "title": "Receipt Details", "fields": ["store_name", "date", "payment_method", "category", "currency"]},
+          {"type": "table", "source": "extract_receipt_data.items", "title": "Items Purchased"},
+          {"type": "metric", "source": "extract_receipt_data.total_amount", "title": "Total Amount", "label": "Total"},
+          {"type": "metric", "source": "extract_receipt_data.tax_amount", "title": "Tax", "label": "Tax Amount"},
+          {"type": "metric", "source": "extract_receipt_data.subtotal", "title": "Subtotal", "label": "Subtotal"},
+          {"type": "chart_pie", "source": "llm", "title": "Spending Category"},
+          {"type": "alert", "source": "llm", "title": "Receipt Notes"},
+          {"type": "checklist", "source": "llm", "title": "Expense Compliance"}
+        ]
+      }
+    }
+  ],
+  "reference_packs": [],
+  "output_schema": "expense_report"
+}

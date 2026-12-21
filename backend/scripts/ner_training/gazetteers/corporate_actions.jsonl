@@ -1,0 +1,62 @@
+{"label": "financial_event", "pattern": "merger"}
+{"label": "financial_event", "pattern": "acquisition"}
+{"label": "financial_event", "pattern": "takeover"}
+{"label": "financial_event", "pattern": "hostile takeover"}
+{"label": "financial_event", "pattern": "friendly takeover"}
+{"label": "financial_event", "pattern": "leveraged buyout"}
+{"label": "financial_event", "pattern": "LBO"}
+{"label": "financial_event", "pattern": "management buyout"}
+{"label": "financial_event", "pattern": "MBO"}
+{"label": "financial_event", "pattern": "reverse merger"}
+{"label": "financial_event", "pattern": "merger of equals"}
+{"label": "financial_event", "pattern": "bolt-on acquisition"}
+{"label": "financial_event", "pattern": "tuck-in acquisition"}
+{"label": "financial_event", "pattern": "divestiture"}
+{"label": "financial_event", "pattern": "carve-out"}
+{"label": "financial_event", "pattern": "spin-off"}
+{"label": "financial_event", "pattern": "split-off"}
+{"label": "financial_event", "pattern": "asset sale"}
+{"label": "financial_event", "pattern": "going-private transaction"}
+{"label": "financial_event", "pattern": "IPO"}
+{"label": "financial_event", "pattern": "initial public offering"}
+{"label": "financial_event", "pattern": "direct listing"}
+{"label": "financial_event", "pattern": "SPAC merger"}
+{"label": "financial_event", "pattern": "de-SPAC"}
+{"label": "financial_event", "pattern": "reverse takeover"}
+{"label": "financial_event", "pattern": "secondary offering"}
+{"label": "financial_event", "pattern": "follow-on offering"}
+{"label": "financial_event", "pattern": "rights offering"}
+{"label": "financial_event", "pattern": "private placement"}
+{"label": "financial_event", "pattern": "shelf registration"}
+{"label": "financial_event", "pattern": "S-1 filing"}
+{"label": "financial_event", "pattern": "tender offer"}
+{"label": "financial_event", "pattern": "buyback"}
+{"label": "financial_event", "pattern": "share buyback"}
+{"label": "financial_event", "pattern": "stock repurchase"}
+{"label": "financial_event", "pattern": "share repurchase program"}
+{"label": "financial_event", "pattern": "accelerated share repurchase"}
+{"label": "financial_event", "pattern": "ASR"}
+{"label": "financial_event", "pattern": "dividend declaration"}
+{"label": "financial_event", "pattern": "special dividend"}
+{"label": "financial_event", "pattern": "stock split"}
+{"label": "financial_event", "pattern": "reverse stock split"}
+{"label": "financial_event", "pattern": "stock dividend"}
+{"label": "financial_event", "pattern": "scrip dividend"}
+{"label": "financial_event", "pattern": "restructuring"}
+{"label": "financial_event", "pattern": "reorganization"}
+{"label": "financial_event", "pattern": "recapitalization"}
+{"label": "financial_event", "pattern": "debt restructuring"}
+{"label": "financial_event", "pattern": "Chapter 11"}
+{"label": "financial_event", "pattern": "Chapter 7"}
+{"label": "financial_event", "pattern": "bankruptcy filing"}
+{"label": "financial_event", "pattern": "voluntary liquidation"}
+{"label": "financial_event", "pattern": "delisting"}
+{"label": "financial_event", "pattern": "going private"}
+{"label": "financial_event", "pattern": "going concern"}
+{"label": "financial_event", "pattern": "proxy fight"}
+{"label": "financial_event", "pattern": "activist campaign"}
+{"label": "financial_event", "pattern": "poison pill"}
+{"label": "financial_event", "pattern": "golden parachute"}
+{"label": "financial_event", "pattern": "white knight"}
+{"label": "financial_event", "pattern": "crown jewel defense"}
+{"label": "financial_event", "pattern": "pac-man defense"}

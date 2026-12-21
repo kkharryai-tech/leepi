@@ -1,0 +1,67 @@
+Generate a set of **study flashcards** in JSON format based on the following extracted study content.
+
+## Extracted Study Content
+
+- **Subject**: {{ extract_concepts.subject | default('N/A') }}
+- **Difficulty Level**: {{ extract_concepts.difficulty_level | default('N/A') }}
+
+### Topics and Concepts
+{% for topic in (extract_concepts.topics or []) %}
+#### {{ topic.title | default('Untitled Topic') }}
+
+**Key Concepts:**
+{% for concept in (topic.key_concepts or []) %}
+- {{ concept }}
+{% endfor %}
+
+**Definitions:**
+{% for definition in (topic.definitions or []) %}
+- {{ definition }}
+{% endfor %}
+
+**Examples:**
+{% for example in (topic.examples or []) %}
+- {{ example }}
+{% endfor %}
+{% endfor %}
+{% if not (extract_concepts.topics or []) %}
+No topics were extracted from the study material.
+{% endif %}
+
+## Instructions
+
+Using the extracted study content above, generate a comprehensive set of flashcards as a JSON array. Each flashcard should test a distinct concept, definition, or relationship from the material.
+
+Generate flashcards in the following categories:
+1. **Definition cards** -- Question asks for the definition of a key term; answer provides the precise definition.
+2. **Concept cards** -- Question tests understanding of a key concept; answer explains the concept clearly.
+3. **Application cards** -- Question presents a scenario; answer applies the correct concept or principle.
+4. **Comparison cards** -- Question asks to distinguish between two related concepts; answer highlights key differences.
+
+Requirements:
+- Generate at least 3 flashcards per topic (more for topics with many concepts)
+- Questions should be clear and unambiguous
+- Answers should be concise but complete (1-3 sentences)
+- Include the topic name and difficulty level for each card
+- Vary question types across the set
+
+Output the flashcards as a valid JSON object with this exact structure:
+
+```json
+{
+  "subject": "the subject name",
+  "total_cards": <number>,
+  "flashcards": [
+    {
+      "id": 1,
+      "topic": "topic title",
+      "question": "the question text",
+      "answer": "the answer text",
+      "difficulty": "basic|intermediate|advanced",
+      "card_type": "definition|concept|application|comparison"
+    }
+  ]
+}
+```
+
+Output ONLY the JSON object with no additional text, markdown formatting, or code fences.

@@ -1,0 +1,76 @@
+# Python
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Git
+.git/
+.gitignore
+
+# Docker
+Dockerfile
+.dockerignore
+docker-compose*.yml
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+tests/
+
+# Data files
+*.db
+*.sqlite3
+uploads/
+data/
+logs/
+*.log
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Documentation
+docs/
+*.md
+!README.md
+
+# Miscellaneous
+.DS_Store
+Thumbs.db
+node_modules/
+
+# Large data directories
+scripts/
+!scripts/init_db.py
+scripts/*.log
+qdrant_data/
+chroma_db/
+*.db
+*.sqlite3
+models/
+# NER model packages excluded (downloaded from HuggingFace in Dockerfile)
+# Doc classifier config files still needed via COPY . .
+!models/doc_classifier/
+!models/doc_classifier/**
+# Query router sklearn classifier (25KB pickle)
+!models/query_router/
+!models/query_router/**
+cache/
+.cache/
+huggingface/

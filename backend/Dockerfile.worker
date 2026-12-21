@@ -1,0 +1,84 @@
+# Celery worker + Beat scheduler for maintenance + enrichment + classification.
+# Full enrichment pipeline: NER (6-model domain chain) + YAKE Hybrid + PG + Qdrant + KG.
+# FastFit document classification. Nightly maintenance (retention, purge).
+# ~1.2GB image (vs ~5GB for full requirements.txt).
+FROM python:3.11-slim
+
+WORKDIR /app
+
+# System dependencies: libpq5 (asyncpg), curl (model download)
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    libpq5 curl \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY requirements.worker.txt .
+RUN pip install --no-cache-dir -r requirements.worker.txt
+
+# Core spaCy model (OntoNotes 18 types).
+#
+# PINNED VERSION: Must match Dockerfile and SPACY_CORE_MODEL_VERSION
+# in backend/app/platform/constants/ner_labels.py.
+# Both API and celery-worker must use the identical model binary so that
+# entity labels extracted at query time match those stored in Qdrant
+# during enrichment. If these diverge, metadata filters silently fail.
+RUN pip install --no-cache-dir https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.7.1/en_core_web_sm-3.7.1-py3-none-any.whl
+
+# Domain NER models for enrichment pipeline (downloaded from private HuggingFace repo)
+ARG HF_TOKEN
+RUN curl -fSL -H "Authorization: Bearer ${HF_TOKEN}" \
+    https://huggingface.co/kkharry/leepi-models/resolve/main/en_leepi_medical_md-1.0.0.tar.gz \
+    -o /tmp/en_leepi_medical_md.tar.gz \
+    && pip install /tmp/en_leepi_medical_md.tar.gz \
+    && rm /tmp/en_leepi_medical_md.tar.gz
+RUN curl -fSL -H "Authorization: Bearer ${HF_TOKEN}" \
+    https://huggingface.co/kkharry/leepi-models/resolve/main/en_leepi_financial_md-1.0.0.tar.gz \
+    -o /tmp/en_leepi_financial_md.tar.gz \
+    && pip install /tmp/en_leepi_financial_md.tar.gz \
+    && rm /tmp/en_leepi_financial_md.tar.gz
+RUN curl -fSL -H "Authorization: Bearer ${HF_TOKEN}" \
+    https://huggingface.co/kkharry/leepi-models/resolve/main/en_leepi_legal_md-1.0.0.tar.gz \
+    -o /tmp/en_leepi_legal_md.tar.gz \
+    && pip install /tmp/en_leepi_legal_md.tar.gz \
+    && rm /tmp/en_leepi_legal_md.tar.gz
+RUN curl -fSL -H "Authorization: Bearer ${HF_TOKEN}" \
+    https://huggingface.co/kkharry/leepi-models/resolve/main/en_leepi_scitech_md-1.0.0.tar.gz \
+    -o /tmp/en_leepi_scitech_md.tar.gz \
+    && pip install /tmp/en_leepi_scitech_md.tar.gz \
+    && rm /tmp/en_leepi_scitech_md.tar.gz
+RUN curl -fSL -H "Authorization: Bearer ${HF_TOKEN}" \
+    https://huggingface.co/kkharry/leepi-models/resolve/main/en_leepi_culture_md-1.0.0.tar.gz \
+    -o /tmp/en_leepi_culture_md.tar.gz \
+    && pip install /tmp/en_leepi_culture_md.tar.gz \
+    && rm /tmp/en_leepi_culture_md.tar.gz
+
+COPY . .
+
+# Run as non-root user for security
+# /app/models must be writable for runtime FastFit download
+RUN useradd -m -u 1000 appuser && mkdir -p /app/models && chown -R appuser:appuser /app
+USER appuser
+
+ENV PYTHONUNBUFFERED=1 ENVIRONMENT=production
+
+# FastFit model downloaded at RUNTIME (not build time) because
+# Railway doesn't pass env vars as Docker build args. HF_TOKEN must be
+# set as a regular env var on the celery-worker service.
+# The entrypoint script downloads the model on first boot if missing.
+CMD sh -c '\
+    if [ ! -f /app/models/doc_classifier_fastfit/model.safetensors ]; then \
+        echo "Downloading FastFit doc_classifier model from HuggingFace..."; \
+        mkdir -p /app/models/doc_classifier_fastfit && \
+        for f in model.safetensors config.json labels.json tokenizer.json tokenizer_config.json special_tokens_map.json vocab.txt; do \
+            curl -fSL -H "Authorization: Bearer ${HF_TOKEN}" \
+                https://huggingface.co/kkharry/leepi-models/resolve/main/doc_classifier_fastfit/$f \
+                -o /app/models/doc_classifier_fastfit/$f; \
+        done \
+        && echo "FastFit model downloaded ($(du -sh /app/models/doc_classifier_fastfit/ | cut -f1))" \
+        || echo "WARNING: FastFit model download failed — classification will return model_unavailable"; \
+    fi && \
+    celery -A app.platform.queue.celery_app worker \
+        --beat \
+        --loglevel=info \
+        --concurrency=${CELERY_CONCURRENCY:-4} \
+        --pool=${CELERY_POOL:-prefork} \
+        -Q ${CELERY_QUEUES:-maintenance,enrichment,default}'

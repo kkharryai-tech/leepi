@@ -1,0 +1,2107 @@
+{
+  "timestamp": "20260314_105209",
+  "num_samples": 50,
+  "num_variants": 8,
+  "source": "custom",
+  "total_elapsed_s": 520.0,
+  "ranking": [
+    "E_llamaindx",
+    "F_microsoft",
+    "G_vectara",
+    "H_combined",
+    "D_princeton",
+    "C_anti+low_t",
+    "B_antimerge",
+    "A_baseline"
+  ],
+  "variants": {
+    "A_baseline": {
+      "description": "Current production prompt, temp=0.7",
+      "temperature": 0.7,
+      "faithfulness_mean": 0.92,
+      "avg_answer_chars": 186.4,
+      "faithfulness_scores": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.5,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.6,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.6667,
+        1.0,
+        1.0,
+        1.0,
+        0.5,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.3333,
+        1.0,
+        1.0,
+        0.75,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.25,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.4,
+        1.0
+      ],
+      "nan_count": 0,
+      "samples": [
+        {
+          "question": "What is the diameter of Mercury and how long is its orbital period?",
+          "answer": "The diameter of Mercury is 4,879 km [1], and its orbital period is approximately 88 Earth days [1][2]."
+        },
+        {
+          "question": "Why is Venus hotter than Mercury despite being farther from the Sun?",
+          "answer": "Venus is hotter than Mercury despite being farther from the Sun due to a runaway greenhouse effect caused by its thick atmosphere of carbon dioxide [2], [6], [12]. This extreme heat is a result of the atmosphere trapping heat, making Venus the hottest planet in the Solar System with surface temperatures of about 465\u00b0C [2], [6], [12]. In contrast, Mercury, which is closest to the Sun, has no atmosphere [4] and temperatures range from -180\u00b0C at night to 430\u00b0C during the day [4], but its lack of at"
+        },
+        {
+          "question": "What is the composition of Earth's atmosphere?",
+          "answer": "The composition of Earth's atmosphere is 78% nitrogen, 21% oxygen, and 1% other gases [1]. This information is provided in the context, specifically in Source 1, which describes the characteristics of Earth."
+        },
+        {
+          "question": "How tall is Olympus Mons on Mars?",
+          "answer": "Olympus Mons on Mars is 21.9 km tall, which is nearly 3 times the height of Mount Everest [1]."
+        },
+        {
+          "question": "What are Jupiter's Galilean moons?",
+          "answer": "Jupiter's Galilean moons are Io, Europa, Ganymede, and Callisto [1]. These four moons are notable for being the largest and most well-known moons of Jupiter, and were discovered by Galileo Galilei."
+        },
+        {
+          "question": "Why would Saturn float in water?",
+          "answer": "Saturn would float in water because its density is less than that of water [1][2]. This means that Saturn's mass per unit volume is lower than water's, allowing it to float if placed in a sufficiently large body of water [1]."
+        },
+        {
+          "question": "Who discovered Uranus and when?",
+          "answer": "Uranus was discovered by William Herschel in 1781 [1]. It was the first planet discovered using a telescope [1]."
+        },
+        {
+          "question": "What are the wind speeds on Neptune?",
+          "answer": "The wind speeds on Neptune are approximately 2,100 km/h, making them the strongest in the Solar System [1]."
+        },
+        {
+          "question": "When was Pluto reclassified and how many moons does it have?",
+          "answer": "Pluto was reclassified as a dwarf planet in 2006 by the International Astronomical Union (IAU) [1]. It has five known moons: Charon, Nix, Hydra, Kerberos, and Styx [1]."
+        },
+        {
+          "question": "What is the largest object in the Asteroid Belt?",
+          "answer": "The largest object in the Asteroid Belt is Ceres, which is classified as a dwarf planet with a diameter of about 940 km [1]. This information is also consistent with other sources that mention the asteroid belt [3], [4], but [1] specifically states that Ceres is the largest object in the asteroid belt."
+        },
+        {
+          "question": "When did Germany invade Poland and what was their military strategy called?",
+          "answer": "Germany invaded Poland on September 1, 1939 [1]. Their military strategy was known as Blitzkrieg, which relied on fast-moving armored divisions supported by air power [1], [3]."
+        },
+        {
+          "question": "What role did Alan Turing play in WWII?",
+          "answer": "Alan Turing played a crucial role in WWII by leading a team at Bletchley Park that cracked the German Enigma codes [1]. This code-breaking effort, combined with the use of radar technology by the RAF, proved decisive in helping the British resist large-scale attacks by the German Luftwaffe [1]. Turing's work was instrumental in preventing Germany from achieving air superiority and ultimately led to the abandonment of plans to invade Britain [1]."
+        },
+        {
+          "question": "How many casualties did Germany suffer at the Battle of Stalingrad?",
+          "answer": "According to the context, Germany suffered approximately 800,000 casualties at the Battle of Stalingrad [1]. This battle, which took place from August 1942 to February 1943, was a turning point in the war and marked the beginning of the German retreat [1]."
+        },
+        {
+          "question": "How many ships were damaged at Pearl Harbor and how many Americans were killed?",
+          "answer": "At Pearl Harbor, 19 Navy ships were destroyed or damaged, including 8 battleships [1]. Additionally, the attack killed 2,403 Americans [1]."
+        },
+        {
+          "question": "What were the five beaches on D-Day?",
+          "answer": "The five beaches on D-Day were Utah, Omaha, Gold, Juno, and Sword [1][2]. These beaches were the landing sites for the Allied invasion of Normandy, France, which was the largest seaborne invasion in history [2]."
+        },
+        {
+          "question": "How many Jews were killed in the Holocaust?",
+          "answer": "According to the provided context, six million Jews were killed in the Holocaust [1]."
+        },
+        {
+          "question": "When did Hitler die and how?",
+          "answer": "Hitler died on April 30, 1945, by committing suicide in his bunker in Berlin [1][2]."
+        },
+        {
+          "question": "How many people were killed immediately by the atomic bombs?",
+          "answer": "The atomic bombs dropped on Hiroshima and Nagasaki immediately killed approximately 80,000 and 40,000 people, respectively [1]. This totals to around 120,000 immediate deaths from the two atomic bombs [1]."
+        },
+        {
+          "question": "What was the Marshall Plan and how much aid did it provide?",
+          "answer": "The Marshall Plan was a plan that provided economic aid to rebuild Western European economies [1]. It provided over $13 billion (approximately $150 billion in 2023 dollars) in economic aid [1]. The plan was established in 1948 [1]."
+        },
+        {
+          "question": "What was the estimated total death toll of World War II?",
+          "answer": "The estimated total death toll of World War II was 70-85 million fatalities [1]."
+        },
+        {
+          "question": "How many times does the human heart beat per day and how much blood does it pump?",
+          "answer": "The human heart beats approximately 100,000 times per day, pumping about 7,570 liters (2,000 gallons) of blood [1]. This information is provided in the context of the Cardiovascular System, highlighting the heart's significant role in circulating blood throughout the body."
+        },
+        {
+          "question": "What is the normal blood pressure reading?",
+          "answer": "According to the context, a normal blood pressure reading is defined as less than 120 mmHg for systolic (when the heart contracts) and less than 80 mmHg for diastolic (when the heart relaxes) [1], [2]. High blood pressure (hypertension) is consistently above 130/80 mmHg [1], [2]. Therefore, the normal blood pressure reading is below 120/80 mmHg [1]."
+        },
+        {
+          "question": "How many alveoli are in the lungs and what surface area do they provide?",
+          "answer": "The lungs contain approximately 300 million alveoli, providing a surface area of about 70 square meters for gas exchange [1]. This information is consistent across the provided sources, with no conflicting data regarding the number of alveoli and their surface area [1]."
+        },
+        {
+          "question": "How many neurons does the human brain contain?",
+          "answer": "The human brain contains approximately 86 billion neurons [1]."
+        },
+        {
+          "question": "How long is the digestive tract and how long does food take to pass through it?",
+          "answer": "The digestive tract is approximately 9 meters (30 feet) long from mouth to anus [2], [3]. Food typically takes 24-72 hours to pass through the entire digestive system [1]."
+        },
+        {
+          "question": "How many bones does an adult human have vs. a baby?",
+          "answer": "An adult human has 206 bones, whereas a baby is born with approximately 270 bones [1]. During development, some of these bones fuse together, resulting in the lower number of bones in adults [1]."
+        },
+        {
+          "question": "What is the smallest bone in the human body?",
+          "answer": "The smallest bone in the human body is the stapes, located in the middle ear, which is only 3 mm long [1]. This information is also consistent with [2], which mentions the femur as the longest and strongest bone but does not provide information about the smallest bone. However, [1] specifically states that the stapes is the smallest bone."
+        },
+        {
+          "question": "What percentage of white blood cells are neutrophils?",
+          "answer": "Neutrophils are the most abundant type of white blood cells, making up 60-70% of them [1]."
+        },
+        {
+          "question": "How much does the liver weigh and how many functions does it perform?",
+          "answer": "The liver weighs about 1.5 kg and performs over 500 metabolic functions [1]."
+        },
+        {
+          "question": "What percentage of body weight does the brain use in oxygen consumption?",
+          "answer": "The brain uses 20% of the body's oxygen despite being only 2% of body weight [1], [2]."
+        },
+        {
+          "question": "Who coined the term 'machine learning' and when?",
+          "answer": "The term 'machine learning' was coined by Arthur Samuel in 1959 [1], [2]."
+        },
+        {
+          "question": "What is the sigmoid function formula used in logistic regression?",
+          "answer": "The sigmoid function formula used in logistic regression is \u03c3(z) = 1/(1+e^(-z)) [1]. This function is utilized to predict probabilities in logistic regression, which is a classification algorithm despite its name, and is commonly applied in tasks such as spam detection and disease diagnosis [1]."
+        },
+        {
+          "question": "How many trees does a Random Forest typically use?",
+          "answer": "A Random Forest typically uses 100-500 trees [1]."
+        },
+        {
+          "question": "What is the time complexity of K-Means clustering?",
+          "answer": "The time complexity of K-Means clustering is O(nkt), where n is the number of samples, k is the number of clusters, and t is the number of iterations [1][2]."
+        },
+        {
+          "question": "When was the Transformer architecture introduced and what was the paper called?",
+          "answer": "The Transformer architecture was introduced in 2017 [1], and the paper was called \"Attention Is All You Need\" by Vaswani et al. [1]. This paper introduced the self-attention mechanism, which computes Query, Key, Value matrices [1][6]."
+        },
+        {
+          "question": "What is the bias-variance tradeoff formula?",
+          "answer": "The bias-variance tradeoff formula is the total error, which is the sum of the bias squared, variance, and irreducible noise, represented as: bias\u00b2 + variance + irreducible noise [1]. The goal is to minimize this total error."
+        },
+        {
+          "question": "What is the typical dropout rate for neural networks?",
+          "answer": "The typical dropout rate for neural networks is 20-50% [1], which helps prevent overfitting by randomly zeroing neurons."
+        },
+        {
+          "question": "What year was AlexNet created and what competition did it win?",
+          "answer": "AlexNet was created in 2012 and it won the ImageNet competition [1]."
+        },
+        {
+          "question": "What problem does LSTM solve that standard RNNs have?",
+          "answer": "LSTM (Long Short-Term Memory) solves the vanishing gradient problem that standard RNNs (Recurrent Neural Networks) have [1]. This is achieved through the use of gates, specifically the forget, input, and output gates [1]."
+        },
+        {
+          "question": "What is the typical learning rate for gradient descent?",
+          "answer": "The typical learning rate for gradient descent typically starts at 0.001-0.01 [1]."
+        },
+        {
+          "question": "What is price elasticity of demand and what formula is used?",
+          "answer": "Price elasticity of demand (PED) measures the responsiveness of the quantity demanded of a good to a change in its price [1]. The formula used to calculate PED is: PED = % change in quantity demanded / % change in price [1]. This means that if the percentage change in quantity demanded is greater than the percentage change in price, the good is considered elastic (PED > 1), whereas if the percentage change in quantity demanded is less than the percentage change in price, the good is considered i"
+        },
+        {
+          "question": "What was the US GDP in 2022?",
+          "answer": "The US GDP in 2022 was approximately $25.5 trillion [1][2]."
+        },
+        {
+          "question": "What is the Federal Reserve's inflation target?",
+          "answer": "The Federal Reserve's inflation target is 2% annual inflation [1], [2]. This target is mentioned in multiple sources, emphasizing the importance of maintaining a stable inflation rate to support economic growth [1], [2]."
+        },
+        {
+          "question": "What was the peak inflation rate in Zimbabwe in 2008?",
+          "answer": "The peak inflation rate in Zimbabwe in 2008 was 79.6 billion percent per month [1]."
+        },
+        {
+          "question": "What is the fiscal multiplier and what is its typical range?",
+          "answer": "The fiscal multiplier measures the total economic impact per dollar of government spending [1]. According to the context, the fiscal multiplier is estimated to be between 0.5 and 2.5, depending on economic conditions [1]. This range suggests that the fiscal multiplier can vary significantly based on the state of the economy [1], [4]."
+        },
+        {
+          "question": "How many member nations does the WTO have?",
+          "answer": "The World Trade Organization (WTO) has 164 member nations [1]."
+        },
+        {
+          "question": "What HHI value indicates a highly concentrated market?",
+          "answer": "A highly concentrated market is indicated by a Herfindahl-Hirschman Index (HHI) value of greater than 2,500 [1][2]."
+        },
+        {
+          "question": "What is the money multiplier formula?",
+          "answer": "The money multiplier formula is 1/reserve requirement [1]. For example, a 10% reserve requirement would result in a money multiplier of 10x [1]."
+        },
+        {
+          "question": "What has an inverted yield curve historically predicted?",
+          "answer": "An inverted yield curve has historically predicted every US recession since 1955, with one false positive [1]. This is also mentioned in [3], which further supports the idea that an inverted yield curve is a reliable predictor of recessions."
+        },
+        {
+          "question": "How large was the Lehman Brothers bankruptcy?",
+          "answer": "The Lehman Brothers bankruptcy was the largest in US history at $639 billion in assets [1]."
+        }
+      ]
+    },
+    "B_antimerge": {
+      "description": "Anti-merge prompt + chunk separators, temp=0.7",
+      "temperature": 0.7,
+      "faithfulness_mean": 0.936,
+      "avg_answer_chars": 139.8,
+      "faithfulness_scores": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.25,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.3333,
+        0.8,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.75,
+        1.0,
+        1.0,
+        1.0,
+        0.3333,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.3333,
+        1.0
+      ],
+      "nan_count": 0,
+      "samples": [
+        {
+          "question": "What is the diameter of Mercury and how long is its orbital period?",
+          "answer": "The diameter of Mercury is 4,879 km [1], and its orbital period is 88 Earth days [1][2]."
+        },
+        {
+          "question": "Why is Venus hotter than Mercury despite being farther from the Sun?",
+          "answer": "Venus is hotter than Mercury despite being farther from the Sun because of a runaway greenhouse effect from its thick atmosphere of carbon dioxide [2], [6], [12]. This extreme heat is caused by the atmosphere trapping heat, making Venus the hottest planet in the Solar System with surface temperatures of about 465\u00b0C [2], [6], [12]."
+        },
+        {
+          "question": "What is the composition of Earth's atmosphere?",
+          "answer": "The composition of Earth's atmosphere is 78% nitrogen, 21% oxygen, and 1% other gases [1]."
+        },
+        {
+          "question": "How tall is Olympus Mons on Mars?",
+          "answer": "Olympus Mons on Mars is 21.9 km tall, which is nearly 3 times the height of Mount Everest [1]."
+        },
+        {
+          "question": "What are Jupiter's Galilean moons?",
+          "answer": "According to [1], Jupiter's Galilean moons are Io, Europa, Ganymede, and Callisto."
+        },
+        {
+          "question": "Why would Saturn float in water?",
+          "answer": "Saturn would float in water because its density is less than water [1], [2]. This is stated in both Source 1 and Source 2, which provide the same information about Saturn's density in relation to water."
+        },
+        {
+          "question": "Who discovered Uranus and when?",
+          "answer": "Uranus was discovered by William Herschel in 1781 [1]."
+        },
+        {
+          "question": "What are the wind speeds on Neptune?",
+          "answer": "The wind speeds on Neptune reach speeds of 2,100 km/h [1]."
+        },
+        {
+          "question": "When was Pluto reclassified and how many moons does it have?",
+          "answer": "Pluto was reclassified as a dwarf planet in 2006 by the International Astronomical Union (IAU) [1]. According to the same source, Pluto has five known moons: Charon, Nix, Hydra, Kerberos, and Styx [1]."
+        },
+        {
+          "question": "What is the largest object in the Asteroid Belt?",
+          "answer": "The largest object in the Asteroid Belt is Ceres, which is classified as a dwarf planet with a diameter of about 940 km [1]."
+        },
+        {
+          "question": "When did Germany invade Poland and what was their military strategy called?",
+          "answer": "Germany invaded Poland on September 1, 1939 [1]. Their military strategy was known as Blitzkrieg, which relied on fast-moving armored divisions supported by air power [1] and also mentioned in [3]."
+        },
+        {
+          "question": "What role did Alan Turing play in WWII?",
+          "answer": "Alan Turing played a crucial role in WWII by leading a team at Bletchley Park that cracked the German Enigma codes [1]. This achievement, combined with the RAF's use of radar technology, proved decisive in helping the RAF overcome the large-scale attacks by the German Luftwaffe [1]."
+        },
+        {
+          "question": "How many casualties did Germany suffer at the Battle of Stalingrad?",
+          "answer": "According to [1], Germany suffered approximately 800,000 casualties at the Battle of Stalingrad."
+        },
+        {
+          "question": "How many ships were damaged at Pearl Harbor and how many Americans were killed?",
+          "answer": "At Pearl Harbor, 19 Navy ships were destroyed or damaged, including 8 battleships, and 2,403 Americans were killed [1]."
+        },
+        {
+          "question": "What were the five beaches on D-Day?",
+          "answer": "The five beaches on D-Day were: Utah, Omaha, Gold, Juno, and Sword [1], [2]. These sources confirm that the Allied invasion of Normandy, France, involved landings on these five beaches."
+        },
+        {
+          "question": "How many Jews were killed in the Holocaust?",
+          "answer": "According to [1], six million Jews were killed in the Holocaust."
+        },
+        {
+          "question": "When did Hitler die and how?",
+          "answer": "Hitler died on April 30, 1945, by committing suicide in his bunker in Berlin [1][2]."
+        },
+        {
+          "question": "How many people were killed immediately by the atomic bombs?",
+          "answer": "The atomic bombs dropped on Hiroshima and Nagasaki killed approximately 80,000 and 40,000 people immediately, respectively [1]. In total, the immediate death toll from the atomic bombs was approximately 120,000 people [1]."
+        },
+        {
+          "question": "What was the Marshall Plan and how much aid did it provide?",
+          "answer": "The Marshall Plan provided over $13 billion (approximately $150 billion in 2023 dollars) in economic aid to rebuild Western European economies [1]. This plan was established in 1948 [1]."
+        },
+        {
+          "question": "What was the estimated total death toll of World War II?",
+          "answer": "The estimated total death toll of World War II was 70-85 million fatalities [1]."
+        },
+        {
+          "question": "How many times does the human heart beat per day and how much blood does it pump?",
+          "answer": "The human heart beats approximately 100,000 times per day and pumps about 7,570 liters (2,000 gallons) of blood [1]."
+        },
+        {
+          "question": "What is the normal blood pressure reading?",
+          "answer": "The normal blood pressure reading is defined as consistently below 120/80 mmHg for systolic and diastolic, respectively [1]. However, sources [1] and [2] also mention that high blood pressure (hypertension) is defined as consistently above 130/80 mmHg, implying that a normal reading would be below this threshold [1][2]."
+        },
+        {
+          "question": "How many alveoli are in the lungs and what surface area do they provide?",
+          "answer": "The lungs contain approximately 300 million alveoli, which provide a surface area of about 70 square meters for gas exchange [1]."
+        },
+        {
+          "question": "How many neurons does the human brain contain?",
+          "answer": "The human brain contains approximately 86 billion neurons [1]."
+        },
+        {
+          "question": "How long is the digestive tract and how long does food take to pass through it?",
+          "answer": "The digestive tract is approximately 9 meters (30 feet) long from mouth to anus [2], [3]. Food typically takes 24-72 hours to pass through the entire digestive system [1]."
+        },
+        {
+          "question": "How many bones does an adult human have vs. a baby?",
+          "answer": "An adult human has 206 bones, whereas a baby is born with approximately 270 bones [1]. As the baby develops, some of these bones fuse together, resulting in the adult number of 206 bones [1]."
+        },
+        {
+          "question": "What is the smallest bone in the human body?",
+          "answer": "The smallest bone in the human body is the stapes in the middle ear, which is only 3 mm long [1]."
+        },
+        {
+          "question": "What percentage of white blood cells are neutrophils?",
+          "answer": "Neutrophils make up 60-70% of white blood cells [1]."
+        },
+        {
+          "question": "How much does the liver weigh and how many functions does it perform?",
+          "answer": "The liver weighs about 1.5 kg and performs over 500 metabolic functions [1]."
+        },
+        {
+          "question": "What percentage of body weight does the brain use in oxygen consumption?",
+          "answer": "The brain uses 20% of the body's oxygen despite being only 2% of body weight [1], [2]."
+        },
+        {
+          "question": "Who coined the term 'machine learning' and when?",
+          "answer": "The term 'machine learning' was coined by Arthur Samuel in 1959 [1], [2]."
+        },
+        {
+          "question": "What is the sigmoid function formula used in logistic regression?",
+          "answer": "The sigmoid function formula used in logistic regression is \u03c3(z) = 1/(1+e^(-z)) [1]."
+        },
+        {
+          "question": "How many trees does a Random Forest typically use?",
+          "answer": "A Random Forest typically uses 100-500 trees [1]."
+        },
+        {
+          "question": "What is the time complexity of K-Means clustering?",
+          "answer": "The time complexity of K-Means clustering is O(nkt), where n=samples, k=clusters, and t=iterations [1]. This information is also corroborated by another source, which also states the time complexity as O(nkt) [2]."
+        },
+        {
+          "question": "When was the Transformer architecture introduced and what was the paper called?",
+          "answer": "The Transformer architecture was introduced in 2017, and the paper was called \"Attention Is All You Need\" by Vaswani et al. [1]."
+        },
+        {
+          "question": "What is the bias-variance tradeoff formula?",
+          "answer": "The bias-variance tradeoff formula is bias\u00b2 + variance + irreducible noise, with the goal of minimizing total error [1]."
+        },
+        {
+          "question": "What is the typical dropout rate for neural networks?",
+          "answer": "The typical dropout rate for neural networks is 20-50% [1]. This is used to prevent neural network overfitting."
+        },
+        {
+          "question": "What year was AlexNet created and what competition did it win?",
+          "answer": "AlexNet was created in 2012 and it won the ImageNet competition [1]."
+        },
+        {
+          "question": "What problem does LSTM solve that standard RNNs have?",
+          "answer": "LSTM (Long Short-Term Memory) solves the vanishing gradient problem that standard RNNs (Recurrent Neural Networks) have, by using gates (forget, input, output) [1]."
+        },
+        {
+          "question": "What is the typical learning rate for gradient descent?",
+          "answer": "The typical learning rate for gradient descent starts at 0.001-0.01 [1]."
+        },
+        {
+          "question": "What is price elasticity of demand and what formula is used?",
+          "answer": "Price elasticity of demand (PED) measures the responsiveness of the quantity demanded of a good to a change in its price [1]. The formula used to calculate PED is: PED = % change in quantity demanded / % change in price [1]. This means that if the percentage change in quantity demanded is greater than the percentage change in price, the good is considered elastic (PED > 1), and if it's less, the good is considered inelastic (PED < 1) [1][8]."
+        },
+        {
+          "question": "What was the US GDP in 2022?",
+          "answer": "The US GDP in 2022 was approximately $25.5 trillion [1], [2]."
+        },
+        {
+          "question": "What is the Federal Reserve's inflation target?",
+          "answer": "The Federal Reserve targets 2% annual inflation [1], [2]. This information is consistently stated in both Source 1 and Source 2."
+        },
+        {
+          "question": "What was the peak inflation rate in Zimbabwe in 2008?",
+          "answer": "The peak inflation rate in Zimbabwe in 2008 was 79.6 billion percent per month [1]."
+        },
+        {
+          "question": "What is the fiscal multiplier and what is its typical range?",
+          "answer": "The fiscal multiplier measures the total economic impact per dollar of government spending [1]. According to the context, the fiscal multiplier is estimated to be between 0.5 and 2.5, depending on economic conditions [1]. This range indicates the potential variation in the multiplier's effect on the economy."
+        },
+        {
+          "question": "How many member nations does the WTO have?",
+          "answer": "The World Trade Organization (WTO) has 164 member nations [1]."
+        },
+        {
+          "question": "What HHI value indicates a highly concentrated market?",
+          "answer": "A highly concentrated market is indicated by a Herfindahl-Hirschman Index (HHI) value of >2,500 [1], [2]."
+        },
+        {
+          "question": "What is the money multiplier formula?",
+          "answer": "The money multiplier formula is 1/reserve requirement [1]. For example, a 10% reserve requirement would result in a 10x multiplier [1]."
+        },
+        {
+          "question": "What has an inverted yield curve historically predicted?",
+          "answer": "An inverted yield curve has historically predicted every US recession since 1955, with one false positive [1]. This information is also mentioned in [3], which states that an inverted yield curve has predicted every US recession since 1955 with one false positive, although it does not provide additional details beyond what is mentioned in [1]."
+        },
+        {
+          "question": "How large was the Lehman Brothers bankruptcy?",
+          "answer": "The Lehman Brothers bankruptcy was the largest in US history at $639 billion in assets [1]."
+        }
+      ]
+    },
+    "C_anti+low_t": {
+      "description": "Anti-merge prompt + chunk separators, temp=0.1",
+      "temperature": 0.1,
+      "faithfulness_mean": 0.9567,
+      "avg_answer_chars": 138.3,
+      "faithfulness_scores": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.3333,
+        0.6667,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.3333,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.5,
+        1.0
+      ],
+      "nan_count": 0,
+      "samples": [
+        {
+          "question": "What is the diameter of Mercury and how long is its orbital period?",
+          "answer": "The diameter of Mercury is 4,879 km [1], and its orbital period is 88 Earth days [1][2]."
+        },
+        {
+          "question": "Why is Venus hotter than Mercury despite being farther from the Sun?",
+          "answer": "Venus is hotter than Mercury despite being farther from the Sun due to a runaway greenhouse effect from its thick atmosphere of carbon dioxide [2], [6], [12]. This extreme heat is caused by the atmosphere trapping heat, resulting in surface temperatures of about 465\u00b0C [2], [6], [12]. In contrast, Mercury, which is closest to the Sun, has no atmosphere [4] and temperatures range from -180\u00b0C at night to 430\u00b0C during the day [4]."
+        },
+        {
+          "question": "What is the composition of Earth's atmosphere?",
+          "answer": "The composition of Earth's atmosphere is 78% nitrogen, 21% oxygen, and 1% other gases [1]."
+        },
+        {
+          "question": "How tall is Olympus Mons on Mars?",
+          "answer": "Olympus Mons on Mars is 21.9 km tall, which is nearly 3 times the height of Mount Everest [1]."
+        },
+        {
+          "question": "What are Jupiter's Galilean moons?",
+          "answer": "Jupiter's Galilean moons are Io, Europa, Ganymede, and Callisto [1]."
+        },
+        {
+          "question": "Why would Saturn float in water?",
+          "answer": "Saturn would float in water because its density is less than that of water [1]. This means that if Saturn were placed in a sufficiently large body of water, it would float [1][2]."
+        },
+        {
+          "question": "Who discovered Uranus and when?",
+          "answer": "Uranus was discovered by William Herschel in 1781 [1]."
+        },
+        {
+          "question": "What are the wind speeds on Neptune?",
+          "answer": "The wind speeds on Neptune reach speeds of 2,100 km/h [1]."
+        },
+        {
+          "question": "When was Pluto reclassified and how many moons does it have?",
+          "answer": "Pluto was reclassified as a dwarf planet in 2006 by the International Astronomical Union (IAU) [1]. According to the same source, Pluto has five known moons: Charon, Nix, Hydra, Kerberos, and Styx [1]."
+        },
+        {
+          "question": "What is the largest object in the Asteroid Belt?",
+          "answer": "The largest object in the Asteroid Belt is Ceres, which is classified as a dwarf planet with a diameter of about 940 km [1]."
+        },
+        {
+          "question": "When did Germany invade Poland and what was their military strategy called?",
+          "answer": "Germany invaded Poland on September 1, 1939 [1]. Their military strategy was known as Blitzkrieg, which relied on fast-moving armored divisions supported by air power [1]."
+        },
+        {
+          "question": "What role did Alan Turing play in WWII?",
+          "answer": "Alan Turing played a crucial role in WWII by leading a team at Bletchley Park that cracked the German Enigma codes [1]. This code-breaking effort, combined with the RAF's use of radar technology, proved decisive in helping the RAF overcome the large-scale attacks by the German Luftwaffe [1]."
+        },
+        {
+          "question": "How many casualties did Germany suffer at the Battle of Stalingrad?",
+          "answer": "According to [1], Germany suffered approximately 800,000 casualties at the Battle of Stalingrad."
+        },
+        {
+          "question": "How many ships were damaged at Pearl Harbor and how many Americans were killed?",
+          "answer": "At Pearl Harbor, 19 Navy ships were destroyed or damaged, including 8 battleships, and 2,403 Americans were killed [1]."
+        },
+        {
+          "question": "What were the five beaches on D-Day?",
+          "answer": "The five beaches on D-Day were Utah, Omaha, Gold, Juno, and Sword [1], [2]. These beaches were the landing sites for the Allied invasion of Normandy, France, on June 6, 1944 [2]."
+        },
+        {
+          "question": "How many Jews were killed in the Holocaust?",
+          "answer": "According to [1], six million Jews were killed in the Holocaust."
+        },
+        {
+          "question": "When did Hitler die and how?",
+          "answer": "Hitler died on April 30, 1945, by committing suicide in his bunker in Berlin [1], [2]."
+        },
+        {
+          "question": "How many people were killed immediately by the atomic bombs?",
+          "answer": "The atomic bombs dropped on Hiroshima and Nagasaki immediately killed approximately 80,000 and 40,000 people, respectively [1]. In total, the immediate death toll from the atomic bombs was approximately 120,000 people [1]."
+        },
+        {
+          "question": "What was the Marshall Plan and how much aid did it provide?",
+          "answer": "The Marshall Plan provided over $13 billion (approximately $150 billion in 2023 dollars) in economic aid to rebuild Western European economies [1]. It was established in 1948 [1]."
+        },
+        {
+          "question": "What was the estimated total death toll of World War II?",
+          "answer": "The estimated total death toll of World War II was 70-85 million fatalities [1]."
+        },
+        {
+          "question": "How many times does the human heart beat per day and how much blood does it pump?",
+          "answer": "The human heart beats approximately 100,000 times per day and pumps about 7,570 liters (2,000 gallons) of blood [1]."
+        },
+        {
+          "question": "What is the normal blood pressure reading?",
+          "answer": "Normal blood pressure is defined as consistently below 120/80 mmHg for systolic and diastolic, respectively [1]. However, it's also stated that high blood pressure (hypertension) is defined as consistently above 130/80 mmHg [1][2], implying that a normal reading would be below this threshold."
+        },
+        {
+          "question": "How many alveoli are in the lungs and what surface area do they provide?",
+          "answer": "The lungs contain approximately 300 million alveoli, providing a surface area of about 70 square meters for gas exchange [1]."
+        },
+        {
+          "question": "How many neurons does the human brain contain?",
+          "answer": "The human brain contains approximately 86 billion neurons [1]."
+        },
+        {
+          "question": "How long is the digestive tract and how long does food take to pass through it?",
+          "answer": "The digestive tract is approximately 9 meters (30 feet) long from mouth to anus [2], [3]. Food typically takes 24-72 hours to pass through the entire digestive system [1]."
+        },
+        {
+          "question": "How many bones does an adult human have vs. a baby?",
+          "answer": "An adult human has 206 bones [1], whereas a baby is born with approximately 270 bones [1]. This difference occurs because some of the bones in a baby fuse together during development [1]."
+        },
+        {
+          "question": "What is the smallest bone in the human body?",
+          "answer": "The smallest bone in the human body is the stapes in the middle ear, which is only 3 mm long [1]."
+        },
+        {
+          "question": "What percentage of white blood cells are neutrophils?",
+          "answer": "Neutrophils make up 60-70% of white blood cells [1]."
+        },
+        {
+          "question": "How much does the liver weigh and how many functions does it perform?",
+          "answer": "The liver weighs about 1.5 kg and performs over 500 metabolic functions [1]."
+        },
+        {
+          "question": "What percentage of body weight does the brain use in oxygen consumption?",
+          "answer": "The brain uses 20% of the body's oxygen despite being only 2% of body weight [1], [2]."
+        },
+        {
+          "question": "Who coined the term 'machine learning' and when?",
+          "answer": "The term 'machine learning' was coined by Arthur Samuel in 1959 [1], [2]."
+        },
+        {
+          "question": "What is the sigmoid function formula used in logistic regression?",
+          "answer": "The sigmoid function formula used in logistic regression is \u03c3(z) = 1/(1+e^(-z)) [1]."
+        },
+        {
+          "question": "How many trees does a Random Forest typically use?",
+          "answer": "A Random Forest typically uses 100-500 trees [1]."
+        },
+        {
+          "question": "What is the time complexity of K-Means clustering?",
+          "answer": "The time complexity of K-Means clustering is O(nkt), where n is the number of samples, k is the number of clusters, and t is the number of iterations [1]. This is also confirmed in [2], which states the same time complexity O(nkt) for K-Means clustering."
+        },
+        {
+          "question": "When was the Transformer architecture introduced and what was the paper called?",
+          "answer": "The Transformer architecture was introduced in 2017, and the paper was called \"Attention Is All You Need\" by Vaswani et al. [1]."
+        },
+        {
+          "question": "What is the bias-variance tradeoff formula?",
+          "answer": "The bias-variance tradeoff formula is bias\u00b2 + variance + irreducible noise, with the goal of minimizing total error [1]."
+        },
+        {
+          "question": "What is the typical dropout rate for neural networks?",
+          "answer": "The typical dropout rate for neural networks is 20-50% [1]. This is used to prevent neural network overfitting."
+        },
+        {
+          "question": "What year was AlexNet created and what competition did it win?",
+          "answer": "AlexNet was created in 2012 and it won the ImageNet competition [1]."
+        },
+        {
+          "question": "What problem does LSTM solve that standard RNNs have?",
+          "answer": "LSTM (Long Short-Term Memory) solves the vanishing gradient problem that standard RNNs (Recurrent Neural Networks) have, by using gates (forget, input, output) [1]."
+        },
+        {
+          "question": "What is the typical learning rate for gradient descent?",
+          "answer": "The typical learning rate for gradient descent typically starts at 0.001-0.01 [1]."
+        },
+        {
+          "question": "What is price elasticity of demand and what formula is used?",
+          "answer": "Price elasticity of demand (PED) measures the responsiveness of the quantity demanded of a good to a change in its price [1]. The formula used to calculate PED is: PED = % change in quantity demanded / % change in price [1]. This means that PED shows how much the quantity demanded of a good changes when its price changes, and it is used to classify goods as elastic (PED > 1) or inelastic (PED < 1) [1][8]."
+        },
+        {
+          "question": "What was the US GDP in 2022?",
+          "answer": "The US GDP in 2022 was approximately $25.5 trillion [1], [2]."
+        },
+        {
+          "question": "What is the Federal Reserve's inflation target?",
+          "answer": "The Federal Reserve targets 2% annual inflation [1], [2]. This information is consistently stated in both Source 1 and Source 2."
+        },
+        {
+          "question": "What was the peak inflation rate in Zimbabwe in 2008?",
+          "answer": "The peak inflation rate in Zimbabwe in 2008 was 79.6 billion percent per month [1]."
+        },
+        {
+          "question": "What is the fiscal multiplier and what is its typical range?",
+          "answer": "The fiscal multiplier measures the total economic impact per dollar of government spending [1]. According to the context, the fiscal multiplier is estimated to be between 0.5 and 2.5, depending on economic conditions [1]."
+        },
+        {
+          "question": "How many member nations does the WTO have?",
+          "answer": "The World Trade Organization (WTO) has 164 member nations [1]."
+        },
+        {
+          "question": "What HHI value indicates a highly concentrated market?",
+          "answer": "According to [1] and [2], a Herfindahl-Hirschman Index (HHI) value greater than 2,500 indicates a highly concentrated market."
+        },
+        {
+          "question": "What is the money multiplier formula?",
+          "answer": "The money multiplier formula is 1/reserve requirement [1]. For example, a 10% reserve requirement would result in a 10x multiplier [1]."
+        },
+        {
+          "question": "What has an inverted yield curve historically predicted?",
+          "answer": "An inverted yield curve has historically predicted every US recession since 1955, with one false positive [1]. This information is also partially repeated in [3], which mentions \"US recession since 1955 with one false positive\", but for the full context of the inverted yield curve's predictive power, [1] is the primary source."
+        },
+        {
+          "question": "How large was the Lehman Brothers bankruptcy?",
+          "answer": "The Lehman Brothers bankruptcy was the largest in US history at $639 billion in assets [1]."
+        }
+      ]
+    },
+    "D_princeton": {
+      "description": "Princeton ALCE: per-sentence cite, min subset, temp=0.7",
+      "temperature": 0.7,
+      "faithfulness_mean": 0.9767,
+      "avg_answer_chars": 105.0,
+      "faithfulness_scores": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.5,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.3333,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "nan_count": 0,
+      "samples": [
+        {
+          "question": "What is the diameter of Mercury and how long is its orbital period?",
+          "answer": "The diameter of Mercury is 4,879 km [1], and its orbital period is 88 Earth days [1], [2]."
+        },
+        {
+          "question": "Why is Venus hotter than Mercury despite being farther from the Sun?",
+          "answer": "Venus is hotter than Mercury despite being farther from the Sun due to a runaway greenhouse effect from its thick atmosphere of carbon dioxide [2], [6], [12]. This extreme heat is caused by the atmosphere trapping heat, making Venus the hottest planet in the Solar System with surface temperatures of about 465\u00b0C [2], [6], [12]."
+        },
+        {
+          "question": "What is the composition of Earth's atmosphere?",
+          "answer": "Earth's atmosphere is composed of 78% nitrogen, 21% oxygen, and 1% other gases [1], [3]."
+        },
+        {
+          "question": "How tall is Olympus Mons on Mars?",
+          "answer": "Olympus Mons on Mars is 21.9 km tall [1]."
+        },
+        {
+          "question": "What are Jupiter's Galilean moons?",
+          "answer": "Jupiter's Galilean moons are Io, Europa, Ganymede, and Callisto [1]."
+        },
+        {
+          "question": "Why would Saturn float in water?",
+          "answer": "Saturn would float in water because its density is less than water [1], [2]."
+        },
+        {
+          "question": "Who discovered Uranus and when?",
+          "answer": "Uranus was discovered by William Herschel in 1781 [1]."
+        },
+        {
+          "question": "What are the wind speeds on Neptune?",
+          "answer": "The wind speeds on Neptune reach speeds of 2,100 km/h [1]."
+        },
+        {
+          "question": "When was Pluto reclassified and how many moons does it have?",
+          "answer": "Pluto was reclassified as a dwarf planet in 2006 [1]. It has five known moons: Charon, Nix, Hydra, Kerberos, and Styx [1]."
+        },
+        {
+          "question": "What is the largest object in the Asteroid Belt?",
+          "answer": "The largest object in the Asteroid Belt is Ceres, which is classified as a dwarf planet with a diameter of about 940 km [1], [3]."
+        },
+        {
+          "question": "When did Germany invade Poland and what was their military strategy called?",
+          "answer": "Germany invaded Poland on September 1, 1939 [1], and their military strategy was known as Blitzkrieg (lightning war), which relied on fast-moving armored divisions supported by air power [1] [3]."
+        },
+        {
+          "question": "What role did Alan Turing play in WWII?",
+          "answer": "Alan Turing played a crucial role in WWII by leading a team at Bletchley Park that cracked the German Enigma codes [1], which proved decisive in the war, particularly in the RAF's defense against the German Luftwaffe [1]."
+        },
+        {
+          "question": "How many casualties did Germany suffer at the Battle of Stalingrad?",
+          "answer": "Germany suffered approximately 800,000 casualties at the Battle of Stalingrad [1]."
+        },
+        {
+          "question": "How many ships were damaged at Pearl Harbor and how many Americans were killed?",
+          "answer": "At Pearl Harbor, 19 Navy ships were destroyed or damaged, including 8 battleships, and 2,403 Americans were killed [1]."
+        },
+        {
+          "question": "What were the five beaches on D-Day?",
+          "answer": "The five beaches on D-Day were Utah, Omaha, Gold, Juno, and Sword [1], [2]."
+        },
+        {
+          "question": "How many Jews were killed in the Holocaust?",
+          "answer": "Six million Jews were killed in the Holocaust [1]."
+        },
+        {
+          "question": "When did Hitler die and how?",
+          "answer": "Hitler died on April 30, 1945, by committing suicide in his bunker in Berlin [1], [2]."
+        },
+        {
+          "question": "How many people were killed immediately by the atomic bombs?",
+          "answer": "The atomic bombs killed approximately 80,000 people immediately in Hiroshima [1] and approximately 40,000 people immediately in Nagasaki [1]."
+        },
+        {
+          "question": "What was the Marshall Plan and how much aid did it provide?",
+          "answer": "The Marshall Plan provided over $13 billion (approximately $150 billion in 2023 dollars) in economic aid to rebuild Western European economies [1]. It was established in 1948 [1]."
+        },
+        {
+          "question": "What was the estimated total death toll of World War II?",
+          "answer": "The estimated total death toll of World War II was 70-85 million fatalities [1]."
+        },
+        {
+          "question": "How many times does the human heart beat per day and how much blood does it pump?",
+          "answer": "The human heart beats approximately 100,000 times per day, pumping about 7,570 liters (2,000 gallons) of blood [1]."
+        },
+        {
+          "question": "What is the normal blood pressure reading?",
+          "answer": "Normal blood pressure is defined as less than 120/80 mmHg [1], [2]. High blood pressure (hypertension) is consistently above 130/80 mmHg [1], [2]."
+        },
+        {
+          "question": "How many alveoli are in the lungs and what surface area do they provide?",
+          "answer": "The lungs contain approximately 300 million alveoli, providing a surface area of about 70 square meters for gas exchange [1]."
+        },
+        {
+          "question": "How many neurons does the human brain contain?",
+          "answer": "The human brain contains approximately 86 billion neurons [1]."
+        },
+        {
+          "question": "How long is the digestive tract and how long does food take to pass through it?",
+          "answer": "The digestive tract is approximately 9 meters long [2], [3], and food typically takes 24-72 hours to pass through the entire digestive system [1]."
+        },
+        {
+          "question": "How many bones does an adult human have vs. a baby?",
+          "answer": "An adult human has 206 bones, whereas a baby is born with approximately 270 bones [1]."
+        },
+        {
+          "question": "What is the smallest bone in the human body?",
+          "answer": "The smallest bone in the human body is the stapes in the middle ear, which is only 3 mm long [1], [2]."
+        },
+        {
+          "question": "What percentage of white blood cells are neutrophils?",
+          "answer": "Neutrophils make up 60-70% of white blood cells [1]."
+        },
+        {
+          "question": "How much does the liver weigh and how many functions does it perform?",
+          "answer": "The liver weighs about 1.5 kg and performs over 500 metabolic functions [1]."
+        },
+        {
+          "question": "What percentage of body weight does the brain use in oxygen consumption?",
+          "answer": "The brain uses 20% of the body's oxygen despite being only 2% of body weight [1], [2]."
+        },
+        {
+          "question": "Who coined the term 'machine learning' and when?",
+          "answer": "The term 'machine learning' was coined by Arthur Samuel in 1959 [1], [2]."
+        },
+        {
+          "question": "What is the sigmoid function formula used in logistic regression?",
+          "answer": "The sigmoid function formula used in logistic regression is \u03c3(z) = 1/(1+e^(-z)) [1]."
+        },
+        {
+          "question": "How many trees does a Random Forest typically use?",
+          "answer": "A Random Forest typically uses 100-500 trees [1]."
+        },
+        {
+          "question": "What is the time complexity of K-Means clustering?",
+          "answer": "The time complexity of K-Means clustering is O(nkt), where n=samples, k=clusters, and t=iterations [1], [2]."
+        },
+        {
+          "question": "When was the Transformer architecture introduced and what was the paper called?",
+          "answer": "The Transformer architecture was introduced in 2017, in the paper \"Attention Is All You Need\" by Vaswani et al. [1], [6]."
+        },
+        {
+          "question": "What is the bias-variance tradeoff formula?",
+          "answer": "The bias-variance tradeoff formula is bias\u00b2 + variance + irreducible noise, with the goal of minimizing total error [1]."
+        },
+        {
+          "question": "What is the typical dropout rate for neural networks?",
+          "answer": "The typical dropout rate for neural networks is 20-50% [1], [2]."
+        },
+        {
+          "question": "What year was AlexNet created and what competition did it win?",
+          "answer": "AlexNet was created in 2012 and won the ImageNet competition [1], [6]."
+        },
+        {
+          "question": "What problem does LSTM solve that standard RNNs have?",
+          "answer": "LSTM solves the vanishing gradient problem that standard RNNs have, using gates (forget, input, output) [1]."
+        },
+        {
+          "question": "What is the typical learning rate for gradient descent?",
+          "answer": "The typical learning rate for gradient descent typically starts at 0.001-0.01 [1]."
+        },
+        {
+          "question": "What is price elasticity of demand and what formula is used?",
+          "answer": "Price elasticity of demand (PED) measures the responsiveness of demand to changes in price [1], and it is calculated using the formula: PED = % change in quantity demanded / % change in price [1], [8]."
+        },
+        {
+          "question": "What was the US GDP in 2022?",
+          "answer": "The US GDP in 2022 was approximately $25.5 trillion [1], [2]."
+        },
+        {
+          "question": "What is the Federal Reserve's inflation target?",
+          "answer": "The Federal Reserve targets 2% annual inflation [1], [2]."
+        },
+        {
+          "question": "What was the peak inflation rate in Zimbabwe in 2008?",
+          "answer": "The peak inflation rate in Zimbabwe in 2008 was 79.6 billion percent per month [1]."
+        },
+        {
+          "question": "What is the fiscal multiplier and what is its typical range?",
+          "answer": "The fiscal multiplier measures the total economic impact per dollar of government spending, with a typical range estimated between 0.5 and 2.5 depending on economic conditions [1], [4]."
+        },
+        {
+          "question": "How many member nations does the WTO have?",
+          "answer": "The World Trade Organization (WTO) has 164 member nations [1]."
+        },
+        {
+          "question": "What HHI value indicates a highly concentrated market?",
+          "answer": "A Herfindahl-Hirschman Index (HHI) value greater than 2,500 indicates a highly concentrated market [1], [2]."
+        },
+        {
+          "question": "What is the money multiplier formula?",
+          "answer": "The money multiplier formula is 1/reserve requirement [1]. For example, a 10% reserve requirement results in a 10x multiplier [1]."
+        },
+        {
+          "question": "What has an inverted yield curve historically predicted?",
+          "answer": "An inverted yield curve has historically predicted every US recession since 1955, with one false positive [1], [3]."
+        },
+        {
+          "question": "How large was the Lehman Brothers bankruptcy?",
+          "answer": "The Lehman Brothers bankruptcy was the largest in US history at $639 billion in assets [1]."
+        }
+      ]
+    },
+    "E_llamaindx": {
+      "description": "LlamaIndex: 'not prior knowledge' double ban, temp=0.7",
+      "temperature": 0.7,
+      "faithfulness_mean": 0.9867,
+      "avg_answer_chars": 113.2,
+      "faithfulness_scores": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.3333,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "nan_count": 0,
+      "samples": [
+        {
+          "question": "What is the diameter of Mercury and how long is its orbital period?",
+          "answer": "The diameter of Mercury is 4,879 km [1], and its orbital period is 88 Earth days [1], [2]."
+        },
+        {
+          "question": "Why is Venus hotter than Mercury despite being farther from the Sun?",
+          "answer": "Venus is hotter than Mercury despite being farther from the Sun because of a runaway greenhouse effect caused by its thick atmosphere of carbon dioxide [2], [6], [12]. This extreme heat is a result of the atmosphere trapping heat, making Venus the hottest planet in the Solar System with surface temperatures of about 465\u00b0C [2], [6], [12]."
+        },
+        {
+          "question": "What is the composition of Earth's atmosphere?",
+          "answer": "The composition of Earth's atmosphere is 78% nitrogen, 21% oxygen, and 1% other gases [1]."
+        },
+        {
+          "question": "How tall is Olympus Mons on Mars?",
+          "answer": "Olympus Mons on Mars is 21.9 km tall, nearly 3 times the height of Mount Everest [1]."
+        },
+        {
+          "question": "What are Jupiter's Galilean moons?",
+          "answer": "Jupiter's Galilean moons are Io, Europa, Ganymede, and Callisto [1]."
+        },
+        {
+          "question": "Why would Saturn float in water?",
+          "answer": "Saturn would float in water because its density is less than water [1], [2]."
+        },
+        {
+          "question": "Who discovered Uranus and when?",
+          "answer": "Uranus was discovered by William Herschel in 1781 [1]."
+        },
+        {
+          "question": "What are the wind speeds on Neptune?",
+          "answer": "The wind speeds on Neptune reach speeds of 2,100 km/h, which are the strongest winds in the Solar System [1]."
+        },
+        {
+          "question": "When was Pluto reclassified and how many moons does it have?",
+          "answer": "Pluto was reclassified as a dwarf planet in 2006 by the International Astronomical Union (IAU) [1]. It has five known moons: Charon, Nix, Hydra, Kerberos, and Styx [1]."
+        },
+        {
+          "question": "What is the largest object in the Asteroid Belt?",
+          "answer": "The largest object in the Asteroid Belt is Ceres, which is classified as a dwarf planet with a diameter of about 940 km [1]."
+        },
+        {
+          "question": "When did Germany invade Poland and what was their military strategy called?",
+          "answer": "Germany invaded Poland on September 1, 1939, and their military strategy was called Blitzkrieg (lightning war), which relied on fast-moving armored divisions supported by air power [1]."
+        },
+        {
+          "question": "What role did Alan Turing play in WWII?",
+          "answer": "Alan Turing played a crucial role in WWII by leading a team at Bletchley Park that cracked the German Enigma codes [1], which proved decisive in the war, particularly in the RAF's defense against large-scale attacks by the German Luftwaffe."
+        },
+        {
+          "question": "How many casualties did Germany suffer at the Battle of Stalingrad?",
+          "answer": "Germany suffered approximately 800,000 casualties at the Battle of Stalingrad [1]."
+        },
+        {
+          "question": "How many ships were damaged at Pearl Harbor and how many Americans were killed?",
+          "answer": "At Pearl Harbor, 19 Navy ships were destroyed or damaged, including 8 battleships, and 2,403 Americans were killed [1]."
+        },
+        {
+          "question": "What were the five beaches on D-Day?",
+          "answer": "The five beaches were Utah, Omaha, Gold, Juno, and Sword [1], [2]."
+        },
+        {
+          "question": "How many Jews were killed in the Holocaust?",
+          "answer": "Six million Jews were killed in the Holocaust [1]."
+        },
+        {
+          "question": "When did Hitler die and how?",
+          "answer": "Hitler died on April 30, 1945, by committing suicide in his bunker in Berlin [1], [2]."
+        },
+        {
+          "question": "How many people were killed immediately by the atomic bombs?",
+          "answer": "Approximately 80,000 people were killed immediately by the atomic bomb in Hiroshima [1], and approximately 40,000 people were killed immediately by the atomic bomb in Nagasaki [1]."
+        },
+        {
+          "question": "What was the Marshall Plan and how much aid did it provide?",
+          "answer": "The Marshall Plan provided over $13 billion (approximately $150 billion in 2023 dollars) in economic aid to rebuild Western European economies [1]."
+        },
+        {
+          "question": "What was the estimated total death toll of World War II?",
+          "answer": "The estimated total death toll of World War II was 70-85 million fatalities [1]."
+        },
+        {
+          "question": "How many times does the human heart beat per day and how much blood does it pump?",
+          "answer": "The human heart beats approximately 100,000 times per day, pumping about 7,570 liters (2,000 gallons) of blood [1]."
+        },
+        {
+          "question": "What is the normal blood pressure reading?",
+          "answer": "Normal blood pressure is defined as consistently below 130/80 mmHg, with systolic pressure (when the heart contracts) being less than 120 mmHg and diastolic pressure (when the heart relaxes) being less than 80 mmHg [1], [2]."
+        },
+        {
+          "question": "How many alveoli are in the lungs and what surface area do they provide?",
+          "answer": "The lungs contain approximately 300 million alveoli, providing a surface area of about 70 square meters for gas exchange [1]."
+        },
+        {
+          "question": "How many neurons does the human brain contain?",
+          "answer": "The human brain contains approximately 86 billion neurons [1]."
+        },
+        {
+          "question": "How long is the digestive tract and how long does food take to pass through it?",
+          "answer": "The digestive tract is approximately 9 meters (30 feet) long from mouth to anus [2], [3]. Food typically takes 24-72 hours to pass through the entire digestive system [1]."
+        },
+        {
+          "question": "How many bones does an adult human have vs. a baby?",
+          "answer": "An adult human has 206 bones, whereas a baby is born with approximately 270 bones [1]."
+        },
+        {
+          "question": "What is the smallest bone in the human body?",
+          "answer": "The smallest bone in the human body is the stapes in the middle ear, which is only 3 mm long [1]."
+        },
+        {
+          "question": "What percentage of white blood cells are neutrophils?",
+          "answer": "Neutrophils make up 60-70% of white blood cells [1]."
+        },
+        {
+          "question": "How much does the liver weigh and how many functions does it perform?",
+          "answer": "The liver weighs about 1.5 kg and performs over 500 metabolic functions [1]."
+        },
+        {
+          "question": "What percentage of body weight does the brain use in oxygen consumption?",
+          "answer": "The brain uses 20% of the body's oxygen despite being only 2% of body weight [1], [2]."
+        },
+        {
+          "question": "Who coined the term 'machine learning' and when?",
+          "answer": "The term 'machine learning' was coined by Arthur Samuel in 1959 [1], [2]."
+        },
+        {
+          "question": "What is the sigmoid function formula used in logistic regression?",
+          "answer": "The sigmoid function formula used in logistic regression is \u03c3(z) = 1/(1+e^(-z)) [1]."
+        },
+        {
+          "question": "How many trees does a Random Forest typically use?",
+          "answer": "A Random Forest typically uses 100-500 trees [1]."
+        },
+        {
+          "question": "What is the time complexity of K-Means clustering?",
+          "answer": "The time complexity of K-Means clustering is O(nkt), where n is the number of samples, k is the number of clusters, and t is the number of iterations [1], [2]."
+        },
+        {
+          "question": "When was the Transformer architecture introduced and what was the paper called?",
+          "answer": "The Transformer architecture was introduced in 2017, and the paper was called \"Attention Is All You Need\" by Vaswani et al [1]."
+        },
+        {
+          "question": "What is the bias-variance tradeoff formula?",
+          "answer": "The bias-variance tradeoff formula is to minimize total error, which is the sum of bias\u00b2, variance, and irreducible noise [1]."
+        },
+        {
+          "question": "What is the typical dropout rate for neural networks?",
+          "answer": "The typical dropout rate for neural networks is 20-50% [1], [2], which helps prevent overfitting by randomly zeroing neurons."
+        },
+        {
+          "question": "What year was AlexNet created and what competition did it win?",
+          "answer": "AlexNet was created in 2012 and it won the ImageNet competition [1]."
+        },
+        {
+          "question": "What problem does LSTM solve that standard RNNs have?",
+          "answer": "LSTM (Long Short-Term Memory) solves the vanishing gradient problem that standard RNNs (Recurrent Neural Networks) have, by using gates such as forget, input, and output gates [1]."
+        },
+        {
+          "question": "What is the typical learning rate for gradient descent?",
+          "answer": "The typical learning rate for gradient descent typically starts at 0.001-0.01 [1]."
+        },
+        {
+          "question": "What is price elasticity of demand and what formula is used?",
+          "answer": "Price elasticity of demand (PED) measures the responsiveness of the quantity demanded of a good to a change in its price [1]. The formula used to calculate PED is: PED = % change in quantity demanded / % change in price [1] [8]."
+        },
+        {
+          "question": "What was the US GDP in 2022?",
+          "answer": "The US GDP in 2022 was approximately $25.5 trillion [1], [2]."
+        },
+        {
+          "question": "What is the Federal Reserve's inflation target?",
+          "answer": "The Federal Reserve targets 2% annual inflation [1], [2]."
+        },
+        {
+          "question": "What was the peak inflation rate in Zimbabwe in 2008?",
+          "answer": "The peak inflation rate in Zimbabwe in 2008 was 79.6 billion percent per month [1]."
+        },
+        {
+          "question": "What is the fiscal multiplier and what is its typical range?",
+          "answer": "The fiscal multiplier measures the total economic impact per dollar of government spending [1], and its typical range is estimated to be between 0.5 and 2.5, depending on economic conditions [1]."
+        },
+        {
+          "question": "How many member nations does the WTO have?",
+          "answer": "The World Trade Organization (WTO) has 164 member nations [1]."
+        },
+        {
+          "question": "What HHI value indicates a highly concentrated market?",
+          "answer": "A highly concentrated market is indicated by a Herfindahl-Hirschman Index (HHI) value of >2,500 [1], [2]."
+        },
+        {
+          "question": "What is the money multiplier formula?",
+          "answer": "The money multiplier formula is 1/reserve requirement [1]."
+        },
+        {
+          "question": "What has an inverted yield curve historically predicted?",
+          "answer": "An inverted yield curve has historically predicted every US recession since 1955, with one false positive [1], [3]."
+        },
+        {
+          "question": "How large was the Lehman Brothers bankruptcy?",
+          "answer": "The Lehman Brothers bankruptcy was the largest in US history at $639 billion in assets [1]."
+        }
+      ]
+    },
+    "F_microsoft": {
+      "description": "Microsoft Azure: 3 rules + don't change facts, temp=0.7",
+      "temperature": 0.7,
+      "faithfulness_mean": 0.9867,
+      "avg_answer_chars": 93.4,
+      "faithfulness_scores": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.3333,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "nan_count": 0,
+      "samples": [
+        {
+          "question": "What is the diameter of Mercury and how long is its orbital period?",
+          "answer": "The diameter of Mercury is 4,879 km [1], and its orbital period is 88 Earth days [1, 2]."
+        },
+        {
+          "question": "Why is Venus hotter than Mercury despite being farther from the Sun?",
+          "answer": "Venus is hotter than Mercury due to a runaway greenhouse effect from its thick atmosphere of carbon dioxide [2], [6], [12]."
+        },
+        {
+          "question": "What is the composition of Earth's atmosphere?",
+          "answer": "Earth's atmosphere is composed of 78% nitrogen, 21% oxygen, and 1% other gases [1]."
+        },
+        {
+          "question": "How tall is Olympus Mons on Mars?",
+          "answer": "Olympus Mons on Mars is 21.9 km tall [1]."
+        },
+        {
+          "question": "What are Jupiter's Galilean moons?",
+          "answer": "Jupiter's Galilean moons are Io, Europa, Ganymede, and Callisto [1]."
+        },
+        {
+          "question": "Why would Saturn float in water?",
+          "answer": "Saturn would float in water because its density is less than water [1], [2]."
+        },
+        {
+          "question": "Who discovered Uranus and when?",
+          "answer": "Uranus was discovered by William Herschel in 1781 [1]."
+        },
+        {
+          "question": "What are the wind speeds on Neptune?",
+          "answer": "The wind speeds on Neptune reach 2,100 km/h [1]."
+        },
+        {
+          "question": "When was Pluto reclassified and how many moons does it have?",
+          "answer": "Pluto was reclassified as a dwarf planet in 2006 [1] and it has five known moons: Charon, Nix, Hydra, Kerberos, and Styx [1]."
+        },
+        {
+          "question": "What is the largest object in the Asteroid Belt?",
+          "answer": "The largest object in the Asteroid Belt is Ceres, which is classified as a dwarf planet with a diameter of about 940 km [1], [4]."
+        },
+        {
+          "question": "When did Germany invade Poland and what was their military strategy called?",
+          "answer": "Germany invaded Poland on September 1, 1939 [1], and their military strategy was called Blitzkrieg (lightning war) [1], which relied on fast-moving armored divisions supported by air power [1], [3]."
+        },
+        {
+          "question": "What role did Alan Turing play in WWII?",
+          "answer": "Alan Turing's team at Bletchley Park cracked German Enigma codes, which proved decisive in the war [1]."
+        },
+        {
+          "question": "How many casualties did Germany suffer at the Battle of Stalingrad?",
+          "answer": "Germany suffered approximately 800,000 casualties at the Battle of Stalingrad [1]."
+        },
+        {
+          "question": "How many ships were damaged at Pearl Harbor and how many Americans were killed?",
+          "answer": "At Pearl Harbor, 19 Navy ships were destroyed or damaged, including 8 battleships, and 2,403 Americans were killed [1]."
+        },
+        {
+          "question": "What were the five beaches on D-Day?",
+          "answer": "The five beaches on D-Day were Utah, Omaha, Gold, Juno, and Sword [1], [2]."
+        },
+        {
+          "question": "How many Jews were killed in the Holocaust?",
+          "answer": "Six million Jews were killed in the Holocaust [1]."
+        },
+        {
+          "question": "When did Hitler die and how?",
+          "answer": "Hitler died on April 30, 1945, by committing suicide in his bunker in Berlin [1], [2]."
+        },
+        {
+          "question": "How many people were killed immediately by the atomic bombs?",
+          "answer": "Approximately 80,000 people were killed immediately by the atomic bomb in Hiroshima [1] and approximately 40,000 people were killed immediately by the atomic bomb in Nagasaki [1]."
+        },
+        {
+          "question": "What was the Marshall Plan and how much aid did it provide?",
+          "answer": "The Marshall Plan provided over $13 billion (approximately $150 billion in 2023 dollars) in economic aid to rebuild Western European economies [1]."
+        },
+        {
+          "question": "What was the estimated total death toll of World War II?",
+          "answer": "The estimated total death toll of World War II was 70-85 million fatalities [1]."
+        },
+        {
+          "question": "How many times does the human heart beat per day and how much blood does it pump?",
+          "answer": "The human heart beats approximately 100,000 times per day, pumping about 7,570 liters (2,000 gallons) of blood [1]."
+        },
+        {
+          "question": "What is the normal blood pressure reading?",
+          "answer": "Normal blood pressure is defined as less than 120/80 mmHg [1], or more specifically, consistently below 130/80 mmHg [2]."
+        },
+        {
+          "question": "How many alveoli are in the lungs and what surface area do they provide?",
+          "answer": "The lungs contain approximately 300 million alveoli, providing a surface area of about 70 square meters for gas exchange [1]."
+        },
+        {
+          "question": "How many neurons does the human brain contain?",
+          "answer": "The human brain contains approximately 86 billion neurons [1]."
+        },
+        {
+          "question": "How long is the digestive tract and how long does food take to pass through it?",
+          "answer": "The digestive tract is approximately 9 meters (30 feet) long from mouth to anus [2], [3]. Food typically takes 24-72 hours to pass through the entire digestive system [1]."
+        },
+        {
+          "question": "How many bones does an adult human have vs. a baby?",
+          "answer": "An adult human has 206 bones [1], while a baby is born with approximately 270 bones [1]."
+        },
+        {
+          "question": "What is the smallest bone in the human body?",
+          "answer": "The smallest bone in the human body is the stapes in the middle ear, only 3 mm long [1]."
+        },
+        {
+          "question": "What percentage of white blood cells are neutrophils?",
+          "answer": "Neutrophils make up 60-70% of white blood cells [1]."
+        },
+        {
+          "question": "How much does the liver weigh and how many functions does it perform?",
+          "answer": "The liver weighs about 1.5 kg and performs over 500 metabolic functions [1]."
+        },
+        {
+          "question": "What percentage of body weight does the brain use in oxygen consumption?",
+          "answer": "The brain uses 20% of the body's oxygen despite being only 2% of body weight [1], [2]."
+        },
+        {
+          "question": "Who coined the term 'machine learning' and when?",
+          "answer": "The term 'machine learning' was coined by Arthur Samuel in 1959 [1], [2]."
+        },
+        {
+          "question": "What is the sigmoid function formula used in logistic regression?",
+          "answer": "The sigmoid function formula used in logistic regression is \u03c3(z) = 1/(1+e^(-z)) [1]."
+        },
+        {
+          "question": "How many trees does a Random Forest typically use?",
+          "answer": "A Random Forest typically uses 100-500 trees [1]."
+        },
+        {
+          "question": "What is the time complexity of K-Means clustering?",
+          "answer": "The time complexity of K-Means clustering is O(nkt) where n=samples, k=clusters, t=iterations [1], [2]."
+        },
+        {
+          "question": "When was the Transformer architecture introduced and what was the paper called?",
+          "answer": "The Transformer architecture was introduced in 2017 in the paper \"Attention Is All You Need\" by Vaswani et al. [1], [6]."
+        },
+        {
+          "question": "What is the bias-variance tradeoff formula?",
+          "answer": "The bias-variance tradeoff formula is bias\u00b2 + variance + irreducible noise [1]."
+        },
+        {
+          "question": "What is the typical dropout rate for neural networks?",
+          "answer": "The typical dropout rate for neural networks is 20-50% [1], [2]."
+        },
+        {
+          "question": "What year was AlexNet created and what competition did it win?",
+          "answer": "AlexNet was created in 2012 and won the ImageNet competition [1]."
+        },
+        {
+          "question": "What problem does LSTM solve that standard RNNs have?",
+          "answer": "LSTM solves the vanishing gradient problem with gates (forget, input, output) [1]."
+        },
+        {
+          "question": "What is the typical learning rate for gradient descent?",
+          "answer": "The typical learning rate for gradient descent typically starts at 0.001-0.01 [1]."
+        },
+        {
+          "question": "What is price elasticity of demand and what formula is used?",
+          "answer": "Price elasticity of demand (PED) measures responsiveness to price changes [1], and the formula used is PED = % change in quantity demanded / % change in price [1] [8]."
+        },
+        {
+          "question": "What was the US GDP in 2022?",
+          "answer": "The US GDP in 2022 was approximately $25.5 trillion [1], [2]."
+        },
+        {
+          "question": "What is the Federal Reserve's inflation target?",
+          "answer": "The Federal Reserve targets 2% annual inflation [1], [2]."
+        },
+        {
+          "question": "What was the peak inflation rate in Zimbabwe in 2008?",
+          "answer": "The peak inflation rate in Zimbabwe in 2008 was 79.6 billion percent per month [1]."
+        },
+        {
+          "question": "What is the fiscal multiplier and what is its typical range?",
+          "answer": "The fiscal multiplier measures the total economic impact per dollar of government spending [1], and its typical range is estimated between 0.5 and 2.5, depending on economic conditions [1]."
+        },
+        {
+          "question": "How many member nations does the WTO have?",
+          "answer": "The WTO has 164 member nations [1]."
+        },
+        {
+          "question": "What HHI value indicates a highly concentrated market?",
+          "answer": "A Herfindahl-Hirschman Index (HHI) value greater than 2,500 indicates a highly concentrated market [1], [2]."
+        },
+        {
+          "question": "What is the money multiplier formula?",
+          "answer": "The money multiplier formula is 1/reserve requirement [1]."
+        },
+        {
+          "question": "What has an inverted yield curve historically predicted?",
+          "answer": "An inverted yield curve has historically predicted every US recession since 1955 with one false positive [1], [3]."
+        },
+        {
+          "question": "How large was the Lehman Brothers bankruptcy?",
+          "answer": "The Lehman Brothers bankruptcy was $639 billion in assets [1]."
+        }
+      ]
+    },
+    "G_vectara": {
+      "description": "Vectara: minimal 'do not infer', temp=0.7",
+      "temperature": 0.7,
+      "faithfulness_mean": 0.9867,
+      "avg_answer_chars": 91.8,
+      "faithfulness_scores": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.3333,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "nan_count": 0,
+      "samples": [
+        {
+          "question": "What is the diameter of Mercury and how long is its orbital period?",
+          "answer": "The diameter of Mercury is 4,879 km [1], and its orbital period is 88 Earth days [1, 2]."
+        },
+        {
+          "question": "Why is Venus hotter than Mercury despite being farther from the Sun?",
+          "answer": "Venus is hotter than Mercury due to a runaway greenhouse effect from its thick atmosphere of carbon dioxide [2], [6], [12]."
+        },
+        {
+          "question": "What is the composition of Earth's atmosphere?",
+          "answer": "The composition of Earth's atmosphere is 78% nitrogen, 21% oxygen, and 1% other gases [1], [3]."
+        },
+        {
+          "question": "How tall is Olympus Mons on Mars?",
+          "answer": "Olympus Mons on Mars is 21.9 km tall [1]."
+        },
+        {
+          "question": "What are Jupiter's Galilean moons?",
+          "answer": "Jupiter's Galilean moons are Io, Europa, Ganymede, and Callisto [1]."
+        },
+        {
+          "question": "Why would Saturn float in water?",
+          "answer": "Saturn would float in water because its density is less than water [1], [2]."
+        },
+        {
+          "question": "Who discovered Uranus and when?",
+          "answer": "Uranus was discovered by William Herschel in 1781 [1]."
+        },
+        {
+          "question": "What are the wind speeds on Neptune?",
+          "answer": "The wind speeds on Neptune reach 2,100 km/h [1]."
+        },
+        {
+          "question": "When was Pluto reclassified and how many moons does it have?",
+          "answer": "Pluto was reclassified as a dwarf planet in 2006 [1]. It has five known moons: Charon, Nix, Hydra, Kerberos, and Styx [1]."
+        },
+        {
+          "question": "What is the largest object in the Asteroid Belt?",
+          "answer": "The largest object in the Asteroid Belt is Ceres, which is classified as a dwarf planet with a diameter of about 940 km [1]."
+        },
+        {
+          "question": "When did Germany invade Poland and what was their military strategy called?",
+          "answer": "Germany invaded Poland on September 1, 1939 [1], and their military strategy was called Blitzkrieg (lightning war) [1], which relied on fast-moving armored divisions supported by air power [1] [3]."
+        },
+        {
+          "question": "What role did Alan Turing play in WWII?",
+          "answer": "Alan Turing played a role in WWII by leading a team at Bletchley Park that cracked German Enigma codes [1]."
+        },
+        {
+          "question": "How many casualties did Germany suffer at the Battle of Stalingrad?",
+          "answer": "Germany suffered approximately 800,000 casualties at the Battle of Stalingrad [1]."
+        },
+        {
+          "question": "How many ships were damaged at Pearl Harbor and how many Americans were killed?",
+          "answer": "19 Navy ships were damaged or destroyed, including 8 battleships, and 2,403 Americans were killed [1]."
+        },
+        {
+          "question": "What were the five beaches on D-Day?",
+          "answer": "The five beaches on D-Day were: Utah, Omaha, Gold, Juno, and Sword [1], [2]."
+        },
+        {
+          "question": "How many Jews were killed in the Holocaust?",
+          "answer": "Six million Jews were killed in the Holocaust [1]."
+        },
+        {
+          "question": "When did Hitler die and how?",
+          "answer": "Hitler died on April 30, 1945, by committing suicide in his bunker in Berlin [1], [2]."
+        },
+        {
+          "question": "How many people were killed immediately by the atomic bombs?",
+          "answer": "Approximately 80,000 people were killed immediately by the atomic bomb in Hiroshima [1] and approximately 40,000 people were killed immediately by the atomic bomb in Nagasaki [1]."
+        },
+        {
+          "question": "What was the Marshall Plan and how much aid did it provide?",
+          "answer": "The Marshall Plan provided over $13 billion (approximately $150 billion in 2023 dollars) in economic aid to rebuild Western European economies [1]."
+        },
+        {
+          "question": "What was the estimated total death toll of World War II?",
+          "answer": "The estimated total death toll of World War II was 70-85 million fatalities [1]."
+        },
+        {
+          "question": "How many times does the human heart beat per day and how much blood does it pump?",
+          "answer": "The human heart beats approximately 100,000 times per day, pumping about 7,570 liters (2,000 gallons) of blood [1]."
+        },
+        {
+          "question": "What is the normal blood pressure reading?",
+          "answer": "Normal blood pressure is defined as consistently below 130/80 mmHg [1], [2]."
+        },
+        {
+          "question": "How many alveoli are in the lungs and what surface area do they provide?",
+          "answer": "The lungs contain approximately 300 million alveoli, providing a surface area of about 70 square meters for gas exchange [1]."
+        },
+        {
+          "question": "How many neurons does the human brain contain?",
+          "answer": "The human brain contains approximately 86 billion neurons [1]."
+        },
+        {
+          "question": "How long is the digestive tract and how long does food take to pass through it?",
+          "answer": "The digestive tract is approximately 9 meters long [2], [3]. Food typically takes 24-72 hours to pass through the entire digestive system [1]."
+        },
+        {
+          "question": "How many bones does an adult human have vs. a baby?",
+          "answer": "An adult human has 206 bones [1], while a baby is born with approximately 270 bones [1]."
+        },
+        {
+          "question": "What is the smallest bone in the human body?",
+          "answer": "The smallest bone in the human body is the stapes in the middle ear, only 3 mm long [1]."
+        },
+        {
+          "question": "What percentage of white blood cells are neutrophils?",
+          "answer": "Neutrophils are 60-70% of white blood cells [1]."
+        },
+        {
+          "question": "How much does the liver weigh and how many functions does it perform?",
+          "answer": "The liver weighs about 1.5 kg and performs over 500 metabolic functions [1]."
+        },
+        {
+          "question": "What percentage of body weight does the brain use in oxygen consumption?",
+          "answer": "The brain uses 20% of the body's oxygen despite being only 2% of body weight [1], [2]."
+        },
+        {
+          "question": "Who coined the term 'machine learning' and when?",
+          "answer": "The term 'machine learning' was coined by Arthur Samuel in 1959 [1], [2]."
+        },
+        {
+          "question": "What is the sigmoid function formula used in logistic regression?",
+          "answer": "The sigmoid function formula used in logistic regression is \u03c3(z) = 1/(1+e^(-z)) [1]."
+        },
+        {
+          "question": "How many trees does a Random Forest typically use?",
+          "answer": "A Random Forest typically uses 100-500 trees [1]."
+        },
+        {
+          "question": "What is the time complexity of K-Means clustering?",
+          "answer": "The time complexity of K-Means clustering is O(nkt) where n=samples, k=clusters, t=iterations [1], [2]."
+        },
+        {
+          "question": "When was the Transformer architecture introduced and what was the paper called?",
+          "answer": "The Transformer architecture was introduced in 2017 [1], and the paper was called \"Attention Is All You Need\" by Vaswani et al. [1], [6]."
+        },
+        {
+          "question": "What is the bias-variance tradeoff formula?",
+          "answer": "The bias-variance tradeoff formula is bias\u00b2 + variance + irreducible noise [1]."
+        },
+        {
+          "question": "What is the typical dropout rate for neural networks?",
+          "answer": "The typical dropout rate for neural networks is 20-50% [1], [2]."
+        },
+        {
+          "question": "What year was AlexNet created and what competition did it win?",
+          "answer": "AlexNet was created in 2012 and won the ImageNet competition [1]."
+        },
+        {
+          "question": "What problem does LSTM solve that standard RNNs have?",
+          "answer": "LSTM solves the vanishing gradient problem with gates (forget, input, output) [1]."
+        },
+        {
+          "question": "What is the typical learning rate for gradient descent?",
+          "answer": "The typical learning rate for gradient descent typically starts at 0.001-0.01 [1]."
+        },
+        {
+          "question": "What is price elasticity of demand and what formula is used?",
+          "answer": "Price elasticity of demand (PED) measures responsiveness to price changes [1] [8]. The formula used is: PED = % change in quantity demanded / % change in price [1] [8]."
+        },
+        {
+          "question": "What was the US GDP in 2022?",
+          "answer": "The US GDP was approximately $25.5 trillion in 2022 [1], [2]."
+        },
+        {
+          "question": "What is the Federal Reserve's inflation target?",
+          "answer": "The Federal Reserve targets 2% annual inflation [1], [2]."
+        },
+        {
+          "question": "What was the peak inflation rate in Zimbabwe in 2008?",
+          "answer": "The peak inflation rate in Zimbabwe in 2008 was 79.6 billion percent per month [1]."
+        },
+        {
+          "question": "What is the fiscal multiplier and what is its typical range?",
+          "answer": "The fiscal multiplier measures the total economic impact per dollar of government spending, and its typical range is between 0.5 and 2.5, depending on economic conditions [1], [4]."
+        },
+        {
+          "question": "How many member nations does the WTO have?",
+          "answer": "The World Trade Organization (WTO) has 164 member nations [1]."
+        },
+        {
+          "question": "What HHI value indicates a highly concentrated market?",
+          "answer": "A highly concentrated market is indicated by an HHI value of >2,500 [1], [2]."
+        },
+        {
+          "question": "What is the money multiplier formula?",
+          "answer": "The money multiplier formula is 1/reserve requirement [1]."
+        },
+        {
+          "question": "What has an inverted yield curve historically predicted?",
+          "answer": "An inverted yield curve has historically predicted every US recession since 1955 with one false positive [1], [3]."
+        },
+        {
+          "question": "How large was the Lehman Brothers bankruptcy?",
+          "answer": "The Lehman Brothers bankruptcy was $639 billion in assets [1]."
+        }
+      ]
+    },
+    "H_combined": {
+      "description": "Combined best: all top techniques merged, temp=0.3",
+      "temperature": 0.3,
+      "faithfulness_mean": 0.9867,
+      "avg_answer_chars": 108.4,
+      "faithfulness_scores": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.3333,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "nan_count": 0,
+      "samples": [
+        {
+          "question": "What is the diameter of Mercury and how long is its orbital period?",
+          "answer": "The diameter of Mercury is 4,879 km [1], and its orbital period is 88 Earth days [1] [2]."
+        },
+        {
+          "question": "Why is Venus hotter than Mercury despite being farther from the Sun?",
+          "answer": "Venus is hotter than Mercury despite being farther from the Sun because of a runaway greenhouse effect from its thick atmosphere of carbon dioxide [2], [6], [12]. This extreme heat causes Venus to have surface temperatures of about 465\u00b0C [2], [6], [12]. Mercury, on the other hand, has no atmosphere [4] and temperatures range from -180\u00b0C at night to 430\u00b0C during the day [4]."
+        },
+        {
+          "question": "What is the composition of Earth's atmosphere?",
+          "answer": "The composition of Earth's atmosphere is 78% nitrogen, 21% oxygen, and 1% other gases [1]."
+        },
+        {
+          "question": "How tall is Olympus Mons on Mars?",
+          "answer": "Olympus Mons on Mars is 21.9 km tall, nearly 3 times the height of Mount Everest [1]."
+        },
+        {
+          "question": "What are Jupiter's Galilean moons?",
+          "answer": "Jupiter's Galilean moons are Io, Europa, Ganymede, and Callisto [1]."
+        },
+        {
+          "question": "Why would Saturn float in water?",
+          "answer": "Saturn would float in water because its density is less than water [1], [2]."
+        },
+        {
+          "question": "Who discovered Uranus and when?",
+          "answer": "Uranus was discovered by William Herschel in 1781 [1]."
+        },
+        {
+          "question": "What are the wind speeds on Neptune?",
+          "answer": "The wind speeds on Neptune reach speeds of 2,100 km/h [1]."
+        },
+        {
+          "question": "When was Pluto reclassified and how many moons does it have?",
+          "answer": "Pluto was reclassified as a dwarf planet in 2006 by the International Astronomical Union (IAU) [1]. It has five known moons: Charon, Nix, Hydra, Kerberos, and Styx [1]."
+        },
+        {
+          "question": "What is the largest object in the Asteroid Belt?",
+          "answer": "The largest object in the Asteroid Belt is Ceres, which is classified as a dwarf planet with a diameter of about 940 km [1], [4]."
+        },
+        {
+          "question": "When did Germany invade Poland and what was their military strategy called?",
+          "answer": "Germany invaded Poland on September 1, 1939 [1], and their military strategy was called Blitzkrieg (lightning war) [1], which relied on fast-moving armored divisions supported by air power [1] [3]."
+        },
+        {
+          "question": "What role did Alan Turing play in WWII?",
+          "answer": "Alan Turing played a role in WWII by leading a team at Bletchley Park that cracked the German Enigma codes [1]. This code-breaking effort, combined with the RAF's use of radar technology, proved decisive in preventing Germany from achieving air superiority [1]."
+        },
+        {
+          "question": "How many casualties did Germany suffer at the Battle of Stalingrad?",
+          "answer": "Germany suffered approximately 800,000 casualties at the Battle of Stalingrad [1]."
+        },
+        {
+          "question": "How many ships were damaged at Pearl Harbor and how many Americans were killed?",
+          "answer": "At Pearl Harbor, 19 Navy ships were destroyed or damaged, including 8 battleships [1]. The attack killed 2,403 Americans [1]."
+        },
+        {
+          "question": "What were the five beaches on D-Day?",
+          "answer": "The five beaches on D-Day were Utah, Omaha, Gold, Juno, and Sword [1], [2]."
+        },
+        {
+          "question": "How many Jews were killed in the Holocaust?",
+          "answer": "Six million Jews were killed in the Holocaust [1]."
+        },
+        {
+          "question": "When did Hitler die and how?",
+          "answer": "Hitler died on April 30, 1945, by committing suicide in his bunker in Berlin [1], [2]."
+        },
+        {
+          "question": "How many people were killed immediately by the atomic bombs?",
+          "answer": "The atomic bombs dropped on Hiroshima and Nagasaki killed approximately 80,000 and 40,000 people immediately, respectively [1]."
+        },
+        {
+          "question": "What was the Marshall Plan and how much aid did it provide?",
+          "answer": "The Marshall Plan provided over $13 billion (approximately $150 billion in 2023 dollars) in economic aid to rebuild Western European economies [1]. It was established in 1948 [1]."
+        },
+        {
+          "question": "What was the estimated total death toll of World War II?",
+          "answer": "The estimated total death toll of World War II was 70-85 million fatalities [1]."
+        },
+        {
+          "question": "How many times does the human heart beat per day and how much blood does it pump?",
+          "answer": "The human heart beats approximately 100,000 times per day [1], pumping about 7,570 liters (2,000 gallons) of blood [1]."
+        },
+        {
+          "question": "What is the normal blood pressure reading?",
+          "answer": "Normal blood pressure is defined as consistently below 120/80 mmHg [1], with high blood pressure (hypertension) defined as consistently above 130/80 mmHg [1][2]."
+        },
+        {
+          "question": "How many alveoli are in the lungs and what surface area do they provide?",
+          "answer": "The lungs contain approximately 300 million alveoli [1], providing a surface area of about 70 square meters for gas exchange [1]."
+        },
+        {
+          "question": "How many neurons does the human brain contain?",
+          "answer": "The human brain contains approximately 86 billion neurons [1]."
+        },
+        {
+          "question": "How long is the digestive tract and how long does food take to pass through it?",
+          "answer": "The digestive tract is approximately 9 meters (30 feet) long from mouth to anus [2], [3]. Food typically takes 24-72 hours to pass through the entire digestive system [1]."
+        },
+        {
+          "question": "How many bones does an adult human have vs. a baby?",
+          "answer": "An adult human has 206 bones [1], while a baby is born with approximately 270 bones [1]."
+        },
+        {
+          "question": "What is the smallest bone in the human body?",
+          "answer": "The smallest bone in the human body is the stapes in the middle ear, which is only 3 mm long [1]."
+        },
+        {
+          "question": "What percentage of white blood cells are neutrophils?",
+          "answer": "Neutrophils make up 60-70% of white blood cells [1]."
+        },
+        {
+          "question": "How much does the liver weigh and how many functions does it perform?",
+          "answer": "The liver weighs about 1.5 kg and performs over 500 metabolic functions [1]."
+        },
+        {
+          "question": "What percentage of body weight does the brain use in oxygen consumption?",
+          "answer": "The brain uses 20% of the body's oxygen despite being only 2% of body weight [1], [2]."
+        },
+        {
+          "question": "Who coined the term 'machine learning' and when?",
+          "answer": "The term 'machine learning' was coined by Arthur Samuel in 1959 [1], [2]."
+        },
+        {
+          "question": "What is the sigmoid function formula used in logistic regression?",
+          "answer": "The sigmoid function formula used in logistic regression is \u03c3(z) = 1/(1+e^(-z)) [1]."
+        },
+        {
+          "question": "How many trees does a Random Forest typically use?",
+          "answer": "A Random Forest typically uses 100-500 trees [1]."
+        },
+        {
+          "question": "What is the time complexity of K-Means clustering?",
+          "answer": "The time complexity of K-Means clustering is O(nkt) where n=samples, k=clusters, t=iterations [1], [2]."
+        },
+        {
+          "question": "When was the Transformer architecture introduced and what was the paper called?",
+          "answer": "The Transformer architecture was introduced in 2017 [1], and the paper was called \"Attention Is All You Need\" by Vaswani et al. [1]."
+        },
+        {
+          "question": "What is the bias-variance tradeoff formula?",
+          "answer": "The bias-variance tradeoff formula is bias\u00b2 + variance + irreducible noise [1]."
+        },
+        {
+          "question": "What is the typical dropout rate for neural networks?",
+          "answer": "The typical dropout rate for neural networks is 20-50% [1]."
+        },
+        {
+          "question": "What year was AlexNet created and what competition did it win?",
+          "answer": "AlexNet was created in 2012 and it won the ImageNet competition [1]."
+        },
+        {
+          "question": "What problem does LSTM solve that standard RNNs have?",
+          "answer": "LSTM solves the vanishing gradient problem that standard RNNs have, using gates (forget, input, output) [1]."
+        },
+        {
+          "question": "What is the typical learning rate for gradient descent?",
+          "answer": "The typical learning rate for gradient descent typically starts at 0.001-0.01 [1]."
+        },
+        {
+          "question": "What is price elasticity of demand and what formula is used?",
+          "answer": "Price elasticity of demand (PED) measures responsiveness and is calculated using the formula: PED = % change in quantity demanded / % change in price [1]."
+        },
+        {
+          "question": "What was the US GDP in 2022?",
+          "answer": "The US GDP in 2022 was approximately $25.5 trillion [1], [2]."
+        },
+        {
+          "question": "What is the Federal Reserve's inflation target?",
+          "answer": "The Federal Reserve targets 2% annual inflation [1], [2]."
+        },
+        {
+          "question": "What was the peak inflation rate in Zimbabwe in 2008?",
+          "answer": "The peak inflation rate in Zimbabwe in 2008 was 79.6 billion percent per month [1]."
+        },
+        {
+          "question": "What is the fiscal multiplier and what is its typical range?",
+          "answer": "The fiscal multiplier measures the total economic impact per dollar of government spending [1]. The typical range of the fiscal multiplier is estimated to be between 0.5 and 2.5, depending on economic conditions [1]."
+        },
+        {
+          "question": "How many member nations does the WTO have?",
+          "answer": "The World Trade Organization (WTO) has 164 member nations [1]."
+        },
+        {
+          "question": "What HHI value indicates a highly concentrated market?",
+          "answer": "A market is considered highly concentrated when the Herfindahl-Hirschman Index (HHI) value is greater than 2,500 [1], [2]."
+        },
+        {
+          "question": "What is the money multiplier formula?",
+          "answer": "The money multiplier formula is 1/reserve requirement [1]. For example, a 10% reserve requirement equals a 10x multiplier [1]."
+        },
+        {
+          "question": "What has an inverted yield curve historically predicted?",
+          "answer": "An inverted yield curve has historically predicted every US recession since 1955 with one false positive [1], [3]."
+        },
+        {
+          "question": "How large was the Lehman Brothers bankruptcy?",
+          "answer": "The Lehman Brothers bankruptcy was the largest in US history at $639 billion in assets [1]."
+        }
+      ]
+    }
+  }
+}

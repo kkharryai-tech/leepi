@@ -1,0 +1,84 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "1099Fields",
+  "description": "Extracted fields from an IRS 1099 information return form",
+  "type": "object",
+  "properties": {
+    "recipient": {
+      "type": "object",
+      "description": "Recipient (payee) information from the 1099 form",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Full legal name of the recipient"
+        },
+        "tin_last4": {
+          "type": "string",
+          "description": "Last 4 digits of the recipient's Taxpayer Identification Number (SSN or EIN)"
+        },
+        "address": {
+          "type": "string",
+          "description": "Full mailing address of the recipient"
+        }
+      },
+      "required": ["name", "tin_last4", "address"],
+      "additionalProperties": false
+    },
+    "payer": {
+      "type": "object",
+      "description": "Payer information from the 1099 form",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Name of the payer or company that issued the 1099"
+        },
+        "tin": {
+          "type": "string",
+          "description": "Payer's Taxpayer Identification Number (EIN)"
+        },
+        "address": {
+          "type": "string",
+          "description": "Full mailing address of the payer"
+        }
+      },
+      "required": ["name", "tin", "address"],
+      "additionalProperties": false
+    },
+    "form_type": {
+      "type": "string",
+      "description": "Specific type of 1099 form",
+      "enum": ["1099-MISC", "1099-NEC", "1099-INT", "1099-DIV"]
+    },
+    "income_amount": {
+      "type": "number",
+      "description": "Total income amount reported on the 1099"
+    },
+    "federal_tax_withheld": {
+      "type": "number",
+      "description": "Federal income tax withheld, if any"
+    },
+    "state_tax_withheld": {
+      "type": "number",
+      "description": "State income tax withheld, if any"
+    },
+    "tax_year": {
+      "type": "string",
+      "description": "Tax year the 1099 covers (e.g., 2024)"
+    },
+    "income_type": {
+      "type": "string",
+      "description": "Type of income reported (e.g., nonemployee compensation, interest, dividends, rent)"
+    }
+  },
+  "required": [
+    "recipient",
+    "payer",
+    "form_type",
+    "income_amount",
+    "federal_tax_withheld",
+    "state_tax_withheld",
+    "tax_year",
+    "income_type"
+  ],
+  "additionalProperties": false
+}

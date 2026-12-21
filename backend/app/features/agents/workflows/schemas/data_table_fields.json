@@ -1,0 +1,85 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "DataTableFields",
+  "description": "Extracted tables and figures from research papers or data-heavy documents",
+  "type": "object",
+  "properties": {
+    "tables": {
+      "type": "array",
+      "description": "List of data tables extracted from the document",
+      "items": {
+        "type": "object",
+        "description": "A single data table with headers, rows, and metadata",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "Title or caption of the table"
+          },
+          "headers": {
+            "type": "array",
+            "description": "Column headers of the table",
+            "items": {
+              "type": "string",
+              "description": "A column header label"
+            }
+          },
+          "rows": {
+            "type": "array",
+            "description": "Data rows of the table, each row is an array of cell values",
+            "items": {
+              "type": "array",
+              "description": "A single row of cell values matching the headers",
+              "items": {
+                "type": "string",
+                "description": "A cell value as a string"
+              }
+            }
+          },
+          "units": {
+            "type": "array",
+            "description": "Units of measurement for each column, if applicable",
+            "items": {
+              "type": "string",
+              "description": "Unit of measurement (e.g., 'kg', 'ms', '%', 'N/A')"
+            }
+          },
+          "notes": {
+            "type": "string",
+            "description": "Footnotes or additional notes about the table"
+          }
+        },
+        "required": ["title", "headers", "rows", "units", "notes"],
+        "additionalProperties": false
+      }
+    },
+    "figures": {
+      "type": "array",
+      "description": "List of figures or charts described in the document",
+      "items": {
+        "type": "object",
+        "description": "A figure or chart with its caption and extracted data points",
+        "properties": {
+          "caption": {
+            "type": "string",
+            "description": "Caption or title of the figure"
+          },
+          "data_points": {
+            "type": "array",
+            "description": "Key data points or observations extracted from the figure",
+            "items": {
+              "type": "string",
+              "description": "A data point or observation from the figure"
+            }
+          }
+        },
+        "required": ["caption", "data_points"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "tables",
+    "figures"
+  ],
+  "additionalProperties": false
+}

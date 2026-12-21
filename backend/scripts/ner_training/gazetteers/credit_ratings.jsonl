@@ -1,0 +1,42 @@
+{"label": "credit_rating", "pattern": "AAA"}
+{"label": "credit_rating", "pattern": "AA+"}
+{"label": "credit_rating", "pattern": "AA"}
+{"label": "credit_rating", "pattern": "AA-"}
+{"label": "credit_rating", "pattern": "A+"}
+{"label": "credit_rating", "pattern": "A-"}
+{"label": "credit_rating", "pattern": "BBB+"}
+{"label": "credit_rating", "pattern": "BBB"}
+{"label": "credit_rating", "pattern": "BBB-"}
+{"label": "credit_rating", "pattern": "BB+"}
+{"label": "credit_rating", "pattern": "BB"}
+{"label": "credit_rating", "pattern": "BB-"}
+{"label": "credit_rating", "pattern": "B+"}
+{"label": "credit_rating", "pattern": "B-"}
+{"label": "credit_rating", "pattern": "CCC+"}
+{"label": "credit_rating", "pattern": "CCC"}
+{"label": "credit_rating", "pattern": "CCC-"}
+{"label": "credit_rating", "pattern": "CC"}
+{"label": "credit_rating", "pattern": "Aaa"}
+{"label": "credit_rating", "pattern": "Aa1"}
+{"label": "credit_rating", "pattern": "Aa2"}
+{"label": "credit_rating", "pattern": "Aa3"}
+{"label": "credit_rating", "pattern": "A1"}
+{"label": "credit_rating", "pattern": "A2"}
+{"label": "credit_rating", "pattern": "A3"}
+{"label": "credit_rating", "pattern": "Baa1"}
+{"label": "credit_rating", "pattern": "Baa2"}
+{"label": "credit_rating", "pattern": "Baa3"}
+{"label": "credit_rating", "pattern": "Ba1"}
+{"label": "credit_rating", "pattern": "Ba2"}
+{"label": "credit_rating", "pattern": "Ba3"}
+{"label": "credit_rating", "pattern": "B1"}
+{"label": "credit_rating", "pattern": "B2"}
+{"label": "credit_rating", "pattern": "B3"}
+{"label": "credit_rating", "pattern": "Caa1"}
+{"label": "credit_rating", "pattern": "Caa2"}
+{"label": "credit_rating", "pattern": "Caa3"}
+{"label": "credit_rating", "pattern": "investment grade"}
+{"label": "credit_rating", "pattern": "speculative grade"}
+{"label": "credit_rating", "pattern": "junk rated"}
+{"label": "credit_rating", "pattern": "high yield"}
+{"label": "credit_rating", "pattern": "fallen angel"}

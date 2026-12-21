@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  @page {
+    size: A4;
+    margin: 2cm 2.5cm;
+    @bottom-center {
+      content: counter(page) " / " counter(pages);
+      font-size: 9pt;
+      color: #666;
+    }
+    @bottom-right {
+      content: "Generated with leepi.ai";
+      font-size: 8pt;
+      color: #999;
+    }
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-size: 11pt;
+    line-height: 1.5;
+    color: #333;
+  }
+  h1 {
+    font-size: 20pt;
+    font-weight: 700;
+    color: {{ brand.dark_color }};
+    margin-bottom: 0.5cm;
+    padding-bottom: 0.3cm;
+    border-bottom: 3px solid {{ brand.primary_color }};
+  }
+  .meta {
+    font-size: 9pt;
+    color: #999;
+    margin-bottom: 1cm;
+  }
+  .table-section {
+    margin-bottom: 1.5cm;
+    page-break-inside: avoid;
+  }
+  .table-title {
+    font-size: 13pt;
+    font-weight: 600;
+    color: {{ brand.dark_color }};
+    margin-bottom: 0.3cm;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 10pt;
+  }
+  th {
+    background: {{ brand.dark_color }};
+    color: white;
+    padding: 6pt 8pt;
+    text-align: left;
+    font-weight: 600;
+  }
+  td {
+    padding: 5pt 8pt;
+    border-bottom: 1px solid #e5e7eb;
+  }
+  tr:nth-child(even) td {
+    background: #f9fafb;
+  }
+  .brand-footer {
+    font-size: 9pt;
+    color: #999;
+    text-align: center;
+    margin-top: 1cm;
+  }
+</style>
+</head>
+<body>
+  <h1>{{ title }}</h1>
+  {% if subtitle %}<div class="meta" style="margin-bottom: 0.3cm;">{{ subtitle }}</div>{% endif %}
+  <div class="meta">Generated on {{ generated_at }} by {{ brand.company_name }}</div>
+
+  {% for table in tables %}
+  <div class="table-section">
+    <div class="table-title">{{ table.title }}</div>
+    <table>
+      <thead>
+        <tr>
+          {% for h in table.headers %}
+            <th>{{ h }}</th>
+          {% endfor %}
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in table.rows %}
+          <tr>
+            {% for cell in row %}
+              <td>{{ cell }}</td>
+            {% endfor %}
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% endfor %}
+
+  <div style="text-align: center; padding: 20px 0 10px; margin-top: 30px; border-top: 1px solid #eee; color: #999; font-size: 9pt;">
+    Generated with <a href="https://leepi.ai" style="color: #F97316; text-decoration: none;">leepi.ai</a> — AI for all your knowledge sources
+  </div>
+</body>
+</html>

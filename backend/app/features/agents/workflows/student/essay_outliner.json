@@ -1,0 +1,29 @@
+{
+  "name": "essay_outliner",
+  "vertical": "student",
+  "description": "Analyze research sources and generate a structured essay outline",
+  "steps": [
+    {
+      "agent": "extractor",
+      "name": "extract_sources",
+      "config": {
+        "schema": "source_summary"
+      },
+      "transitions": [
+        {
+          "default": "generate_outline"
+        }
+      ]
+    },
+    {
+      "agent": "generator",
+      "name": "generate_outline",
+      "config": {
+        "template": "essay_outline",
+        "format": "structured_json"
+      }
+    }
+  ],
+  "reference_packs": [],
+  "output_schema": "essay_outline"
+}

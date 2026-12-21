@@ -1,0 +1,74 @@
+Generate a **Lease Flagged Issues Report** in markdown format based on the following extracted lease terms and standard clauses check results.
+
+{% set lease = extract_lease_terms or {} %}
+{% set landlord = lease.landlord | default({}) if lease.landlord is mapping else {} %}
+{% set tenant = lease.tenant | default({}) if lease.tenant is mapping else {} %}
+
+## Extracted Lease Terms
+
+### Parties
+- **Landlord**: {{ landlord.name | default(lease.landlord | default('N/A')) }} ({{ landlord.address | default('N/A') }})
+- **Tenant**: {{ tenant.name | default(lease.tenant | default('N/A')) }} ({{ tenant.address | default('N/A') }})
+
+### Property
+- **Address**: {{ lease.property | default('N/A') }}
+
+### Lease Terms
+- **Start Date**: {{ lease.term_start | default('N/A') }}
+- **End Date**: {{ lease.term_end | default('N/A') }}
+- **Monthly Rent**: ${{ lease.monthly_rent | default('N/A') }}
+- **Security Deposit**: ${{ lease.security_deposit | default('N/A') }}
+- **Renewal Terms**: {{ lease.renewal_terms | default('N/A') }}
+- **Maintenance Responsibilities**: {{ lease.maintenance_responsibilities | default('N/A') }}
+
+### Termination Clauses
+{% for clause in (lease.termination_clauses or []) %}
+- {{ clause }}
+{% endfor %}
+{% if not (lease.termination_clauses or []) %}
+No termination clauses were identified.
+{% endif %}
+
+## Standard Clauses Check
+{% if check_lease_clauses %}
+- **Pass Rate**: {{ check_lease_clauses.pass_rate | default('N/A') }}
+- **Total Items**: {{ check_lease_clauses.total_items | default('N/A') }}
+- **Passed**: {{ check_lease_clauses.passed | default('N/A') }}
+- **Failed**: {{ check_lease_clauses.failed | default('N/A') }}
+
+### Missing or Non-Standard Clauses
+{% for item in (check_lease_clauses.failed_items or []) %}
+- [FLAGGED] {{ item.requirement | default('Unknown requirement') }} (Category: {{ item.category | default('N/A') }})
+{% endfor %}
+
+### Passing Clauses
+{% for item in (check_lease_clauses.passed_items or []) %}
+- [OK] {{ item.requirement | default('Unknown requirement') }} (Category: {{ item.category | default('N/A') }})
+{% endfor %}
+{% else %}
+No standard clauses check results available.
+{% endif %}
+
+## Instructions
+
+Using the data above, generate a lease flagged issues report with the following sections:
+
+1. **Summary of Concerns** -- Provide a brief 2-3 sentence overview of the lease's overall quality and the number/severity of flagged issues.
+
+2. **Missing Clause Analysis** -- For each clause that failed the standard clauses check:
+   - Explain what the standard clause typically covers
+   - Describe the specific risk to the tenant from its absence
+   - Describe the specific risk to the landlord from its absence
+   - Suggest standard language that could be added
+
+3. **Financial Terms Review** -- Evaluate the rent amount, security deposit, and any financial provisions. Flag if the security deposit exceeds typical statutory limits (usually 1-2 months rent). Note whether late fee terms are specified.
+
+4. **Termination and Renewal Assessment** -- Analyze the existing termination clauses for fairness and completeness. Check whether early termination penalties are reasonable. Evaluate renewal terms for clarity and tenant protection.
+
+5. **Maintenance Responsibility Gaps** -- Assess whether maintenance responsibilities are clearly divided. Flag any ambiguity that could lead to disputes (e.g., HVAC repairs, appliance maintenance, pest control).
+
+6. **Issue Priority Table** -- Provide a markdown table with columns: Issue, Category, Severity (Low/Medium/High/Critical), Affected Party (Tenant/Landlord/Both), Recommended Action.
+
+7. **Immediate Action Items** -- List 3-5 specific amendments or additions the reviewing party should request before signing.
+
+Format the output as clean markdown with headers, bullet points, and tables. Use clear, practical language accessible to a non-lawyer tenant or landlord.

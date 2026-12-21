@@ -1,0 +1,55 @@
+Generate a **Formatted Citation List** in markdown format based on the following extracted bibliographic data. Provide the citations in APA, MLA, and Chicago styles.
+
+## Extracted Bibliography
+
+### Citations
+{% for citation in (extract_bibliography.citations or []) %}
+#### Entry {{ loop.index }}
+- **Title**: {{ citation.title | default('N/A') }}
+- **Authors**: {{ citation.authors | default([]) | join('; ') }}
+- **Year**: {{ citation.year | default('N/A') }}
+- **Journal/Publisher**: {{ citation.journal | default('N/A') }}
+- **Volume**: {{ citation.volume | default('N/A') }}
+- **Pages**: {{ citation.pages | default('N/A') }}
+- **DOI**: {{ citation.doi | default('N/A') }}
+- **URL**: {{ citation.url | default('N/A') }}
+- **Type**: {{ citation.citation_type | default('N/A') }}
+{% endfor %}
+{% if not (extract_bibliography.citations or []) %}
+No citations were extracted from the source material.
+{% endif %}
+
+## Instructions
+
+Using the extracted bibliographic data above, generate a properly formatted citation list in three major academic styles. Follow these requirements:
+
+1. **APA Style (7th Edition)** -- Format each citation according to APA 7th edition rules:
+   - Author last name, First initial. Middle initial. (Year). Title of work. *Journal Name*, *Volume*(Issue), Pages. https://doi.org/xxxxx
+   - For books: Author. (Year). *Title of work*. Publisher.
+   - Hanging indent format (first line flush, subsequent lines indented)
+   - Alphabetize by first author's last name
+   - Use "&" before the last author in multi-author works
+   - Italicize journal names and volume numbers
+
+2. **MLA Style (9th Edition)** -- Format each citation according to MLA 9th edition rules:
+   - Author Last, First. "Article Title." *Journal Name*, vol. X, no. X, Year, pp. XX-XX. DOI or URL.
+   - For books: Author Last, First. *Title*. Publisher, Year.
+   - Hanging indent format
+   - Alphabetize by first author's last name
+   - Use "and" before the last author
+   - Italicize container titles (journals, books)
+
+3. **Chicago Style (17th Edition -- Notes-Bibliography)** -- Format each citation according to Chicago 17th edition:
+   - Author First Last. "Article Title." *Journal Name* Volume, no. Issue (Year): Pages. https://doi.org/xxxxx.
+   - For books: Author First Last. *Title*. Place: Publisher, Year.
+   - Alphabetize by first author's last name
+   - Provide both Bibliography format and a sample Footnote format for each entry
+
+4. **Citation Summary Table** -- After the three formatted lists, provide a markdown table summarizing the citations with columns: #, Author(s), Year, Title (shortened), Type, Has DOI (Yes/No), Has URL (Yes/No).
+
+5. **Formatting Notes** -- Include a brief section noting:
+   - Any citations with incomplete data that may need verification
+   - Any entries where the citation type was ambiguous
+   - Tips for the student on which style to use for their discipline (APA for sciences/social sciences, MLA for humanities, Chicago for history)
+
+Present each style section with a clear header. Number each citation within each section for easy cross-referencing. Use proper markdown formatting to approximate the visual appearance of each citation style (italic text with asterisks, etc.).

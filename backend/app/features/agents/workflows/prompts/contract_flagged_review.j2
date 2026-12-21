@@ -1,0 +1,64 @@
+Generate a **Flagged Contract Review** report in markdown format based on the following extracted contract data, regulatory matches, and completeness assessment.
+
+{% set extract_basic = extract_terms_simple | default(extract_terms_detailed | default({})) %}
+{% set match_cfr = match_cfr_regulations or {} %}
+{% set check_contract = check_completeness or {} %}
+
+## Extracted Contract Fields
+
+- **Property Address**: {{ extract_basic.property_address | default('N/A') }}
+- **Purchase Price**: ${{ extract_basic.purchase_price | default('N/A') }}
+- **Earnest Money**: ${{ extract_basic.earnest_money | default('N/A') }}
+- **Closing Date**: {{ extract_basic.closing_date | default('N/A') }}
+
+### Parties
+{% for party in (extract_basic.parties or []) %}
+- {{ party.name | default('Unknown') }} ({{ party.role | default('Unknown role') }})
+{% endfor %}
+
+### Contingencies
+{% for contingency in (extract_basic.contingencies or []) %}
+- {{ contingency }}
+{% endfor %}
+
+## CFR Regulatory Matches
+{% if match_cfr %}
+{% for match in (match_cfr.matches or []) %}
+- **{{ match.reference | default('Unknown ref') }}**: {{ match.description | default('No description') }} (Relevance: {{ match.score | default('N/A') }})
+{% endfor %}
+{% else %}
+No CFR regulatory matches were found.
+{% endif %}
+
+## Contract Completeness Check
+{% if check_contract %}
+- **Pass Rate**: {{ check_contract.pass_rate | default('N/A') }}
+- **Total Items**: {{ check_contract.total_items | default('N/A') }}
+- **Passed**: {{ check_contract.passed | default('N/A') }}
+- **Failed**: {{ check_contract.failed | default('N/A') }}
+
+### Items Failing Completeness
+{% for item in (check_contract.failed_items or []) %}
+- [MISSING] {{ item.requirement | default('Unknown requirement') }} (Category: {{ item.category | default('N/A') }})
+{% endfor %}
+{% else %}
+No completeness check results available.
+{% endif %}
+
+## Instructions
+
+Using the data above, generate a flagged contract review report with the following sections:
+
+1. **Executive Summary** -- A 2-3 sentence overview of the contract and its overall risk level (low, medium, high, critical).
+
+2. **Regulatory Flags** -- For each CFR match, explain in plain language what the regulation requires and whether this contract appears to comply. Highlight any gaps or potential violations.
+
+3. **Completeness Gaps** -- For each failed completeness item, explain why it matters and what risk its absence creates for the buyer or seller. Prioritize items by severity.
+
+4. **Contingency Analysis** -- Evaluate whether the listed contingencies are standard and sufficient for this type of transaction. Flag any commonly expected contingencies that are missing (e.g., financing, inspection, appraisal, title).
+
+5. **Risk Summary Table** -- Provide a markdown table with columns: Issue, Severity (Low/Medium/High/Critical), Affected Party, Recommended Action.
+
+6. **Recommended Next Steps** -- Provide 3-5 specific, actionable recommendations for the reviewing party.
+
+Format the output as clean markdown with headers, bullet points, and tables where appropriate. Use professional, objective language suitable for a legal review context.

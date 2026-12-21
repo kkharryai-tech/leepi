@@ -1,0 +1,53 @@
+Generate a structured expense report in JSON format based on the following extracted receipt data.
+
+## Extracted Receipt Data
+
+{% set receipt = extract_receipt_data or {} %}
+- **Store Name**: {{ receipt.store_name | default('N/A') }}
+- **Date**: {{ receipt.date | default('N/A') }}
+- **Payment Method**: {{ receipt.payment_method | default('N/A') }}
+- **Currency**: {{ receipt.currency | default('USD') }}
+- **Subtotal**: {{ receipt.subtotal | default('N/A') }}
+- **Tax**: {{ receipt.tax | default('N/A') }}
+- **Total Amount**: {{ receipt.total_amount | default('N/A') }}
+- **Receipt Number**: {{ receipt.receipt_number | default('N/A') }}
+
+### Line Items
+
+{% set receipt_line_items = receipt.get('items', []) if receipt.get is defined else [] %}
+{% for item in receipt_line_items %}
+- {{ item.name | default('Unknown Item') }}: {{ item.quantity | default(1) }} x {{ item.unit_price | default('N/A') }} = {{ item.total | default('N/A') }}
+{% endfor %}
+{% if not receipt_line_items %}
+No line items were extracted.
+{% endif %}
+
+## Instructions
+
+Using the receipt data above, produce a JSON expense report with the following structure:
+
+```json
+{
+  "report_title": "Expense Report",
+  "merchant": "<store name>",
+  "transaction_date": "<date in YYYY-MM-DD format>",
+  "currency": "<currency code>",
+  "line_items": [
+    {
+      "description": "<item name>",
+      "category": "<auto-assigned category: meals, travel, supplies, etc.>",
+      "quantity": <number>,
+      "unit_price": <number>,
+      "amount": <number>
+    }
+  ],
+  "subtotal": <number>,
+  "tax": <number>,
+  "total": <number>,
+  "payment_method": "<payment method>",
+  "expense_category": "<primary category for the entire receipt>",
+  "notes": "<any relevant observations about the receipt>"
+}
+```
+
+If any field is missing from the extracted data, use null for that field. Assign expense categories based on the merchant name and item descriptions. Return ONLY the JSON object with no additional text.

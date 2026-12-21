@@ -1,0 +1,17 @@
+{
+  "name": "Closing Requirements Checklist",
+  "items": [
+    {"requirement": "Title insurance policy obtained", "category": "title"},
+    {"requirement": "Title search completed with clear title confirmed", "category": "title"},
+    {"requirement": "Property survey completed if required", "category": "inspections"},
+    {"requirement": "Home inspection completed and issues resolved", "category": "inspections"},
+    {"requirement": "Loan documents prepared and reviewed", "category": "financing"},
+    {"requirement": "Proof of homeowners insurance provided", "category": "insurance"},
+    {"requirement": "Closing Disclosure (CD) reviewed by all parties", "category": "documents"},
+    {"requirement": "Government-issued ID for all signers", "category": "documents"},
+    {"requirement": "Funds verified and wire transfer arranged", "category": "financial"},
+    {"requirement": "Deed prepared for recording", "category": "transfer"},
+    {"requirement": "Keys and access codes transferred", "category": "transfer"},
+    {"requirement": "Final walkthrough completed", "category": "inspections"}
+  ]
+}

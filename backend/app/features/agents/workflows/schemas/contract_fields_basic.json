@@ -1,0 +1,61 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ContractFieldsBasic",
+  "description": "Basic extracted fields from a real estate purchase contract",
+  "type": "object",
+  "properties": {
+    "parties": {
+      "type": "array",
+      "description": "List of parties involved in the contract (buyers, sellers, agents)",
+      "items": {
+        "type": "object",
+        "description": "A party involved in the real estate transaction",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Full legal name of the party"
+          },
+          "role": {
+            "type": "string",
+            "description": "Role in the transaction (e.g., buyer, seller, agent, broker)"
+          }
+        },
+        "required": ["name", "role"],
+        "additionalProperties": false
+      }
+    },
+    "property_address": {
+      "type": "string",
+      "description": "Full street address of the property being sold"
+    },
+    "purchase_price": {
+      "type": "number",
+      "description": "Agreed purchase price for the property in dollars"
+    },
+    "earnest_money": {
+      "type": "number",
+      "description": "Earnest money deposit amount in dollars"
+    },
+    "closing_date": {
+      "type": "string",
+      "description": "Scheduled closing date in ISO 8601 format (YYYY-MM-DD)"
+    },
+    "contingencies": {
+      "type": "array",
+      "description": "List of contingencies that must be satisfied before closing",
+      "items": {
+        "type": "string",
+        "description": "A contingency clause (e.g., financing, inspection, appraisal)"
+      }
+    }
+  },
+  "required": [
+    "parties",
+    "property_address",
+    "purchase_price",
+    "earnest_money",
+    "closing_date",
+    "contingencies"
+  ],
+  "additionalProperties": false
+}

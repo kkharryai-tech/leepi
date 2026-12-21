@@ -1,0 +1,76 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "GrantFields",
+  "description": "Extracted fields from a research grant proposal or grant award document",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Title of the grant proposal or funded project"
+    },
+    "pi_name": {
+      "type": "string",
+      "description": "Full name of the Principal Investigator"
+    },
+    "institution": {
+      "type": "string",
+      "description": "Name of the institution or organization receiving the grant"
+    },
+    "funding_amount": {
+      "type": "number",
+      "description": "Total funding amount awarded or requested in dollars"
+    },
+    "duration": {
+      "type": "string",
+      "description": "Duration of the grant period (e.g., '3 years', '24 months', 'Sept 2024 - Aug 2027')"
+    },
+    "objectives": {
+      "type": "array",
+      "description": "Specific aims or objectives of the proposed research",
+      "items": {
+        "type": "string",
+        "description": "A specific aim or research objective"
+      }
+    },
+    "methodology_summary": {
+      "type": "string",
+      "description": "Brief summary of the proposed research methodology"
+    },
+    "budget_breakdown": {
+      "type": "array",
+      "description": "Itemized budget categories and their allocations",
+      "items": {
+        "type": "object",
+        "description": "A budget line item with category and amount",
+        "properties": {
+          "category": {
+            "type": "string",
+            "description": "Budget category (e.g., 'Personnel', 'Equipment', 'Travel', 'Supplies', 'Indirect costs')"
+          },
+          "amount": {
+            "type": "number",
+            "description": "Amount allocated to this category in dollars"
+          }
+        },
+        "required": ["category", "amount"],
+        "additionalProperties": false
+      }
+    },
+    "broader_impacts": {
+      "type": "string",
+      "description": "Description of the broader societal or scientific impacts of the research"
+    }
+  },
+  "required": [
+    "title",
+    "pi_name",
+    "institution",
+    "funding_amount",
+    "duration",
+    "objectives",
+    "methodology_summary",
+    "budget_breakdown",
+    "broader_impacts"
+  ],
+  "additionalProperties": false
+}

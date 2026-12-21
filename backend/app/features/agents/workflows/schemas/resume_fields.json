@@ -1,0 +1,138 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ResumeFields",
+  "description": "Extracted fields from a resume or curriculum vitae",
+  "type": "object",
+  "properties": {
+    "contact_info": {
+      "type": "object",
+      "description": "Contact information of the candidate",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Full name of the candidate"
+        },
+        "email": {
+          "type": "string",
+          "description": "Email address of the candidate"
+        },
+        "phone": {
+          "type": "string",
+          "description": "Phone number of the candidate"
+        },
+        "location": {
+          "type": "string",
+          "description": "City, state, or full address of the candidate"
+        }
+      },
+      "required": ["name", "email", "phone", "location"],
+      "additionalProperties": false
+    },
+    "summary": {
+      "type": "string",
+      "description": "Professional summary or objective statement from the resume"
+    },
+    "work_experience": {
+      "type": "array",
+      "description": "List of work experience entries in reverse chronological order",
+      "items": {
+        "type": "object",
+        "description": "A single work experience entry",
+        "properties": {
+          "company": {
+            "type": "string",
+            "description": "Name of the employer or company"
+          },
+          "title": {
+            "type": "string",
+            "description": "Job title or position held"
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date of employment (YYYY-MM or YYYY-MM-DD)"
+          },
+          "end_date": {
+            "type": "string",
+            "description": "End date of employment (YYYY-MM, YYYY-MM-DD, or 'Present')"
+          },
+          "responsibilities": {
+            "type": "array",
+            "description": "List of key responsibilities and achievements in this role",
+            "items": {
+              "type": "string",
+              "description": "A single responsibility or achievement"
+            }
+          }
+        },
+        "required": ["company", "title", "start_date", "end_date", "responsibilities"],
+        "additionalProperties": false
+      }
+    },
+    "education": {
+      "type": "array",
+      "description": "List of educational qualifications",
+      "items": {
+        "type": "object",
+        "description": "A single education entry",
+        "properties": {
+          "institution": {
+            "type": "string",
+            "description": "Name of the educational institution"
+          },
+          "degree": {
+            "type": "string",
+            "description": "Degree obtained (e.g., Bachelor of Science, MBA)"
+          },
+          "field": {
+            "type": "string",
+            "description": "Field of study or major"
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Start date of education (YYYY-MM or YYYY)"
+          },
+          "end_date": {
+            "type": "string",
+            "description": "End date or expected graduation date (YYYY-MM, YYYY, or 'Present')"
+          }
+        },
+        "required": ["institution", "degree", "field", "start_date", "end_date"],
+        "additionalProperties": false
+      }
+    },
+    "skills": {
+      "type": "array",
+      "description": "List of professional skills",
+      "items": {
+        "type": "string",
+        "description": "A single skill (e.g., Python, Project Management, Data Analysis)"
+      }
+    },
+    "certifications": {
+      "type": "array",
+      "description": "List of professional certifications",
+      "items": {
+        "type": "string",
+        "description": "A single certification (e.g., PMP, AWS Solutions Architect)"
+      }
+    },
+    "languages": {
+      "type": "array",
+      "description": "List of languages spoken",
+      "items": {
+        "type": "string",
+        "description": "A language and optional proficiency level (e.g., 'Spanish - Fluent')"
+      }
+    }
+  },
+  "required": [
+    "contact_info",
+    "summary",
+    "work_experience",
+    "education",
+    "skills",
+    "certifications",
+    "languages"
+  ],
+  "additionalProperties": false
+}

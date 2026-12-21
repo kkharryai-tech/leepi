@@ -1,0 +1,20 @@
+# Additional dependencies for data ingestion scripts
+# Install with: pip install -r requirements-scripts.txt
+
+# HTTP requests (likely already installed)
+requests>=2.31.0
+
+# HTML/XML parsing
+beautifulsoup4>=4.12.0
+lxml>=5.0.0
+
+# Progress bars (optional but recommended)
+tqdm>=4.66.0
+
+# Wikipedia bulk processing
+wikiextractor>=3.0.0
+
+# Note: The following are NOT required but can enhance functionality:
+# feedparser>=6.0.0   # Alternative arXiv feed parsing
+# markdown>=3.5.0     # Enhanced markdown parsing
+# mwparserfromhell>=0.6  # MediaWiki parser (alternative)

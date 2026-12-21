@@ -1,0 +1,82 @@
+Generate a discharge plan with readiness assessment based on the following extracted patient data, diagnoses, and discharge readiness evaluation.
+
+## Patient Demographics
+
+{% set demographics = extract_patient_info or {} %}
+- **Patient Name**: {{ demographics.patient_name | default('N/A') }}
+- **Date of Birth**: {{ demographics.date_of_birth | default('N/A') }}
+- **Age**: {{ demographics.age | default('N/A') }}
+- **Gender**: {{ demographics.gender | default('N/A') }}
+- **MRN**: {{ demographics.mrn | default('N/A') }}
+- **Admission Date**: {{ demographics.admission_date | default('N/A') }}
+- **Attending Physician**: {{ demographics.attending_physician | default('N/A') }}
+- **Primary Care Provider**: {{ demographics.primary_care_provider | default('N/A') }}
+- **Insurance**: {{ demographics.insurance | default('N/A') }}
+
+### Allergies
+{% for allergy in (demographics.allergies or []) %}
+- {{ allergy.substance | default(allergy) }}{% if allergy.reaction is defined %} ({{ allergy.reaction }}){% endif %}
+{% endfor %}
+{% if not (demographics.allergies or []) %}
+No known allergies documented.
+{% endif %}
+
+## Diagnoses
+
+{% set dx = extract_diagnoses or {} %}
+{% set dx_list = dx.diagnoses | default([]) %}
+
+### Primary Diagnosis
+{% set primary = dx.primary_diagnosis or {} %}
+- **{{ primary.description | default('N/A') }}** (ICD-10: {{ primary.icd10_code | default('N/A') }})
+
+### Secondary Diagnoses
+{% for diagnosis in dx_list %}
+{{ loop.index }}. **{{ diagnosis.description | default('N/A') }}** (ICD-10: {{ diagnosis.icd10_code | default('N/A') }})
+   - Status: {{ diagnosis.status | default('Active') }}
+   {% if diagnosis.onset_date is defined %}- Onset: {{ diagnosis.onset_date }}{% endif %}
+{% endfor %}
+{% if not dx_list %}
+No secondary diagnoses documented.
+{% endif %}
+
+### Procedures Performed
+{% for proc in (dx.procedures or []) %}
+- {{ proc.description | default('N/A') }} (CPT: {{ proc.cpt_code | default('N/A') }}) on {{ proc.date | default('N/A') }}
+{% endfor %}
+{% if not (dx.procedures or []) %}
+No procedures documented.
+{% endif %}
+
+## Discharge Readiness Assessment
+
+{% set readiness = evaluate_discharge or {} %}
+- **Overall Pass Rate**: {{ readiness.pass_rate | default('N/A') }}
+- **Recommended Disposition**: {{ readiness.disposition | default('N/A') }}
+
+### Readiness Checklist
+{% set readiness_items = readiness.get('items', []) if readiness.get is defined else [] %}
+{% for item in readiness_items %}
+- {% if item.passed | default(false) %}[READY]{% else %}[NOT READY]{% endif %} **{{ item.requirement | default('Unknown') }}**: {{ item.description | default('N/A') }}
+  {% if item.note is defined %}- Note: {{ item.note }}{% endif %}
+  {% if item.responsible_party is defined %}- Responsible: {{ item.responsible_party }}{% endif %}
+{% endfor %}
+{% if not readiness_items %}
+No discharge readiness evaluation was performed.
+{% endif %}
+
+## Instructions
+
+Using the patient data, diagnoses, and discharge readiness evaluation above, generate a comprehensive discharge plan in markdown with the following sections:
+
+1. **Discharge Summary** - A concise clinical summary including admitting diagnosis, hospital course, procedures performed, and condition at discharge.
+2. **Discharge Readiness Status** - Based on the readiness pass rate, clearly state whether the patient is approved for discharge or has outstanding items. List any unresolved readiness criteria.
+3. **Diagnosis List** - Primary and secondary diagnoses formatted with ICD-10 codes in a numbered list.
+4. **Discharge Medications** - If medication data is available in the clinical context, list all discharge medications with dosage, frequency, and any changes from admission medications. Flag new medications and discontinued medications.
+5. **Follow-Up Appointments** - Recommend follow-up appointments based on the diagnoses (e.g., PCP visit within 7 days, specialist visits as indicated).
+6. **Activity and Diet Restrictions** - Based on the diagnoses and procedures, recommend appropriate activity levels and dietary modifications.
+7. **Warning Signs** - List specific symptoms or conditions that should prompt the patient to seek immediate medical attention (return-to-ED criteria).
+8. **Patient Education** - Key teaching points for each active diagnosis, medication management, and self-care instructions.
+9. **Disposition and Support** - Recommended discharge disposition (home, SNF, rehab, home health) with justification based on the readiness assessment.
+
+Format the output as clean markdown with headers, numbered lists for diagnoses, and bold text for critical instructions or warning signs.

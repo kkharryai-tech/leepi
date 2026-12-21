@@ -1,0 +1,68 @@
+Generate a **Property Appraisal Summary** report in markdown format based on the following extracted appraisal data, regulatory references, and completeness assessment.
+
+## Subject Property Details
+
+- **Property Address**: {{ extract_property_details.property_address | default('N/A') }}
+- **Appraised Value**: ${{ extract_property_details.appraised_value | default('N/A') }}
+- **Land Value**: ${{ extract_property_details.land_value | default('N/A') }}
+- **Improvement Value**: ${{ extract_property_details.improvement_value | default('N/A') }}
+- **Square Footage**: {{ extract_property_details.square_footage | default('N/A') }} sq ft
+- **Lot Size**: {{ extract_property_details.lot_size | default('N/A') }}
+- **Year Built**: {{ extract_property_details.year_built | default('N/A') }}
+- **Condition Rating**: {{ extract_property_details.condition_rating | default('N/A') }}
+
+## Comparable Sales
+{% for comp in (extract_property_details.comparable_sales or []) %}
+### Comparable {{ loop.index }}
+- **Address**: {{ comp.address | default('N/A') }}
+- **Sale Price**: ${{ comp.sale_price | default('N/A') }}
+- **Sale Date**: {{ comp.sale_date | default('N/A') }}
+- **Square Footage**: {{ comp.square_footage | default('N/A') }} sq ft
+{% endfor %}
+{% if not (extract_property_details.comparable_sales or []) %}
+No comparable sales data available.
+{% endif %}
+
+## CFR Regulatory References
+{% if match_cfr_appraisal %}
+{% for match in (match_cfr_appraisal.matches or []) %}
+- **{{ match.reference | default('Unknown ref') }}**: {{ match.description | default('No description') }} (Relevance: {{ match.score | default('N/A') }})
+{% endfor %}
+{% else %}
+No CFR regulatory references were matched.
+{% endif %}
+
+## Appraisal Completeness Check
+{% if check_appraisal %}
+- **Pass Rate**: {{ check_appraisal.pass_rate | default('N/A') }}
+- **Total Items**: {{ check_appraisal.total_items | default('N/A') }}
+- **Passed**: {{ check_appraisal.passed | default('N/A') }}
+- **Failed**: {{ check_appraisal.failed | default('N/A') }}
+
+### Items Requiring Attention
+{% for item in (check_appraisal.failed_items or []) %}
+- [INCOMPLETE] {{ item.requirement | default('Unknown requirement') }} (Category: {{ item.category | default('N/A') }})
+{% endfor %}
+{% else %}
+No completeness check results available.
+{% endif %}
+
+## Instructions
+
+Using the data above, generate a property appraisal summary report with the following sections:
+
+1. **Property Overview** -- Summarize the subject property including location, size, age, condition, and current appraised value. Calculate and report the price per square foot.
+
+2. **Valuation Breakdown** -- Present the land value vs. improvement value split. Explain what this ratio suggests about the property (e.g., land-heavy valuation in appreciating areas vs. improvement-heavy in newer construction).
+
+3. **Comparable Sales Analysis** -- For each comparable, calculate the price per square foot and compare it to the subject property. Create a markdown table with columns: Address, Sale Price, Sq Ft, Price/Sq Ft, Sale Date, Variance from Subject. Explain any significant variances.
+
+4. **Market Position Assessment** -- Based on the comparables, assess whether the appraised value appears reasonable, conservative, or aggressive. Discuss the range of comparable values and where the subject falls.
+
+5. **Regulatory Compliance Notes** -- Summarize any relevant CFR or USPAP requirements that apply to this appraisal. Note any compliance concerns based on the completeness check.
+
+6. **Completeness Assessment** -- Address any gaps identified in the completeness check. Explain what missing information could affect the reliability of the appraisal.
+
+7. **Conclusions and Recommendations** -- Provide a final assessment of the appraisal's reliability and any recommended follow-up actions (e.g., additional comparables needed, condition inspection, environmental assessment).
+
+Format the output as clean markdown with headers, bullet points, and tables. Use objective, professional language suitable for a lending institution or buyer's review.

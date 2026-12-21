@@ -1,0 +1,70 @@
+Generate a medication review with drug interaction analysis based on the following extracted medication data, FDA cross-reference results, and interaction check findings.
+
+## Extracted Medications
+
+{% set meds = extract_medications or {} %}
+{% set med_list = meds.medications | default([]) %}
+
+{% for med in med_list %}
+### {{ loop.index }}. {{ med.name | default('Unknown Medication') }}
+- **Generic Name**: {{ med.generic_name | default('N/A') }}
+- **Brand Name**: {{ med.brand_name | default('N/A') }}
+- **Dosage**: {{ med.dosage | default('N/A') }}
+- **Frequency**: {{ med.frequency | default('N/A') }}
+- **Route**: {{ med.route | default('Oral') }}
+- **Prescriber**: {{ med.prescriber | default('N/A') }}
+- **Start Date**: {{ med.start_date | default('N/A') }}
+- **Indication**: {{ med.indication | default('N/A') }}
+{% endfor %}
+{% if not med_list %}
+No medications were extracted from the document.
+{% endif %}
+
+## FDA Drug Database Matches
+
+{% set fda = match_fda or {} %}
+{% set fda_matches = fda.matches | default([]) %}
+
+{% for match in fda_matches %}
+- **{{ match.drug_name | default('N/A') }}** (NDC: {{ match.ndc | default('N/A') }})
+  - FDA Status: {{ match.status | default('N/A') }}
+  - Drug Class: {{ match.drug_class | default('N/A') }}
+  - Black Box Warning: {{ match.black_box_warning | default('None') }}
+  - Confidence: {{ match.confidence | default('N/A') }}
+{% endfor %}
+{% if not fda_matches %}
+No FDA drug matches found.
+{% endif %}
+
+## Drug Interaction Check
+
+{% set interactions = check_interactions or {} %}
+- **Overall Pass Rate**: {{ interactions.pass_rate | default('N/A') }}
+- **Total Interactions Found**: {{ interactions.interaction_count | default(0) }}
+
+### Interaction Details
+{% set interaction_items = interactions.get('items', []) if interactions.get is defined else [] %}
+{% for item in interaction_items %}
+- {% if item.passed | default(false) %}[SAFE]{% else %}[WARNING]{% endif %} **{{ item.description | default('Unknown check') }}**
+  {% if item.drug_pair is defined %}- Drugs: {{ item.drug_pair }}{% endif %}
+  {% if item.severity is defined %}- Severity: {{ item.severity }}{% endif %}
+  {% if item.mechanism is defined %}- Mechanism: {{ item.mechanism }}{% endif %}
+  {% if item.recommendation is defined %}- Recommendation: {{ item.recommendation }}{% endif %}
+{% endfor %}
+{% if not interaction_items %}
+No drug interaction checks were performed.
+{% endif %}
+
+## Instructions
+
+Using the medication list, FDA matches, and interaction check results above, generate a comprehensive medication review in markdown with the following sections:
+
+1. **Medication Overview** - A summary table listing all medications with their dosage, frequency, route, and indication.
+2. **FDA Verification** - For each medication, confirm whether it was matched in the FDA database, its current approval status, and note any black box warnings.
+3. **Drug Interaction Analysis** - Detail all identified drug-drug interactions, organized by severity (critical, major, moderate, minor). For each interaction, explain the mechanism and clinical significance.
+4. **Safety Assessment** - Based on the interaction pass rate and findings, provide an overall safety rating (Safe / Caution Advised / Action Required) with justification.
+5. **Therapeutic Duplications** - Identify any medications in the same drug class that may represent therapeutic duplication.
+6. **Clinical Recommendations** - Provide specific recommendations for the prescriber, including suggested alternatives for problematic interactions, dose adjustments, or monitoring requirements.
+7. **Patient Counseling Points** - List key points to communicate to the patient about their medications, including timing, food interactions, and symptoms to watch for.
+
+Format the output as clean markdown with headers, tables for the medication list, and color-coded severity indicators (use bold for critical items).

@@ -1,0 +1,85 @@
+{"label": "compliance_term", "pattern": "KYC"}
+{"label": "compliance_term", "pattern": "know your customer"}
+{"label": "compliance_term", "pattern": "AML"}
+{"label": "compliance_term", "pattern": "anti-money laundering"}
+{"label": "compliance_term", "pattern": "BSA"}
+{"label": "compliance_term", "pattern": "Bank Secrecy Act"}
+{"label": "compliance_term", "pattern": "FATCA"}
+{"label": "compliance_term", "pattern": "Foreign Account Tax Compliance Act"}
+{"label": "compliance_term", "pattern": "CRS"}
+{"label": "compliance_term", "pattern": "Common Reporting Standard"}
+{"label": "compliance_term", "pattern": "OFAC"}
+{"label": "compliance_term", "pattern": "Office of Foreign Assets Control"}
+{"label": "compliance_term", "pattern": "SAR"}
+{"label": "compliance_term", "pattern": "suspicious activity report"}
+{"label": "compliance_term", "pattern": "CTR"}
+{"label": "compliance_term", "pattern": "currency transaction report"}
+{"label": "compliance_term", "pattern": "PEP"}
+{"label": "compliance_term", "pattern": "politically exposed person"}
+{"label": "compliance_term", "pattern": "Dodd-Frank"}
+{"label": "compliance_term", "pattern": "Dodd-Frank Act"}
+{"label": "compliance_term", "pattern": "Sarbanes-Oxley"}
+{"label": "compliance_term", "pattern": "SOX"}
+{"label": "compliance_term", "pattern": "Sarbanes-Oxley Act"}
+{"label": "compliance_term", "pattern": "Volcker Rule"}
+{"label": "compliance_term", "pattern": "Glass-Steagall"}
+{"label": "compliance_term", "pattern": "Regulation D"}
+{"label": "compliance_term", "pattern": "Regulation S"}
+{"label": "compliance_term", "pattern": "Regulation A"}
+{"label": "compliance_term", "pattern": "Regulation NMS"}
+{"label": "compliance_term", "pattern": "Regulation SHO"}
+{"label": "compliance_term", "pattern": "Regulation FD"}
+{"label": "compliance_term", "pattern": "Regulation T"}
+{"label": "compliance_term", "pattern": "Regulation Best Interest"}
+{"label": "compliance_term", "pattern": "Reg BI"}
+{"label": "compliance_term", "pattern": "FCPA"}
+{"label": "compliance_term", "pattern": "Foreign Corrupt Practices Act"}
+{"label": "compliance_term", "pattern": "OFAC sanctions"}
+{"label": "compliance_term", "pattern": "sanctions screening"}
+{"label": "compliance_term", "pattern": "beneficial ownership"}
+{"label": "compliance_term", "pattern": "ultimate beneficial owner"}
+{"label": "compliance_term", "pattern": "UBO"}
+{"label": "compliance_term", "pattern": "MiFID II"}
+{"label": "compliance_term", "pattern": "MiFIR"}
+{"label": "compliance_term", "pattern": "EMIR"}
+{"label": "compliance_term", "pattern": "Markets in Financial Instruments Directive"}
+{"label": "compliance_term", "pattern": "GDPR"}
+{"label": "compliance_term", "pattern": "PSD2"}
+{"label": "compliance_term", "pattern": "Payment Services Directive"}
+{"label": "compliance_term", "pattern": "AMLD"}
+{"label": "compliance_term", "pattern": "Anti-Money Laundering Directive"}
+{"label": "compliance_term", "pattern": "SFDR"}
+{"label": "compliance_term", "pattern": "Sustainable Finance Disclosure Regulation"}
+{"label": "compliance_term", "pattern": "EU Taxonomy Regulation"}
+{"label": "compliance_term", "pattern": "Basel III"}
+{"label": "compliance_term", "pattern": "Basel IV"}
+{"label": "compliance_term", "pattern": "Basel II"}
+{"label": "compliance_term", "pattern": "capital adequacy ratio"}
+{"label": "compliance_term", "pattern": "CAR"}
+{"label": "compliance_term", "pattern": "Common Equity Tier 1"}
+{"label": "compliance_term", "pattern": "CET1"}
+{"label": "compliance_term", "pattern": "Tier 1 capital"}
+{"label": "compliance_term", "pattern": "Tier 2 capital"}
+{"label": "compliance_term", "pattern": "leverage ratio"}
+{"label": "compliance_term", "pattern": "liquidity coverage ratio"}
+{"label": "compliance_term", "pattern": "LCR"}
+{"label": "compliance_term", "pattern": "net stable funding ratio"}
+{"label": "compliance_term", "pattern": "NSFR"}
+{"label": "compliance_term", "pattern": "risk-weighted assets"}
+{"label": "compliance_term", "pattern": "RWA"}
+{"label": "compliance_term", "pattern": "countercyclical capital buffer"}
+{"label": "compliance_term", "pattern": "systemically important financial institution"}
+{"label": "compliance_term", "pattern": "SIFI"}
+{"label": "compliance_term", "pattern": "too big to fail"}
+{"label": "compliance_term", "pattern": "TBTF"}
+{"label": "compliance_term", "pattern": "insider trading"}
+{"label": "compliance_term", "pattern": "front running"}
+{"label": "compliance_term", "pattern": "market manipulation"}
+{"label": "compliance_term", "pattern": "best execution"}
+{"label": "compliance_term", "pattern": "fiduciary duty"}
+{"label": "compliance_term", "pattern": "suitability"}
+{"label": "compliance_term", "pattern": "accredited investor"}
+{"label": "compliance_term", "pattern": "qualified institutional buyer"}
+{"label": "compliance_term", "pattern": "QIB"}
+{"label": "compliance_term", "pattern": "material non-public information"}
+{"label": "compliance_term", "pattern": "MNPI"}

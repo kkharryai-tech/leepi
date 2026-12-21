@@ -1,0 +1,17 @@
+{
+  "name": "Invoice Completeness Check",
+  "items": [
+    {"requirement": "Invoice number present", "category": "identification"},
+    {"requirement": "Invoice date specified", "category": "identification"},
+    {"requirement": "Due date or payment terms specified", "category": "terms"},
+    {"requirement": "Vendor name and address included", "category": "vendor"},
+    {"requirement": "Vendor tax ID or registration number included", "category": "vendor"},
+    {"requirement": "Bill-to name and address included", "category": "recipient"},
+    {"requirement": "Line items with descriptions", "category": "items"},
+    {"requirement": "Unit prices and quantities for each line item", "category": "items"},
+    {"requirement": "Subtotal calculated", "category": "totals"},
+    {"requirement": "Tax amount or rate shown", "category": "totals"},
+    {"requirement": "Total amount due clearly stated", "category": "totals"},
+    {"requirement": "Currency specified", "category": "payment"}
+  ]
+}

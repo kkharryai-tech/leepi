@@ -1,0 +1,10 @@
+{"label": "aadhaar_pattern", "pattern": [{"TEXT": {"REGEX": "^\\d{4}\\s?\\d{4}\\s?\\d{4}$"}}]}
+{"label": "ein_pattern", "pattern": [{"TEXT": {"REGEX": "^\\d{2}-\\d{7}$"}}]}
+{"label": "gstin_pattern", "pattern": [{"TEXT": {"REGEX": "^\\d{2}[A-Z]{5}\\d{4}[A-Z]\\d[A-Z\\d][A-Z]$"}}]}
+{"label": "ifsc_code", "pattern": [{"TEXT": {"REGEX": "^[A-Z]{4}0[A-Z0-9]{6}$"}}]}
+{"label": "pan_pattern", "pattern": [{"TEXT": {"REGEX": "^[A-Z]{5}\\d{4}[A-Z]$"}}]}
+{"label": "phone_number", "pattern": [{"TEXT": {"REGEX": "^1?-?\\(?\\d{3}\\)?[-.\\s]?\\d{3}[-.\\s]?\\d{4}$"}}]}
+{"label": "pin_code", "pattern": [{"TEXT": {"REGEX": "^[1-9]\\d{5}$"}}]}
+{"label": "security_identifier", "pattern": [{"TEXT": {"REGEX": "^[A-Z0-9]{8}[0-9]$"}}]}
+{"label": "ssn_pattern", "pattern": [{"TEXT": {"REGEX": "^\\d{3}-\\d{2}-\\d{4}$"}}]}
+{"label": "zip_code", "pattern": [{"TEXT": {"REGEX": "^\\d{5}(-\\d{4})?$"}}]}

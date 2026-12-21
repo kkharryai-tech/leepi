@@ -1,0 +1,46 @@
+Generate a comprehensive budget plan with spending analysis and recommendations based on the following extracted financial data.
+
+## Extracted Transactions
+
+{% set transactions_data = extract_transactions or {} %}
+{% set txn_list = transactions_data.transactions | default([]) %}
+
+Total Transactions Found: {{ txn_list | length }}
+
+{% for txn in txn_list %}
+- **{{ txn.date | default('N/A') }}**: {{ txn.description | default('Unknown') }} | {{ txn.type | default('expense') }} | {{ txn.amount | default(0) }}
+{% endfor %}
+{% if not txn_list %}
+No transactions were extracted from the document.
+{% endif %}
+
+## Expense Categorization
+
+{% set categories = categorize_expenses or {} %}
+- **Total Income**: {{ categories.total_income | default('N/A') }}
+- **Total Expenses**: {{ categories.total_expenses | default('N/A') }}
+- **Net Balance**: {{ categories.net_balance | default('N/A') }}
+
+### Spending by Category
+{% for cat in (categories.categories or []) %}
+- **{{ cat.name | default('Uncategorized') }}**: {{ cat.total | default(0) }} ({{ cat.percentage | default('N/A') }}% of total spending)
+  {% for item in (cat.transactions or []) %}
+  - {{ item.description | default('N/A') }}: {{ item.amount | default(0) }}
+  {% endfor %}
+{% endfor %}
+{% if not (categories.categories or []) %}
+No expense categories identified.
+{% endif %}
+
+## Instructions
+
+Using the transaction data and expense categorization above, generate a budget plan in markdown with the following sections:
+
+1. **Financial Snapshot** - A high-level summary showing total income, total expenses, net balance, and savings rate as a percentage.
+2. **Spending Analysis** - Break down spending by category, identify the top 3 spending categories, and compare each category's share of total expenses.
+3. **Trend Observations** - Note any patterns in transaction dates, recurring expenses, or unusually large transactions.
+4. **Budget Recommendations** - Provide 3-5 specific, actionable recommendations for reducing expenses or reallocating spending based on the data.
+5. **Suggested Monthly Budget** - Propose a recommended budget allocation table with categories, current spending, and recommended spending amounts.
+6. **Savings Goals** - Based on the net balance, suggest realistic short-term (3 month) and long-term (12 month) savings targets.
+
+Format the output as clean markdown with headers, tables where appropriate, and bullet points for recommendations.

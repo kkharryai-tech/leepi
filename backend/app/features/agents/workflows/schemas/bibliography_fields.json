@@ -1,0 +1,64 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "BibliographyFields",
+  "description": "Structured bibliography entries extracted from academic papers, articles, or reference lists",
+  "type": "object",
+  "properties": {
+    "citations": {
+      "type": "array",
+      "description": "List of bibliographic citations extracted from the source material",
+      "items": {
+        "type": "object",
+        "description": "A single bibliographic citation entry",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "Title of the cited work"
+          },
+          "authors": {
+            "type": "array",
+            "description": "List of authors of the cited work",
+            "items": {
+              "type": "string",
+              "description": "Author name in 'Last, First' format"
+            }
+          },
+          "year": {
+            "type": "string",
+            "description": "Year of publication (e.g., '2023')"
+          },
+          "journal": {
+            "type": "string",
+            "description": "Name of the journal, conference, or publisher"
+          },
+          "volume": {
+            "type": "string",
+            "description": "Volume number of the journal"
+          },
+          "pages": {
+            "type": "string",
+            "description": "Page range (e.g., '45-67')"
+          },
+          "doi": {
+            "type": "string",
+            "description": "Digital Object Identifier for the cited work"
+          },
+          "url": {
+            "type": "string",
+            "description": "URL where the cited work can be accessed"
+          },
+          "citation_type": {
+            "type": "string",
+            "description": "Type of citation (e.g., 'journal_article', 'book', 'conference_paper', 'thesis', 'website')"
+          }
+        },
+        "required": ["title", "authors", "year", "journal", "volume", "pages", "doi", "url", "citation_type"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "citations"
+  ],
+  "additionalProperties": false
+}

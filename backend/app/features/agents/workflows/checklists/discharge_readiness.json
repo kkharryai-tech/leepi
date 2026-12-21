@@ -1,0 +1,16 @@
+{
+  "name": "Discharge Readiness Assessment",
+  "items": [
+    {"requirement": "Vital signs stable for 24 hours", "category": "clinical"},
+    {"requirement": "Pain adequately controlled", "category": "clinical"},
+    {"requirement": "Medication reconciliation completed", "category": "medications"},
+    {"requirement": "Discharge medications prescribed and reviewed", "category": "medications"},
+    {"requirement": "Follow-up appointment scheduled", "category": "follow_up"},
+    {"requirement": "Primary care physician notified", "category": "follow_up"},
+    {"requirement": "Patient education on condition and medications provided", "category": "education"},
+    {"requirement": "Warning signs for return to ER reviewed", "category": "education"},
+    {"requirement": "Home care or skilled nursing arranged if needed", "category": "disposition"},
+    {"requirement": "Transportation arranged", "category": "disposition"},
+    {"requirement": "Discharge summary completed", "category": "documentation"}
+  ]
+}

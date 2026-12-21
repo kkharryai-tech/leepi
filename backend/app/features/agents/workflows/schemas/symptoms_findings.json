@@ -1,0 +1,32 @@
+{
+  "type": "object",
+  "description": "Extracted symptoms, clinical findings, and relevant patient history from medical documentation.",
+  "properties": {
+    "symptoms": {
+      "type": "array",
+      "description": "List of symptoms reported by the patient, including onset, duration, severity, and character where available.",
+      "items": {
+        "type": "string",
+        "description": "A single symptom reported by the patient (e.g., 'chest pain radiating to left arm', 'shortness of breath on exertion')."
+      }
+    },
+    "findings": {
+      "type": "array",
+      "description": "Clinical findings observed during physical examination or diagnostic workup.",
+      "items": {
+        "type": "string",
+        "description": "A single clinical finding (e.g., 'bilateral rales on auscultation', 'tenderness in right lower quadrant')."
+      }
+    },
+    "history_of_present_illness": {
+      "type": "string",
+      "description": "Narrative summary of the history of present illness (HPI), including chronological account of the patient's symptoms leading to the current encounter."
+    },
+    "review_of_systems": {
+      "type": "string",
+      "description": "Systematic review of organ systems, noting positive and pertinent negative findings (e.g., 'Constitutional: no fever, no weight loss. Cardiovascular: chest pain, no palpitations.')."
+    }
+  },
+  "required": ["symptoms", "findings", "history_of_present_illness", "review_of_systems"],
+  "additionalProperties": false
+}

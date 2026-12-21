@@ -1,0 +1,63 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "MethodologyFields",
+  "description": "Extracted methodology section details from a research paper or study report",
+  "type": "object",
+  "properties": {
+    "study_design": {
+      "type": "string",
+      "description": "Type of study design (e.g., 'randomized controlled trial', 'cross-sectional', 'qualitative interview')"
+    },
+    "sample_size": {
+      "type": "integer",
+      "description": "Total number of participants or samples in the study"
+    },
+    "sampling_method": {
+      "type": "string",
+      "description": "Method used to select participants (e.g., 'random sampling', 'convenience sampling', 'stratified sampling')"
+    },
+    "variables": {
+      "type": "array",
+      "description": "List of independent, dependent, and control variables studied",
+      "items": {
+        "type": "string",
+        "description": "A variable name with its type (e.g., 'Age (independent)', 'Blood pressure (dependent)')"
+      }
+    },
+    "data_collection": {
+      "type": "string",
+      "description": "Description of how data was collected (e.g., surveys, interviews, sensors, lab tests)"
+    },
+    "analysis_methods": {
+      "type": "array",
+      "description": "Statistical or analytical methods used to analyze the data",
+      "items": {
+        "type": "string",
+        "description": "An analysis method (e.g., 'ANOVA', 'regression analysis', 'thematic analysis')"
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "description": "Methodological limitations acknowledged by the researchers",
+      "items": {
+        "type": "string",
+        "description": "A methodological limitation"
+      }
+    },
+    "ethical_approval": {
+      "type": "string",
+      "description": "Ethics board or IRB approval reference (e.g., 'IRB #2023-045, University of X')"
+    }
+  },
+  "required": [
+    "study_design",
+    "sample_size",
+    "sampling_method",
+    "variables",
+    "data_collection",
+    "analysis_methods",
+    "limitations",
+    "ethical_approval"
+  ],
+  "additionalProperties": false
+}

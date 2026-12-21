@@ -1,0 +1,101 @@
+{"label": "financial_metric", "pattern": "EBITDA"}
+{"label": "financial_metric", "pattern": "EBIT"}
+{"label": "financial_metric", "pattern": "EPS"}
+{"label": "financial_metric", "pattern": "P/E"}
+{"label": "financial_metric", "pattern": "P/E ratio"}
+{"label": "financial_metric", "pattern": "PE ratio"}
+{"label": "financial_metric", "pattern": "ROE"}
+{"label": "financial_metric", "pattern": "ROA"}
+{"label": "financial_metric", "pattern": "ROI"}
+{"label": "financial_metric", "pattern": "ROIC"}
+{"label": "financial_metric", "pattern": "ROCE"}
+{"label": "financial_metric", "pattern": "NAV"}
+{"label": "financial_metric", "pattern": "AUM"}
+{"label": "financial_metric", "pattern": "NPV"}
+{"label": "financial_metric", "pattern": "IRR"}
+{"label": "financial_metric", "pattern": "gross margin"}
+{"label": "financial_metric", "pattern": "net margin"}
+{"label": "financial_metric", "pattern": "operating margin"}
+{"label": "financial_metric", "pattern": "profit margin"}
+{"label": "financial_metric", "pattern": "gross profit"}
+{"label": "financial_metric", "pattern": "net profit"}
+{"label": "financial_metric", "pattern": "operating profit"}
+{"label": "financial_metric", "pattern": "net income"}
+{"label": "financial_metric", "pattern": "operating income"}
+{"label": "financial_metric", "pattern": "pre-tax income"}
+{"label": "financial_metric", "pattern": "after-tax income"}
+{"label": "financial_metric", "pattern": "revenue"}
+{"label": "financial_metric", "pattern": "net revenue"}
+{"label": "financial_metric", "pattern": "gross revenue"}
+{"label": "financial_metric", "pattern": "total revenue"}
+{"label": "financial_metric", "pattern": "earnings per share"}
+{"label": "financial_metric", "pattern": "price to earnings"}
+{"label": "financial_metric", "pattern": "book value"}
+{"label": "financial_metric", "pattern": "market capitalization"}
+{"label": "financial_metric", "pattern": "market cap"}
+{"label": "financial_metric", "pattern": "enterprise value"}
+{"label": "financial_metric", "pattern": "free cash flow"}
+{"label": "financial_metric", "pattern": "FCF"}
+{"label": "financial_metric", "pattern": "working capital"}
+{"label": "financial_metric", "pattern": "current ratio"}
+{"label": "financial_metric", "pattern": "quick ratio"}
+{"label": "financial_metric", "pattern": "debt-to-equity"}
+{"label": "financial_metric", "pattern": "debt to equity"}
+{"label": "financial_metric", "pattern": "D/E ratio"}
+{"label": "financial_metric", "pattern": "price-to-book"}
+{"label": "financial_metric", "pattern": "price to book"}
+{"label": "financial_metric", "pattern": "P/B ratio"}
+{"label": "financial_metric", "pattern": "price-to-sales"}
+{"label": "financial_metric", "pattern": "price to sales"}
+{"label": "financial_metric", "pattern": "P/S ratio"}
+{"label": "financial_metric", "pattern": "dividend yield"}
+{"label": "financial_metric", "pattern": "payout ratio"}
+{"label": "financial_metric", "pattern": "beta"}
+{"label": "financial_metric", "pattern": "Sharpe ratio"}
+{"label": "financial_metric", "pattern": "Sortino ratio"}
+{"label": "financial_metric", "pattern": "alpha"}
+{"label": "financial_metric", "pattern": "WACC"}
+{"label": "financial_metric", "pattern": "cost of capital"}
+{"label": "financial_metric", "pattern": "cost of equity"}
+{"label": "financial_metric", "pattern": "cost of debt"}
+{"label": "financial_metric", "pattern": "CAGR"}
+{"label": "financial_metric", "pattern": "compound annual growth rate"}
+{"label": "financial_metric", "pattern": "YoY"}
+{"label": "financial_metric", "pattern": "year-over-year"}
+{"label": "financial_metric", "pattern": "year over year"}
+{"label": "financial_metric", "pattern": "QoQ"}
+{"label": "financial_metric", "pattern": "quarter-over-quarter"}
+{"label": "financial_metric", "pattern": "quarter over quarter"}
+{"label": "financial_metric", "pattern": "MoM"}
+{"label": "financial_metric", "pattern": "month-over-month"}
+{"label": "financial_metric", "pattern": "month over month"}
+{"label": "financial_metric", "pattern": "same-store sales"}
+{"label": "financial_metric", "pattern": "comparable sales"}
+{"label": "financial_metric", "pattern": "comp sales"}
+{"label": "financial_metric", "pattern": "run rate"}
+{"label": "financial_metric", "pattern": "burn rate"}
+{"label": "financial_metric", "pattern": "churn rate"}
+{"label": "financial_metric", "pattern": "LTV"}
+{"label": "financial_metric", "pattern": "CAC"}
+{"label": "financial_metric", "pattern": "lifetime value"}
+{"label": "financial_metric", "pattern": "customer acquisition cost"}
+{"label": "financial_metric", "pattern": "ARR"}
+{"label": "financial_metric", "pattern": "MRR"}
+{"label": "financial_metric", "pattern": "annual recurring revenue"}
+{"label": "financial_metric", "pattern": "monthly recurring revenue"}
+{"label": "financial_metric", "pattern": "total assets"}
+{"label": "financial_metric", "pattern": "total liabilities"}
+{"label": "financial_metric", "pattern": "shareholders equity"}
+{"label": "financial_metric", "pattern": "retained earnings"}
+{"label": "financial_metric", "pattern": "accumulated deficit"}
+{"label": "financial_metric", "pattern": "accounts receivable"}
+{"label": "financial_metric", "pattern": "accounts payable"}
+{"label": "financial_metric", "pattern": "capex"}
+{"label": "financial_metric", "pattern": "capital expenditure"}
+{"label": "financial_metric", "pattern": "capital expenditures"}
+{"label": "financial_metric", "pattern": "depreciation"}
+{"label": "financial_metric", "pattern": "amortization"}
+{"label": "financial_metric", "pattern": "impairment"}
+{"label": "financial_metric", "pattern": "goodwill"}
+{"label": "financial_metric", "pattern": "intangible assets"}
+{"label": "financial_metric", "pattern": "tangible assets"}

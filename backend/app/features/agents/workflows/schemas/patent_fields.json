@@ -1,0 +1,77 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "PatentFields",
+  "description": "Extracted fields from a patent document or patent application",
+  "type": "object",
+  "properties": {
+    "patent_number": {
+      "type": "string",
+      "description": "Patent number or application number (e.g., 'US10,123,456 B2')"
+    },
+    "title": {
+      "type": "string",
+      "description": "Title of the patent or invention"
+    },
+    "inventors": {
+      "type": "array",
+      "description": "List of named inventors on the patent",
+      "items": {
+        "type": "string",
+        "description": "Full name of an inventor"
+      }
+    },
+    "assignee": {
+      "type": "string",
+      "description": "Name of the assignee (company or individual that owns the patent rights)"
+    },
+    "filing_date": {
+      "type": "string",
+      "description": "Date the patent application was filed in ISO 8601 format (YYYY-MM-DD)"
+    },
+    "grant_date": {
+      "type": "string",
+      "description": "Date the patent was granted in ISO 8601 format (YYYY-MM-DD)"
+    },
+    "claims": {
+      "type": "array",
+      "description": "List of patent claims defining the scope of the invention",
+      "items": {
+        "type": "string",
+        "description": "A patent claim statement"
+      }
+    },
+    "abstract": {
+      "type": "string",
+      "description": "Abstract summarizing the invention"
+    },
+    "classification_codes": {
+      "type": "array",
+      "description": "Patent classification codes (CPC, IPC, or USPC)",
+      "items": {
+        "type": "string",
+        "description": "A classification code (e.g., 'G06F 16/35', 'H04L 9/32')"
+      }
+    },
+    "prior_art_refs": {
+      "type": "array",
+      "description": "References to prior art cited in the patent",
+      "items": {
+        "type": "string",
+        "description": "A prior art reference (patent number, publication, or document)"
+      }
+    }
+  },
+  "required": [
+    "patent_number",
+    "title",
+    "inventors",
+    "assignee",
+    "filing_date",
+    "grant_date",
+    "claims",
+    "abstract",
+    "classification_codes",
+    "prior_art_refs"
+  ],
+  "additionalProperties": false
+}

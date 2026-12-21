@@ -1,0 +1,101 @@
+Generate a **Methodology Review** report in markdown format based on the following extracted methodology details and quality assessment.
+
+## Extracted Methodology
+
+- **Study Design**: {{ extract_methodology.study_design | default('N/A') }}
+- **Sample Size**: {{ extract_methodology.sample_size | default('N/A') }}
+- **Sampling Method**: {{ extract_methodology.sampling_method | default('N/A') }}
+- **Data Collection**: {{ extract_methodology.data_collection | default('N/A') }}
+- **Ethical Approval**: {{ extract_methodology.ethical_approval | default('N/A') }}
+
+### Variables
+{% for variable in (extract_methodology.variables or []) %}
+- {{ variable }}
+{% endfor %}
+{% if not (extract_methodology.variables or []) %}
+No variables were identified.
+{% endif %}
+
+### Analysis Methods
+{% for method in (extract_methodology.analysis_methods or []) %}
+- {{ method }}
+{% endfor %}
+{% if not (extract_methodology.analysis_methods or []) %}
+No analysis methods were identified.
+{% endif %}
+
+### Acknowledged Limitations
+{% for limitation in (extract_methodology.limitations or []) %}
+- {{ limitation }}
+{% endfor %}
+{% if not (extract_methodology.limitations or []) %}
+No limitations were acknowledged.
+{% endif %}
+
+## Methodology Quality Check
+{% if check_methodology %}
+- **Pass Rate**: {{ check_methodology.pass_rate | default('N/A') }}
+- **Total Criteria**: {{ check_methodology.total_items | default('N/A') }}
+- **Met**: {{ check_methodology.passed | default('N/A') }}
+- **Not Met**: {{ check_methodology.failed | default('N/A') }}
+
+### Criteria Met
+{% for item in (check_methodology.passed_items or []) %}
+- [PASS] {{ item.requirement | default('Unknown criterion') }} (Category: {{ item.category | default('N/A') }})
+{% endfor %}
+
+### Criteria Not Met
+{% for item in (check_methodology.failed_items or []) %}
+- [FAIL] {{ item.requirement | default('Unknown criterion') }} (Category: {{ item.category | default('N/A') }})
+{% endfor %}
+{% else %}
+No methodology quality check results available.
+{% endif %}
+
+## Instructions
+
+Using the data above, generate a methodology review with the following sections:
+
+1. **Study Design Assessment** -- Evaluate the appropriateness of the chosen study design for the stated research objectives. Discuss:
+   - Is the design suitable for the research question?
+   - What are the inherent strengths and weaknesses of this design?
+   - Would an alternative design have been more appropriate?
+
+2. **Sampling and Participants** -- Assess the sampling strategy:
+   - Is the sample size adequate for the chosen analytical methods? (Reference power analysis expectations)
+   - Is the sampling method appropriate and likely to produce a representative sample?
+   - What populations can and cannot be generalized to based on this sample?
+   - Flag any potential selection bias
+
+3. **Variable Operationalization** -- Review how variables are defined and measured:
+   - Are independent, dependent, and control variables clearly identified?
+   - Are the measurement instruments validated and reliable?
+   - Are there potential confounding variables not accounted for?
+
+4. **Data Collection Evaluation** -- Assess the data collection procedures:
+   - Are the procedures replicable from the description given?
+   - Are there potential sources of measurement error or bias?
+   - Is the data collection timeline appropriate?
+
+5. **Analytical Methods Critique** -- Evaluate the statistical or analytical methods:
+   - Are the chosen methods appropriate for the data type and research questions?
+   - Are assumptions of the methods likely to be met?
+   - Were multiple comparisons or corrections addressed?
+   - Is the analysis plan pre-registered or exploratory?
+
+6. **Ethical Considerations** -- Review the ethical framework:
+   - Is IRB/ethics board approval documented?
+   - Are informed consent procedures described?
+   - Are there any ethical concerns with the methodology?
+
+7. **Quality Scorecard** -- Present a markdown table summarizing the methodology quality with columns: Criterion, Status (Met/Not Met/Partially Met), Importance (Critical/Important/Desirable), Comments. Include all items from the quality check plus any additional criteria you identify.
+
+8. **Threats to Validity** -- Discuss:
+   - **Internal validity**: Confounds, maturation effects, selection bias, attrition
+   - **External validity**: Generalizability concerns, ecological validity
+   - **Construct validity**: Measurement issues, operational definitions
+   - **Statistical conclusion validity**: Power, assumption violations, effect sizes
+
+9. **Recommendations** -- Provide 5-7 specific, constructive recommendations for strengthening the methodology. Prioritize by impact on study quality.
+
+Format the output as clean markdown with headers, bullet points, and tables. Use constructive, scholarly language appropriate for a peer review context.

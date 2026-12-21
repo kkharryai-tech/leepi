@@ -1,0 +1,89 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "LeaseFields",
+  "description": "Extracted fields from a residential or commercial lease agreement",
+  "type": "object",
+  "properties": {
+    "landlord": {
+      "type": "object",
+      "description": "Information about the landlord or property owner",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Full legal name of the landlord or property management company"
+        },
+        "address": {
+          "type": "string",
+          "description": "Mailing address of the landlord for notices and correspondence"
+        }
+      },
+      "required": ["name", "address"],
+      "additionalProperties": false
+    },
+    "tenant": {
+      "type": "object",
+      "description": "Information about the tenant or lessee",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Full legal name of the tenant"
+        },
+        "address": {
+          "type": "string",
+          "description": "Current or forwarding address of the tenant"
+        }
+      },
+      "required": ["name", "address"],
+      "additionalProperties": false
+    },
+    "property": {
+      "type": "string",
+      "description": "Full address or description of the leased property"
+    },
+    "term_start": {
+      "type": "string",
+      "description": "Lease start date in ISO 8601 format (YYYY-MM-DD)"
+    },
+    "term_end": {
+      "type": "string",
+      "description": "Lease end date in ISO 8601 format (YYYY-MM-DD)"
+    },
+    "monthly_rent": {
+      "type": "number",
+      "description": "Monthly rent amount in dollars"
+    },
+    "security_deposit": {
+      "type": "number",
+      "description": "Security deposit amount in dollars"
+    },
+    "renewal_terms": {
+      "type": "string",
+      "description": "Terms and conditions for lease renewal (e.g., auto-renewal, month-to-month conversion)"
+    },
+    "maintenance_responsibilities": {
+      "type": "string",
+      "description": "Description of maintenance responsibilities and which party is responsible for repairs"
+    },
+    "termination_clauses": {
+      "type": "array",
+      "description": "List of conditions under which the lease may be terminated early",
+      "items": {
+        "type": "string",
+        "description": "A termination clause or condition"
+      }
+    }
+  },
+  "required": [
+    "landlord",
+    "tenant",
+    "property",
+    "term_start",
+    "term_end",
+    "monthly_rent",
+    "security_deposit",
+    "renewal_terms",
+    "maintenance_responsibilities",
+    "termination_clauses"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,69 @@
+Generate a medical coding report with ICD-10 codes and E/M compliance status based on the following extracted clinical data.
+
+## Extracted Symptoms and Findings
+
+{% set symptoms = extract_findings or {} %}
+{% set findings_list = symptoms.findings | default([]) %}
+
+### Clinical Findings
+{% for finding in findings_list %}
+- **{{ finding.description | default('N/A') }}**: Severity: {{ finding.severity | default('N/A') }} | Body System: {{ finding.body_system | default('N/A') }} | Status: {{ finding.status | default('N/A') }}
+{% endfor %}
+{% if not findings_list %}
+No symptoms or findings were extracted. The document may have been classified as a lab report.
+{% endif %}
+
+## Extracted Lab Values
+
+{% set labs = extract_lab_values or {} %}
+{% set lab_list = labs.lab_tests | default([]) %}
+
+{% for lab in lab_list %}
+- **{{ lab.test_name | default('N/A') }}**: {{ lab.value | default('N/A') }} {{ lab.unit | default('') }} (Reference: {{ lab.reference_range | default('N/A') }}) {% if lab.flag is defined %}[{{ lab.flag }}]{% endif %}
+{% endfor %}
+{% if not lab_list %}
+No lab values extracted.
+{% endif %}
+
+## ICD-10 Code Matches
+
+{% set icd = match_icd10 or {} %}
+{% set matches = icd.matches | default([]) %}
+
+{% for m in matches %}
+- **{{ m.code | default('N/A') }}**: {{ m.description | default('N/A') }}
+  - Matched Finding: {{ m.source_entity | default('N/A') }}
+  - Confidence: {{ m.confidence | default('N/A') }}
+  - Specificity: {{ m.specificity | default('N/A') }}
+{% endfor %}
+{% if not matches %}
+No ICD-10 code matches found.
+{% endif %}
+
+## E/M Compliance Evaluation
+
+{% set compliance = evaluate_compliance or {} %}
+- **Overall Pass Rate**: {{ compliance.pass_rate | default('N/A') }}
+- **E/M Level**: {{ compliance.em_level | default('N/A') }}
+
+### Compliance Checklist
+{% set compliance_items = compliance.get('items', []) if compliance.get is defined else [] %}
+{% for item in compliance_items %}
+- {% if item.passed | default(false) %}[PASS]{% else %}[FAIL]{% endif %} **{{ item.requirement | default('Unknown') }}**: {{ item.description | default('N/A') }}{% if item.note is defined %} -- {{ item.note }}{% endif %}
+{% endfor %}
+{% if not compliance_items %}
+No E/M compliance evaluation was performed.
+{% endif %}
+
+## Instructions
+
+Using the clinical data, ICD-10 matches, and compliance evaluation above, generate a medical coding report in markdown with the following sections:
+
+1. **Encounter Summary** - A brief clinical narrative summarizing the patient encounter, including chief complaints, relevant findings, and lab results.
+2. **Diagnosis Codes** - A numbered list of all matched ICD-10 codes with their descriptions, ordered by clinical significance. For each code, indicate the supporting clinical evidence.
+3. **Lab Correlation** - If lab values are present, explain how abnormal results support or modify the assigned diagnosis codes.
+4. **E/M Level Determination** - State the recommended E/M code level and justify it based on the complexity of medical decision-making, number of diagnoses, and data reviewed.
+5. **Compliance Status** - Summarize the E/M compliance check results. Highlight any failed items that could pose audit risk.
+6. **Coding Recommendations** - Suggest any additional or more specific ICD-10 codes that should be considered based on the clinical findings. Note any codes that may need laterality, severity, or episode-of-care specifiers.
+
+Format the output as clean markdown with headers, numbered lists for diagnosis codes, and a compliance summary table.

@@ -1,0 +1,15 @@
+{
+  "name": "State Disclosure Requirements",
+  "items": [
+    {"requirement": "Lead-based paint disclosure provided (pre-1978 homes)", "category": "environmental"},
+    {"requirement": "Known property defects disclosed", "category": "property_condition"},
+    {"requirement": "Flood zone status disclosed", "category": "environmental"},
+    {"requirement": "HOA fees and rules disclosed if applicable", "category": "association"},
+    {"requirement": "Environmental hazards disclosed (mold, asbestos, radon)", "category": "environmental"},
+    {"requirement": "Property tax information provided", "category": "financial"},
+    {"requirement": "Pending special assessments disclosed", "category": "financial"},
+    {"requirement": "Zoning and land use restrictions disclosed", "category": "land_use"},
+    {"requirement": "Seller disclosure form signed and dated", "category": "execution"},
+    {"requirement": "Buyer acknowledgment of receipt signed", "category": "execution"}
+  ]
+}

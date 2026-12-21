@@ -1,0 +1,16 @@
+{
+  "name": "Research Methodology Quality Assessment",
+  "items": [
+    {"requirement": "Research question clearly stated", "category": "design"},
+    {"requirement": "Study design appropriate for the research question", "category": "design"},
+    {"requirement": "Sample size adequate and justified", "category": "sampling"},
+    {"requirement": "Sampling method described and appropriate", "category": "sampling"},
+    {"requirement": "Variables clearly defined and operationalized", "category": "variables"},
+    {"requirement": "Data collection methods described in detail", "category": "data_collection"},
+    {"requirement": "Statistical analysis methods appropriate for data type", "category": "analysis"},
+    {"requirement": "Reliability and validity measures reported", "category": "analysis"},
+    {"requirement": "Limitations explicitly acknowledged", "category": "limitations"},
+    {"requirement": "Ethical approval obtained and reported", "category": "ethics"},
+    {"requirement": "Informed consent procedures described", "category": "ethics"}
+  ]
+}

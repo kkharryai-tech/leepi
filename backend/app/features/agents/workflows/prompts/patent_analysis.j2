@@ -1,0 +1,110 @@
+Generate a **Patent Analysis Report** in markdown format based on the following extracted patent data and industry classification matches.
+
+## Extracted Patent Fields
+
+- **Patent Number**: {{ extract_patent_claims.patent_number | default('N/A') }}
+- **Title**: {{ extract_patent_claims.title | default('N/A') }}
+- **Assignee**: {{ extract_patent_claims.assignee | default('N/A') }}
+- **Filing Date**: {{ extract_patent_claims.filing_date | default('N/A') }}
+- **Grant Date**: {{ extract_patent_claims.grant_date | default('N/A') }}
+
+### Inventors
+{% for inventor in (extract_patent_claims.inventors or []) %}
+- {{ inventor }}
+{% endfor %}
+{% if not (extract_patent_claims.inventors or []) %}
+No inventors were listed.
+{% endif %}
+
+### Abstract
+{{ extract_patent_claims.abstract | default('No abstract available.') }}
+
+### Claims
+{% for claim in (extract_patent_claims.claims or []) %}
+**Claim {{ loop.index }}**: {{ claim }}
+{% endfor %}
+{% if not (extract_patent_claims.claims or []) %}
+No claims were extracted.
+{% endif %}
+
+### Classification Codes
+{% for code in (extract_patent_claims.classification_codes or []) %}
+- {{ code }}
+{% endfor %}
+{% if not (extract_patent_claims.classification_codes or []) %}
+No classification codes were identified.
+{% endif %}
+
+### Prior Art References
+{% for ref in (extract_patent_claims.prior_art_refs or []) %}
+- {{ ref }}
+{% endfor %}
+{% if not (extract_patent_claims.prior_art_refs or []) %}
+No prior art references were cited.
+{% endif %}
+
+## NAICS Industry Matches
+{% if match_naics %}
+{% for match in (match_naics.matches or []) %}
+- **{{ match.reference | default('Unknown ref') }}**: {{ match.description | default('No description') }} (Relevance: {{ match.score | default('N/A') }})
+{% endfor %}
+{% else %}
+No NAICS industry matches were found.
+{% endif %}
+
+## Instructions
+
+Using the data above, generate a patent analysis report with the following sections:
+
+1. **Patent Overview** -- Summarize the patent including the invention title, assignee, filing/grant timeline, and a plain-language explanation of what the invention does. Calculate the time from filing to grant.
+
+2. **Claims Analysis** -- Analyze the patent claims:
+   - Identify independent claims vs. dependent claims (independent claims typically start with "A method..." or "An apparatus..." while dependent claims reference earlier claims)
+   - For each independent claim, summarize the key elements in plain language
+   - Assess the breadth of the claims (broad vs. narrow scope)
+   - Identify the most commercially significant claims
+   - Create a claims hierarchy diagram in text format showing dependencies
+
+3. **Technical Assessment** -- Evaluate the technical aspects:
+   - What problem does this invention solve?
+   - What is the novel contribution compared to existing solutions?
+   - What are the key technical components or steps?
+   - Assess the technical feasibility and maturity
+
+4. **Prior Art Analysis** -- Analyze the cited prior art:
+   - How many prior art references are cited?
+   - Do the references suggest a crowded or sparse patent landscape?
+   - What do the references reveal about the evolution of this technology?
+   - Identify potential gaps in the prior art search
+
+5. **Classification and Industry Analysis** -- Using the classification codes and NAICS matches:
+   - Identify the primary technology domains this patent covers
+   - Map to relevant industries and market segments
+   - Assess the commercial applicability across industries
+   - Present an industry mapping table with columns: Classification Code, Technology Domain, Relevant Industries, Market Potential (High/Medium/Low)
+
+6. **Competitive Landscape** -- Based on the prior art and classification codes:
+   - What does the patent landscape look like in this area?
+   - Who are likely competitors (based on assignees in prior art)?
+   - Is this patent defensive, offensive, or foundational in nature?
+
+7. **Strength Assessment** -- Evaluate the patent's overall strength:
+   - **Claim Quality**: Clarity, specificity, and enforceability of claims
+   - **Specification Quality**: Adequacy of the description for enablement
+   - **Prior Art Distance**: How different is this invention from the closest prior art?
+   - **Commercial Value**: Potential licensing or enforcement value
+   - Rate each factor: Strong / Moderate / Weak
+
+8. **Risk Factors** -- Identify potential vulnerabilities:
+   - Obviousness challenges based on prior art combinations
+   - Potential enablement or written description issues
+   - Claim construction ambiguities
+   - Prosecution history estoppel concerns
+
+9. **Recommendations** -- Provide 5-7 specific recommendations regarding:
+   - Portfolio strategy (continuation applications, international filings)
+   - Licensing opportunities
+   - Freedom-to-operate considerations for competitors
+   - Potential enforcement targets
+
+Format the output as clean markdown with headers, bullet points, and tables. Use precise patent terminology where appropriate, with plain-language explanations alongside technical terms.

@@ -1,0 +1,156 @@
+{
+  "name": "contract_review",
+  "vertical": "real_estate",
+  "description": "Extract contract terms, check against standard contract checklist, generate review summary",
+  "rag_config": {
+    "enabled": true,
+    "top_k": 15,
+    "rerank": true,
+    "min_score": 0.4,
+    "context_max_tokens": 6000
+  },
+  "steps": [
+    {
+      "agent": "retriever",
+      "name": "retrieve_context",
+      "config": {
+        "queries": [
+          "contract terms conditions obligations",
+          "property details purchase price contingencies"
+        ],
+        "top_k": 15,
+        "scope": "document_ids"
+      },
+      "transitions": [
+        {
+          "default": "classify_contract"
+        }
+      ]
+    },
+    {
+      "agent": "classifier",
+      "name": "classify_contract",
+      "config": {
+        "detect": "contract_type"
+      },
+      "transitions": [
+        {
+          "branch": "real_estate_contract_router"
+        }
+      ]
+    },
+    {
+      "agent": "extractor",
+      "name": "extract_terms_simple",
+      "config": {
+        "schema": "contract_fields_basic",
+        "use_rag_context": true
+      },
+      "transitions": [
+        {
+          "default": "check_completeness"
+        }
+      ]
+    },
+    {
+      "agent": "extractor",
+      "name": "extract_terms_detailed",
+      "config": {
+        "schema": "contract_fields_full",
+        "use_rag_context": true
+      },
+      "transitions": [
+        {
+          "default": "match_cfr_regulations"
+        }
+      ]
+    },
+    {
+      "agent": "cross_referencer",
+      "name": "match_cfr_regulations",
+      "config": {
+        "pack_name": "cfr_real_estate",
+        "entity_key": "extracted_entities.contract_clauses",
+        "entity_field": "description"
+      },
+      "transitions": [
+        {
+          "default": "check_disclosures"
+        }
+      ]
+    },
+    {
+      "agent": "checklist",
+      "name": "check_completeness",
+      "config": {
+        "checklist": "contract_completeness"
+      },
+      "transitions": [
+        {
+          "default": "generate_summary"
+        }
+      ]
+    },
+    {
+      "agent": "checklist",
+      "name": "check_disclosures",
+      "config": {
+        "checklist": "state_disclosure"
+      },
+      "transitions": [
+        {
+          "when": "pass_rate < 0.7",
+          "goto": "flag_review"
+        },
+        {
+          "default": "generate_summary"
+        }
+      ]
+    },
+    {
+      "agent": "generator",
+      "name": "flag_review",
+      "config": {
+        "template": "contract_flagged_review",
+        "format": "structured_json",
+        "use_rag_context": true,
+        "section_blueprint": [
+          {"type": "header", "source": "llm", "title": "Contract Review \u2014 Flagged Issues"},
+          {"type": "table", "source": "extract_terms_simple.parties", "title": "Parties"},
+          {"type": "key_value", "source": "extract_terms_simple", "title": "Key Terms", "fields": ["property_address", "purchase_price", "earnest_money", "closing_date"]},
+          {"type": "list", "source": "extract_terms_simple.contingencies", "title": "Contingencies"},
+          {"type": "alert", "source": "llm", "title": "Flagged Issues"},
+          {"type": "checklist", "source": "llm", "title": "Contract Compliance"},
+          {"type": "timeline", "source": "llm", "title": "Key Dates"}
+        ]
+      }
+    },
+    {
+      "agent": "generator",
+      "name": "generate_summary",
+      "config": {
+        "template": "review_summary",
+        "format": "structured_json",
+        "use_rag_context": true,
+        "section_blueprint": [
+          {"type": "header", "source": "llm", "title": "Contract Review Summary"},
+          {"type": "table", "source": "extract_terms_simple.parties", "title": "Parties"},
+          {"type": "key_value", "source": "extract_terms_simple", "title": "Basic Terms", "fields": ["property_address", "purchase_price", "earnest_money", "closing_date"]},
+          {"type": "key_value", "source": "extract_terms_detailed.financing_terms", "title": "Financing Terms", "flatten": true},
+          {"type": "list", "source": "extract_terms_simple.contingencies", "title": "Contingencies"},
+          {"type": "list", "source": "extract_terms_detailed.special_conditions", "title": "Special Conditions"},
+          {"type": "metric", "source": "extract_terms_simple.purchase_price", "title": "Purchase Price", "label": "Price"},
+          {"type": "alert", "source": "llm", "title": "Review Notes"},
+          {"type": "checklist", "source": "llm", "title": "Contract Checklist"},
+          {"type": "text", "source": "llm", "title": "Recommendation"},
+          {"type": "timeline", "source": "llm", "title": "Key Dates"}
+        ]
+      }
+    }
+  ],
+  "reference_packs": [
+    "cfr_real_estate",
+    "state_disclosures"
+  ],
+  "output_schema": "contract_fields"
+}

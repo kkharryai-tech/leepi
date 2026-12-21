@@ -1,0 +1,77 @@
+{"label": "regulatory_body", "pattern": "SEC"}
+{"label": "regulatory_body", "pattern": "FINRA"}
+{"label": "regulatory_body", "pattern": "CFTC"}
+{"label": "regulatory_body", "pattern": "FDIC"}
+{"label": "regulatory_body", "pattern": "OCC"}
+{"label": "regulatory_body", "pattern": "PCAOB"}
+{"label": "regulatory_body", "pattern": "CFPB"}
+{"label": "regulatory_body", "pattern": "Federal Reserve"}
+{"label": "regulatory_body", "pattern": "Federal Reserve Board"}
+{"label": "regulatory_body", "pattern": "Fed"}
+{"label": "regulatory_body", "pattern": "Office of Financial Research"}
+{"label": "regulatory_body", "pattern": "OFR"}
+{"label": "regulatory_body", "pattern": "Financial Stability Oversight Council"}
+{"label": "regulatory_body", "pattern": "FSOC"}
+{"label": "regulatory_body", "pattern": "National Credit Union Administration"}
+{"label": "regulatory_body", "pattern": "NCUA"}
+{"label": "regulatory_body", "pattern": "Office of Thrift Supervision"}
+{"label": "regulatory_body", "pattern": "Securities and Exchange Commission"}
+{"label": "regulatory_body", "pattern": "Financial Industry Regulatory Authority"}
+{"label": "regulatory_body", "pattern": "Commodity Futures Trading Commission"}
+{"label": "regulatory_body", "pattern": "Federal Deposit Insurance Corporation"}
+{"label": "regulatory_body", "pattern": "Office of the Comptroller of the Currency"}
+{"label": "regulatory_body", "pattern": "Public Company Accounting Oversight Board"}
+{"label": "regulatory_body", "pattern": "Consumer Financial Protection Bureau"}
+{"label": "regulatory_body", "pattern": "FCA"}
+{"label": "regulatory_body", "pattern": "PRA"}
+{"label": "regulatory_body", "pattern": "Bank of England"}
+{"label": "regulatory_body", "pattern": "BoE"}
+{"label": "regulatory_body", "pattern": "Financial Conduct Authority"}
+{"label": "regulatory_body", "pattern": "Prudential Regulation Authority"}
+{"label": "regulatory_body", "pattern": "ECB"}
+{"label": "regulatory_body", "pattern": "European Central Bank"}
+{"label": "regulatory_body", "pattern": "ESMA"}
+{"label": "regulatory_body", "pattern": "EBA"}
+{"label": "regulatory_body", "pattern": "European Securities and Markets Authority"}
+{"label": "regulatory_body", "pattern": "European Banking Authority"}
+{"label": "regulatory_body", "pattern": "BaFin"}
+{"label": "regulatory_body", "pattern": "AMF"}
+{"label": "regulatory_body", "pattern": "CONSOB"}
+{"label": "regulatory_body", "pattern": "Bundesanstalt f\u00fcr Finanzdienstleistungsaufsicht"}
+{"label": "regulatory_body", "pattern": "SEBI"}
+{"label": "regulatory_body", "pattern": "RBI"}
+{"label": "regulatory_body", "pattern": "IRDAI"}
+{"label": "regulatory_body", "pattern": "Securities and Exchange Board of India"}
+{"label": "regulatory_body", "pattern": "Reserve Bank of India"}
+{"label": "regulatory_body", "pattern": "Insurance Regulatory and Development Authority of India"}
+{"label": "regulatory_body", "pattern": "MAS"}
+{"label": "regulatory_body", "pattern": "Monetary Authority of Singapore"}
+{"label": "regulatory_body", "pattern": "HKMA"}
+{"label": "regulatory_body", "pattern": "Hong Kong Monetary Authority"}
+{"label": "regulatory_body", "pattern": "SFC"}
+{"label": "regulatory_body", "pattern": "Securities and Futures Commission"}
+{"label": "regulatory_body", "pattern": "FSA"}
+{"label": "regulatory_body", "pattern": "Financial Services Agency"}
+{"label": "regulatory_body", "pattern": "CSRC"}
+{"label": "regulatory_body", "pattern": "China Securities Regulatory Commission"}
+{"label": "regulatory_body", "pattern": "PBOC"}
+{"label": "regulatory_body", "pattern": "People's Bank of China"}
+{"label": "regulatory_body", "pattern": "ASIC"}
+{"label": "regulatory_body", "pattern": "APRA"}
+{"label": "regulatory_body", "pattern": "RBA"}
+{"label": "regulatory_body", "pattern": "Australian Securities and Investments Commission"}
+{"label": "regulatory_body", "pattern": "Australian Prudential Regulation Authority"}
+{"label": "regulatory_body", "pattern": "Reserve Bank of Australia"}
+{"label": "regulatory_body", "pattern": "BIS"}
+{"label": "regulatory_body", "pattern": "Bank for International Settlements"}
+{"label": "regulatory_body", "pattern": "IMF"}
+{"label": "regulatory_body", "pattern": "International Monetary Fund"}
+{"label": "regulatory_body", "pattern": "World Bank"}
+{"label": "regulatory_body", "pattern": "FATF"}
+{"label": "regulatory_body", "pattern": "Financial Action Task Force"}
+{"label": "regulatory_body", "pattern": "FSB"}
+{"label": "regulatory_body", "pattern": "Financial Stability Board"}
+{"label": "regulatory_body", "pattern": "IOSCO"}
+{"label": "regulatory_body", "pattern": "International Organization of Securities Commissions"}
+{"label": "regulatory_body", "pattern": "Basel Committee"}
+{"label": "regulatory_body", "pattern": "Basel Committee on Banking Supervision"}

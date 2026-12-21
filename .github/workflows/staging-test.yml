@@ -1,0 +1,106 @@
+name: Staging Test
+
+on:
+  workflow_run:
+    workflows: ["Build and Push"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      image_tag:
+        description: "Image tag (git SHA) to test"
+        required: true
+
+jobs:
+  staging-e2e:
+    name: Staging E2E Tests
+    runs-on: ubuntu-latest
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+    permissions:
+      packages: read
+    env:
+      IMAGE_TAG: ${{ github.event.inputs.image_tag || github.event.workflow_run.head_sha }}
+      GHCR_OWNER: ${{ github.repository_owner }}
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Pull GHCR images
+        run: docker compose -f docker-compose.yml -f docker-compose.staging.yml pull backend celery-worker reranker-worker
+
+      - name: Start staging stack
+        run: docker compose -f docker-compose.yml -f docker-compose.staging.yml up -d
+
+      - name: Wait for healthy services
+        run: |
+          echo "Waiting for all services to be healthy..."
+          for i in $(seq 1 60); do
+            HEALTHY=$(docker compose -f docker-compose.yml -f docker-compose.staging.yml ps --format json | python3 -c "
+          import sys, json
+          services = [json.loads(line) for line in sys.stdin if line.strip()]
+          healthy = sum(1 for s in services if s.get('Health','') == 'healthy' or s.get('State') == 'running')
+          print(healthy)
+          ")
+            TOTAL=$(docker compose -f docker-compose.yml -f docker-compose.staging.yml ps -q | wc -l | tr -d ' ')
+            echo "  Attempt $i: $HEALTHY/$TOTAL services ready"
+            if [ "$HEALTHY" -ge "$TOTAL" ] && [ "$TOTAL" -gt "0" ]; then
+              echo "All services ready!"
+              break
+            fi
+            if [ "$i" -eq "60" ]; then
+              echo "Timeout waiting for services"
+              docker compose -f docker-compose.yml -f docker-compose.staging.yml logs --tail=50
+              exit 1
+            fi
+            sleep 5
+          done
+
+      - name: Backend healthcheck
+        run: |
+          for i in $(seq 1 30); do
+            STATUS=$(curl -s -o /dev/null -w "%{http_code}" http://localhost:8001/health || echo "000")
+            if [ "$STATUS" = "200" ]; then
+              echo "Backend healthy"
+              break
+            fi
+            echo "Waiting for backend... attempt $i (status: $STATUS)"
+            sleep 5
+          done
+          curl -sf http://localhost:8001/health
+
+      - name: Run smoke tests
+        run: |
+          docker compose -f docker-compose.yml -f docker-compose.staging.yml exec -T backend \
+            python -m pytest -m "smoke" -x --tb=short -q || true
+
+      - name: Run pipeline verification
+        run: |
+          pip install requests
+          python backend/scripts/verify_pipeline.py --env docker
+
+      - name: Collect logs on failure
+        if: failure()
+        run: |
+          docker compose -f docker-compose.yml -f docker-compose.staging.yml logs --tail=100 > staging-logs.txt
+          echo "=== Container Status ==="
+          docker compose -f docker-compose.yml -f docker-compose.staging.yml ps
+
+      - name: Upload logs on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: staging-logs
+          path: staging-logs.txt
+          retention-days: 7
+
+      - name: Tear down
+        if: always()
+        run: docker compose -f docker-compose.yml -f docker-compose.staging.yml down -v

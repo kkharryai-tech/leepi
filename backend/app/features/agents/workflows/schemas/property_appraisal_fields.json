@@ -1,0 +1,80 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "PropertyAppraisalFields",
+  "description": "Extracted fields from a property appraisal report",
+  "type": "object",
+  "properties": {
+    "property_address": {
+      "type": "string",
+      "description": "Full street address of the appraised property"
+    },
+    "appraised_value": {
+      "type": "number",
+      "description": "Final appraised market value of the property in dollars"
+    },
+    "land_value": {
+      "type": "number",
+      "description": "Estimated value of the land alone in dollars"
+    },
+    "improvement_value": {
+      "type": "number",
+      "description": "Estimated value of the improvements (structures) on the land in dollars"
+    },
+    "comparable_sales": {
+      "type": "array",
+      "description": "List of comparable property sales used in the appraisal analysis",
+      "items": {
+        "type": "object",
+        "description": "A comparable property sale used for valuation comparison",
+        "properties": {
+          "address": {
+            "type": "string",
+            "description": "Full street address of the comparable property"
+          },
+          "sale_price": {
+            "type": "number",
+            "description": "Sale price of the comparable property in dollars"
+          },
+          "sale_date": {
+            "type": "string",
+            "description": "Date the comparable property was sold in ISO 8601 format (YYYY-MM-DD)"
+          },
+          "square_footage": {
+            "type": "number",
+            "description": "Total living area square footage of the comparable property"
+          }
+        },
+        "required": ["address", "sale_price", "sale_date", "square_footage"],
+        "additionalProperties": false
+      }
+    },
+    "condition_rating": {
+      "type": "string",
+      "description": "Overall condition rating of the property (e.g., excellent, good, fair, poor)"
+    },
+    "square_footage": {
+      "type": "number",
+      "description": "Total living area square footage of the subject property"
+    },
+    "lot_size": {
+      "type": "string",
+      "description": "Size of the lot (e.g., '0.25 acres', '10,890 sq ft')"
+    },
+    "year_built": {
+      "type": "string",
+      "description": "Year the property was originally constructed (e.g., '1995')"
+    }
+  },
+  "required": [
+    "property_address",
+    "appraised_value",
+    "land_value",
+    "improvement_value",
+    "comparable_sales",
+    "condition_rating",
+    "square_footage",
+    "lot_size",
+    "year_built"
+  ],
+  "additionalProperties": false
+}

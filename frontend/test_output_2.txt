@@ -1,0 +1,14 @@
+
+> frontend@0.0.0 test
+> vitest src/components/analytics/__tests__/analytics-dashboard.test.tsx --run
+
+
+[1m[46m RUN [49m[22m [36mv4.0.16 [39m[90m/Users/harrykk/LLM/frontend[39m
+
+ [32m✓[39m src/components/analytics/__tests__/analytics-dashboard.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[32m 38[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m5 passed[39m[22m[90m (5)[39m
+[2m   Start at [22m 00:37:39
+[2m   Duration [22m 948ms[2m (transform 62ms, setup 81ms, import 491ms, tests 38ms, environment 247ms)[22m
+

@@ -1,0 +1,100 @@
+{
+  "name": "diagnosis_coder",
+  "vertical": "healthcare",
+  "description": "Extract symptoms and findings, match to ICD-10 codes, generate coding report",
+  "steps": [
+    {
+      "agent": "classifier",
+      "name": "classify_document",
+      "config": {
+        "detect": "document_type"
+      },
+      "transitions": [
+        {
+          "when": "category == 'lab_report'",
+          "goto": "extract_lab_values"
+        },
+        {
+          "default": "extract_findings"
+        }
+      ]
+    },
+    {
+      "agent": "extractor",
+      "name": "extract_lab_values",
+      "config": {
+        "schema": "lab_values"
+      },
+      "transitions": [
+        {
+          "default": "match_icd10"
+        }
+      ]
+    },
+    {
+      "agent": "extractor",
+      "name": "extract_findings",
+      "config": {
+        "schema": "symptoms_findings"
+      },
+      "transitions": [
+        {
+          "default": "match_icd10"
+        }
+      ]
+    },
+    {
+      "agent": "cross_referencer",
+      "name": "match_icd10",
+      "config": {
+        "pack_name": "icd10",
+        "entity_key": "extracted_entities.findings",
+        "entity_field": "description"
+      },
+      "transitions": [
+        {
+          "when": "match_count == 0",
+          "goto": "generate_report"
+        },
+        {
+          "default": "evaluate_compliance"
+        }
+      ]
+    },
+    {
+      "agent": "checklist",
+      "name": "evaluate_compliance",
+      "config": {
+        "checklist": "em_compliance"
+      },
+      "transitions": [
+        {
+          "default": "generate_report"
+        }
+      ]
+    },
+    {
+      "agent": "generator",
+      "name": "generate_report",
+      "config": {
+        "template": "coding_report",
+        "format": "structured_json",
+        "section_blueprint": [
+          {"type": "header", "source": "llm", "title": "Diagnosis Coding Summary"},
+          {"type": "key_value", "source": "extract_lab_values", "title": "Patient Info", "fields": ["patient_id", "collection_date"]},
+          {"type": "table", "source": "extract_lab_values.lab_results", "title": "Lab Results"},
+          {"type": "list", "source": "extract_findings.symptoms", "title": "Symptoms"},
+          {"type": "list", "source": "extract_findings.findings", "title": "Clinical Findings"},
+          {"type": "text", "source": "extract_findings.history_of_present_illness", "title": "History of Present Illness"},
+          {"type": "alert", "source": "llm", "title": "Critical Flags"},
+          {"type": "metric", "source": "llm", "title": "Total Codes Assigned"},
+          {"type": "checklist", "source": "llm", "title": "Coding Verification Checklist"}
+        ]
+      }
+    }
+  ],
+  "reference_packs": [
+    "icd10"
+  ],
+  "output_schema": "coding_report"
+}

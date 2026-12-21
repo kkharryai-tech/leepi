@@ -1,0 +1,56 @@
+{
+  "type": "object",
+  "description": "Extracted medication list including drug names, dosages, routes, frequencies, indications, prescribers, and patient allergies.",
+  "properties": {
+    "medications": {
+      "type": "array",
+      "description": "Complete list of medications extracted from the clinical document, including active prescriptions and recently discontinued medications.",
+      "items": {
+        "type": "object",
+        "description": "A single medication entry with prescribing details.",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Generic or brand name of the medication (e.g., 'Metformin', 'Lipitor', 'Amoxicillin/Clavulanate')."
+          },
+          "dose": {
+            "type": "string",
+            "description": "Dosage amount and strength (e.g., '500mg', '10mg/5mL', '81mg')."
+          },
+          "route": {
+            "type": "string",
+            "description": "Route of administration (e.g., 'PO' for oral, 'IV' for intravenous, 'IM' for intramuscular, 'SQ' for subcutaneous, 'topical')."
+          },
+          "frequency": {
+            "type": "string",
+            "description": "How often the medication is taken (e.g., 'BID' for twice daily, 'TID' for three times daily, 'Q8H' for every 8 hours, 'PRN' for as needed)."
+          },
+          "indication": {
+            "type": "string",
+            "description": "Medical condition or reason the medication is prescribed (e.g., 'Type 2 Diabetes', 'Hypertension', 'Infection prophylaxis')."
+          },
+          "prescriber": {
+            "type": "string",
+            "description": "Name of the physician or provider who prescribed the medication (e.g., 'Dr. Sarah Johnson', 'Dr. M. Patel, MD')."
+          },
+          "start_date": {
+            "type": "string",
+            "description": "Date when the medication was first prescribed or started (e.g., '2024-01-15', 'January 2024')."
+          }
+        },
+        "required": ["name", "dose", "route", "frequency", "indication", "prescriber", "start_date"],
+        "additionalProperties": false
+      }
+    },
+    "allergies": {
+      "type": "array",
+      "description": "List of known drug and non-drug allergies relevant to medication safety, including documented reactions.",
+      "items": {
+        "type": "string",
+        "description": "A single allergy entry with reaction if known (e.g., 'Penicillin - anaphylaxis', 'Codeine - nausea/vomiting', 'Latex - contact dermatitis')."
+      }
+    }
+  },
+  "required": ["medications", "allergies"],
+  "additionalProperties": false
+}

@@ -1,0 +1,238 @@
+{"label": "drug_class", "pattern": "ADME"}
+{"label": "drug_class", "pattern": "AGE/RAGE pathway"}
+{"label": "drug_class", "pattern": "ATM signaling pathway"}
+{"label": "drug_class", "pattern": "ATR signaling"}
+{"label": "drug_class", "pattern": "Activated TLR4 signalling"}
+{"label": "drug_class", "pattern": "Activation of RAC1"}
+{"label": "drug_class", "pattern": "Activation of RAS in B cells"}
+{"label": "drug_class", "pattern": "Activation of TRKA receptors"}
+{"label": "drug_class", "pattern": "Adenylate cyclase activating pathway"}
+{"label": "drug_class", "pattern": "Adenylate cyclase inhibitory pathway"}
+{"label": "drug_class", "pattern": "Aflatoxin B1 metabolism"}
+{"label": "drug_class", "pattern": "Alanine and aspartate metabolism"}
+{"label": "drug_class", "pattern": "Allograft Rejection"}
+{"label": "drug_class", "pattern": "Alpha 6 beta 4 signaling pathway"}
+{"label": "drug_class", "pattern": "Amino acid conjugation"}
+{"label": "drug_class", "pattern": "Apoptosis modulation and signaling"}
+{"label": "drug_class", "pattern": "Apoptosis modulation by HSP70"}
+{"label": "drug_class", "pattern": "Arachidonate epoxygenase / epoxide hydrolase"}
+{"label": "drug_class", "pattern": "Arrhythmogenic right ventricular cardiomyopathy"}
+{"label": "drug_class", "pattern": "Aryl hydrocarbon receptor Netpath"}
+{"label": "drug_class", "pattern": "Arylamine metabolism"}
+{"label": "drug_class", "pattern": "B cell receptor signaling pathway"}
+{"label": "drug_class", "pattern": "BDNF-TrkB signaling"}
+{"label": "drug_class", "pattern": "Beta-catenin independent WNT signaling"}
+{"label": "drug_class", "pattern": "Biogenic amine synthesis"}
+{"label": "drug_class", "pattern": "C3 carbon fixation"}
+{"label": "drug_class", "pattern": "C4 carbon fixation"}
+{"label": "drug_class", "pattern": "Ca2+ pathway"}
+{"label": "drug_class", "pattern": "Calcium regulation in cardiac cells"}
+{"label": "drug_class", "pattern": "Canonical and non-canonical Notch signaling"}
+{"label": "drug_class", "pattern": "Canonical and non-canonical TGF-B signaling"}
+{"label": "drug_class", "pattern": "Cell differentiation - index"}
+{"label": "drug_class", "pattern": "Cell-type dependent selectivity of CCK2R signaling"}
+{"label": "drug_class", "pattern": "Cholesterol biosynthesis pathway"}
+{"label": "drug_class", "pattern": "Circadian rhythm genes"}
+{"label": "drug_class", "pattern": "Cori cycle"}
+{"label": "drug_class", "pattern": "Corticotropin-releasing hormone signaling pathway"}
+{"label": "drug_class", "pattern": "Cytoplasmic ribosomal proteins"}
+{"label": "drug_class", "pattern": "Cytosine methylation"}
+{"label": "drug_class", "pattern": "DNA damage response"}
+{"label": "drug_class", "pattern": "DNA replication"}
+{"label": "drug_class", "pattern": "Dopamine metabolism"}
+{"label": "drug_class", "pattern": "Drug induction of bile acid pathway"}
+{"label": "drug_class", "pattern": "EPH-Ephrin signaling"}
+{"label": "drug_class", "pattern": "ERK pathway in Huntington's disease"}
+{"label": "drug_class", "pattern": "Eicosanoid synthesis"}
+{"label": "drug_class", "pattern": "Endothelin pathways"}
+{"label": "drug_class", "pattern": "ErbB signaling pathway"}
+{"label": "drug_class", "pattern": "Estrogen metabolism"}
+{"label": "drug_class", "pattern": "Estrogen signaling pathway"}
+{"label": "drug_class", "pattern": "Evolocumab mechanism to reduce LDL cholesterol"}
+{"label": "drug_class", "pattern": "Extracellular vesicle-mediated signaling in recipient cells"}
+{"label": "drug_class", "pattern": "FCGR3A-mediated phagocytosis"}
+{"label": "drug_class", "pattern": "FGFR1 ligand binding and activation"}
+{"label": "drug_class", "pattern": "FGFR1b ligand binding and activation"}
+{"label": "drug_class", "pattern": "FGFR1c ligand binding and activation"}
+{"label": "drug_class", "pattern": "FGFR2 ligand binding and activation"}
+{"label": "drug_class", "pattern": "FGFR2b ligand binding and activation"}
+{"label": "drug_class", "pattern": "FGFR2c ligand binding and activation"}
+{"label": "drug_class", "pattern": "FGFR3 ligand binding and activation"}
+{"label": "drug_class", "pattern": "FGFR3b ligand binding and activation"}
+{"label": "drug_class", "pattern": "FGFR3c ligand binding and activation"}
+{"label": "drug_class", "pattern": "FGFR4 ligand binding and activation"}
+{"label": "drug_class", "pattern": "Focal adhesion: PI3K-Akt-mTOR-signaling pathway"}
+{"label": "drug_class", "pattern": "Folate metabolism"}
+{"label": "drug_class", "pattern": "Folate-alcohol and cancer pathway hypotheses"}
+{"label": "drug_class", "pattern": "G protein signaling pathways"}
+{"label": "drug_class", "pattern": "G13 signaling pathway"}
+{"label": "drug_class", "pattern": "GPCRs, Class B Secretin-like"}
+{"label": "drug_class", "pattern": "GPCRs, Class C Metabotropic glutamate, pheromone"}
+{"label": "drug_class", "pattern": "GPCRs, Other"}
+{"label": "drug_class", "pattern": "Gastric cancer network 1"}
+{"label": "drug_class", "pattern": "Gastric cancer network 2"}
+{"label": "drug_class", "pattern": "Glial cell differentiation"}
+{"label": "drug_class", "pattern": "Glucocorticoid and Mineralcorticoid Metabolism"}
+{"label": "drug_class", "pattern": "Glucuronidation"}
+{"label": "drug_class", "pattern": "Glutathione metabolism"}
+{"label": "drug_class", "pattern": "Glycogen synthesis and degradation"}
+{"label": "drug_class", "pattern": "Growth hormone receptor signaling"}
+{"label": "drug_class", "pattern": "Hepatocyte growth factor receptor signaling"}
+{"label": "drug_class", "pattern": "Hfe effect on hepcidin production"}
+{"label": "drug_class", "pattern": "Histone modifications"}
+{"label": "drug_class", "pattern": "Homologous recombination"}
+{"label": "drug_class", "pattern": "Hypothetical craniofacial development pathway"}
+{"label": "drug_class", "pattern": "IL-1 signaling pathway"}
+{"label": "drug_class", "pattern": "IL-17 signaling pathway"}
+{"label": "drug_class", "pattern": "IL-6 signaling pathway"}
+{"label": "drug_class", "pattern": "IL-7 signaling pathway"}
+{"label": "drug_class", "pattern": "IL-9 signaling pathway"}
+{"label": "drug_class", "pattern": "Influenza A virus infection"}
+{"label": "drug_class", "pattern": "Integrated breast cancer pathway"}
+{"label": "drug_class", "pattern": "Integrated cancer pathway"}
+{"label": "drug_class", "pattern": "Integrin-mediated cell adhesion"}
+{"label": "drug_class", "pattern": "Interferon alpha/beta signaling"}
+{"label": "drug_class", "pattern": "Interferon gamma signaling"}
+{"label": "drug_class", "pattern": "Interferon type I signaling pathways"}
+{"label": "drug_class", "pattern": "Interleukin-1 induced activation of NF-kB"}
+{"label": "drug_class", "pattern": "Interleukin-1 signaling"}
+{"label": "drug_class", "pattern": "Interleukin-11 signaling pathway"}
+{"label": "drug_class", "pattern": "Interleukin-12 family signaling"}
+{"label": "drug_class", "pattern": "Interleukin-12 signaling"}
+{"label": "drug_class", "pattern": "Interleukin-15 signaling"}
+{"label": "drug_class", "pattern": "Interleukin-17 signaling"}
+{"label": "drug_class", "pattern": "Interleukin-18 signaling"}
+{"label": "drug_class", "pattern": "Interleukin-2 signaling"}
+{"label": "drug_class", "pattern": "Interleukin-21 signaling"}
+{"label": "drug_class", "pattern": "Interleukin-23 signaling"}
+{"label": "drug_class", "pattern": "Interleukin-27 signaling"}
+{"label": "drug_class", "pattern": "Interleukin-33 signaling"}
+{"label": "drug_class", "pattern": "Interleukin-35 Signalling"}
+{"label": "drug_class", "pattern": "Interleukin-6 signaling"}
+{"label": "drug_class", "pattern": "Interleukin-7 signaling"}
+{"label": "drug_class", "pattern": "Interleukin-9 signaling"}
+{"label": "drug_class", "pattern": "Iron metabolism in placenta"}
+{"label": "drug_class", "pattern": "JAK-STAT signaling pathway"}
+{"label": "drug_class", "pattern": "Kennedy pathway from Sphingolipids"}
+{"label": "drug_class", "pattern": "Ketone bodies synthesis and degradation"}
+{"label": "drug_class", "pattern": "Leptin signaling pathway"}
+{"label": "drug_class", "pattern": "Leptin-insulin signaling overlap"}
+{"label": "drug_class", "pattern": "Lipid particles composition"}
+{"label": "drug_class", "pattern": "Lung fibrosis"}
+{"label": "drug_class", "pattern": "Matrix metalloproteinases"}
+{"label": "drug_class", "pattern": "Metapathway biotransformation Phase I and II"}
+{"label": "drug_class", "pattern": "Metastatic brain tumor"}
+{"label": "drug_class", "pattern": "Methylation pathways"}
+{"label": "drug_class", "pattern": "MicroRNAs in cardiomyocyte hypertrophy"}
+{"label": "drug_class", "pattern": "Microglia pathogen phagocytosis pathway"}
+{"label": "drug_class", "pattern": "Mitochondrial long chain fatty acid beta-oxidation"}
+{"label": "drug_class", "pattern": "Mitotic Spindle Checkpoint"}
+{"label": "drug_class", "pattern": "Monoamine transport"}
+{"label": "drug_class", "pattern": "MyD88 cascade initiated on plasma membrane"}
+{"label": "drug_class", "pattern": "MyD88-independent TLR4 cascade"}
+{"label": "drug_class", "pattern": "NAD metabolism, sirtuins and aging"}
+{"label": "drug_class", "pattern": "NAD+ metabolism"}
+{"label": "drug_class", "pattern": "NFG and proNGF binds to p75NTR"}
+{"label": "drug_class", "pattern": "NOD1/2 Signaling Pathway"}
+{"label": "drug_class", "pattern": "NOTCH1 regulation of endothelial cell calcification"}
+{"label": "drug_class", "pattern": "Nanodomain"}
+{"label": "drug_class", "pattern": "Nicotine metabolism in liver cells"}
+{"label": "drug_class", "pattern": "Nucleotide metabolism"}
+{"label": "drug_class", "pattern": "Oncostatin M signaling pathway"}
+{"label": "drug_class", "pattern": "One carbon donor"}
+{"label": "drug_class", "pattern": "One-carbon metabolism"}
+{"label": "drug_class", "pattern": "Ovarian infertility"}
+{"label": "drug_class", "pattern": "Oxidative phosphorylation"}
+{"label": "drug_class", "pattern": "Oxidative stress response"}
+{"label": "drug_class", "pattern": "Oxytocin signaling"}
+{"label": "drug_class", "pattern": "PCP/CE pathway"}
+{"label": "drug_class", "pattern": "PDGF pathway"}
+{"label": "drug_class", "pattern": "PDGFR-beta pathway"}
+{"label": "drug_class", "pattern": "PI3K-AKT-mTOR signaling pathway and therapeutic opportunities"}
+{"label": "drug_class", "pattern": "PI3K/AKT activation"}
+{"label": "drug_class", "pattern": "Pathogenic Escherichia coli infection"}
+{"label": "drug_class", "pattern": "Pathways affected in adenoid cystic carcinoma"}
+{"label": "drug_class", "pattern": "Pentose phosphate metabolism"}
+{"label": "drug_class", "pattern": "Peroxisomal beta-oxidation of tetracosanoyl-CoA"}
+{"label": "drug_class", "pattern": "Phase I biotransformations, non P450"}
+{"label": "drug_class", "pattern": "Photodynamic therapy-induced AP-1 survival signaling."}
+{"label": "drug_class", "pattern": "Photodynamic therapy-induced HIF-1 survival signaling"}
+{"label": "drug_class", "pattern": "Photodynamic therapy-induced NF-kB survival signaling"}
+{"label": "drug_class", "pattern": "Photodynamic therapy-induced unfolded protein response"}
+{"label": "drug_class", "pattern": "Physico-chemical features and toxicity-associated pathways"}
+{"label": "drug_class", "pattern": "Polyol pathway"}
+{"label": "drug_class", "pattern": "Pre-implantation embryo"}
+{"label": "drug_class", "pattern": "Prolactin signaling pathway"}
+{"label": "drug_class", "pattern": "Proteasome degradation"}
+{"label": "drug_class", "pattern": "RAC1/PAK1/p38/MMP2 pathway"}
+{"label": "drug_class", "pattern": "RANKL/RANK signaling pathway"}
+{"label": "drug_class", "pattern": "Regulation of toll-like receptor signaling pathway"}
+{"label": "drug_class", "pattern": "Retinoblastoma gene in cancer"}
+{"label": "drug_class", "pattern": "Robo4 and VEGF signaling pathways crosstalk"}
+{"label": "drug_class", "pattern": "Selenium micronutrient network"}
+{"label": "drug_class", "pattern": "Senescence and autophagy in cancer"}
+{"label": "drug_class", "pattern": "Serotonin and anxiety"}
+{"label": "drug_class", "pattern": "Serotonin and anxiety-related events"}
+{"label": "drug_class", "pattern": "Serotonin receptor 2 and ELK-SRF/GATA4 signaling"}
+{"label": "drug_class", "pattern": "Serotonin receptor 2 and STAT3 signaling"}
+{"label": "drug_class", "pattern": "Signaling by BMP"}
+{"label": "drug_class", "pattern": "Signaling by EGFR"}
+{"label": "drug_class", "pattern": "Signaling by ERBB2"}
+{"label": "drug_class", "pattern": "Signaling by Erythropoietin"}
+{"label": "drug_class", "pattern": "Signaling by FGFR"}
+{"label": "drug_class", "pattern": "Signaling by FGFR1"}
+{"label": "drug_class", "pattern": "Signaling by FGFR2"}
+{"label": "drug_class", "pattern": "Signaling by FGFR3"}
+{"label": "drug_class", "pattern": "Signaling by FGFR4"}
+{"label": "drug_class", "pattern": "Signaling by MST1"}
+{"label": "drug_class", "pattern": "Signaling by NTRKs"}
+{"label": "drug_class", "pattern": "Signaling by TGF-beta Receptor Complex"}
+{"label": "drug_class", "pattern": "Signaling by VEGF"}
+{"label": "drug_class", "pattern": "Signaling by WNT"}
+{"label": "drug_class", "pattern": "Signalling to RAS"}
+{"label": "drug_class", "pattern": "Spinal cord injury"}
+{"label": "drug_class", "pattern": "Striated muscle contraction pathway"}
+{"label": "drug_class", "pattern": "Sulfation biotransformation reaction"}
+{"label": "drug_class", "pattern": "Synaptic vesicle pathway"}
+{"label": "drug_class", "pattern": "T cell receptor and co-stimulatory signaling"}
+{"label": "drug_class", "pattern": "TCR signaling"}
+{"label": "drug_class", "pattern": "TGF-beta receptor signaling activates SMADs"}
+{"label": "drug_class", "pattern": "TICAM1, RIP1-mediated IKK complex recruitment"}
+{"label": "drug_class", "pattern": "TICAM1-dependent activation of IRF3/IRF7"}
+{"label": "drug_class", "pattern": "TNF signaling"}
+{"label": "drug_class", "pattern": "TNFR2 non-canonical NF-kB pathway"}
+{"label": "drug_class", "pattern": "TRKA activation by NGF"}
+{"label": "drug_class", "pattern": "TYROBP causal network in microglia"}
+{"label": "drug_class", "pattern": "Tamoxifen metabolism"}
+{"label": "drug_class", "pattern": "Toll Like Receptor TLR1:TLR2 Cascade"}
+{"label": "drug_class", "pattern": "Toll Like Receptor TLR6:TLR2 Cascade"}
+{"label": "drug_class", "pattern": "Toll-like Receptor Cascades"}
+{"label": "drug_class", "pattern": "Toll-like receptor signaling pathway"}
+{"label": "drug_class", "pattern": "Trans-sulfuration pathway"}
+{"label": "drug_class", "pattern": "Transcription factor regulation in adipogenesis"}
+{"label": "drug_class", "pattern": "Translation factors"}
+{"label": "drug_class", "pattern": "Triacylglyceride synthesis"}
+{"label": "drug_class", "pattern": "VEGF ligand-receptor interactions"}
+{"label": "drug_class", "pattern": "White fat cell differentiation"}
+{"label": "drug_class", "pattern": "Wnt signaling pathway"}
+{"label": "drug_class", "pattern": "Zinc homeostasis"}
+{"label": "drug_class", "pattern": "activated TAK1 mediates p38 MAPK activation"}
+{"label": "drug_class", "pattern": "energy metabolism"}
+{"label": "drug_class", "pattern": "glycerophosphate shuttle"}
+{"label": "drug_class", "pattern": "lncRNA-mediated mechanisms of therapeutic resistance"}
+{"label": "drug_class", "pattern": "malate-aspartate shuttle"}
+{"label": "drug_class", "pattern": "miR-222 in exercise-induced cardiac growth"}
+{"label": "drug_class", "pattern": "miR-509-3p alteration of YAP1/ECM axis"}
+{"label": "drug_class", "pattern": "miR-517 relationship with ARCN1 and USP1"}
+{"label": "drug_class", "pattern": "miRNA biogenesis"}
+{"label": "drug_class", "pattern": "miRNA regulation of DNA damage response"}
+{"label": "drug_class", "pattern": "miRNAs involved in DNA damage response"}
+{"label": "drug_class", "pattern": "miRs in Muscle Cell Differentiation"}
+{"label": "drug_class", "pattern": "microsomal ethanol oxidizing system"}
+{"label": "drug_class", "pattern": "mir34a and TGIF2 in osteoclastogenesis"}
+{"label": "drug_class", "pattern": "nucleotide salvage"}
+{"label": "drug_class", "pattern": "p53-Dependent G1 DNA Damage Response"}
+{"label": "drug_class", "pattern": "p75 NTR receptor-mediated signalling"}
+{"label": "drug_class", "pattern": "secretion"}
+{"label": "drug_class", "pattern": "signaling by insulin receptor"}
+{"label": "drug_class", "pattern": "steroid biosynthesis"}

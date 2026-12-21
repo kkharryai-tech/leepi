@@ -1,0 +1,71 @@
+{
+  "name": "literature_review",
+  "vertical": "research",
+  "description": "Extract method, sample, findings per paper and synthesize into narrative review",
+  "rag_config": {
+    "enabled": true,
+    "top_k": 20,
+    "rerank": true,
+    "min_score": 0.3,
+    "context_max_tokens": 8000
+  },
+  "steps": [
+    {
+      "agent": "retriever",
+      "name": "retrieve_context",
+      "config": {
+        "queries": [
+          "research methodology sample size participants",
+          "key findings results conclusions",
+          "limitations future work recommendations"
+        ],
+        "top_k": 20,
+        "scope": "document_ids"
+      },
+      "transitions": [
+        {
+          "default": "extract_paper_fields"
+        }
+      ]
+    },
+    {
+      "agent": "extractor",
+      "name": "extract_paper_fields",
+      "config": {
+        "schema": "research_paper_fields",
+        "use_rag_context": true
+      },
+      "transitions": [
+        {
+          "default": "synthesize_review"
+        }
+      ]
+    },
+    {
+      "agent": "generator",
+      "name": "synthesize_review",
+      "config": {
+        "template": "literature_review_narrative",
+        "format": "structured_json",
+        "use_rag_context": true,
+        "section_blueprint": [
+          {"type": "header", "source": "llm", "title": "Literature Review"},
+          {"type": "key_value", "source": "extract_paper_fields", "title": "Paper Details", "fields": ["title", "journal", "year", "doi"]},
+          {"type": "list", "source": "extract_paper_fields.authors", "title": "Authors"},
+          {"type": "text", "source": "extract_paper_fields.abstract", "title": "Abstract"},
+          {"type": "text", "source": "extract_paper_fields.methodology", "title": "Methodology"},
+          {"type": "list", "source": "extract_paper_fields.key_findings", "title": "Key Findings"},
+          {"type": "list", "source": "extract_paper_fields.limitations", "title": "Limitations"},
+          {"type": "metric", "source": "extract_paper_fields.citations_count", "title": "Citation Count", "label": "Citations"},
+          {"type": "text", "source": "llm", "title": "Critical Analysis"},
+          {"type": "alert", "source": "llm", "title": "Research Notes"},
+          {"type": "citation", "source": "llm", "title": "References"},
+          {"type": "chart_bar", "source": "llm", "title": "Publication Analysis"},
+          {"type": "table", "source": "llm", "title": "Study Comparison"}
+        ]
+      }
+    }
+  ],
+  "reference_packs": [],
+  "output_schema": "research_paper_fields"
+}

@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  @page {
+    size: A4;
+    margin: 2cm 2.5cm;
+    @bottom-center {
+      content: counter(page) " / " counter(pages);
+      font-size: 9pt;
+      color: #666;
+    }
+    @bottom-right {
+      content: "Generated with leepi.ai";
+      font-size: 8pt;
+      color: #999;
+    }
+  }
+  :root {
+    --primary: {{ brand.primary_color }};
+    --dark: {{ brand.dark_color }};
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-size: 11pt;
+    line-height: 1.5;
+    color: #333;
+  }
+
+  /* Cover page */
+  .cover {
+    page-break-after: always;
+    background: var(--dark);
+    color: white;
+    padding: 4cm 2cm;
+    margin: -2cm -2.5cm;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .cover h1 {
+    font-size: 28pt;
+    font-weight: 700;
+    margin-bottom: 0.5cm;
+    color: var(--primary);
+  }
+  .cover .subtitle {
+    font-size: 14pt;
+    color: #ccc;
+    margin-bottom: 1cm;
+  }
+  .cover .meta {
+    font-size: 10pt;
+    color: #999;
+  }
+  .cover .brand {
+    font-size: 12pt;
+    color: var(--primary);
+    margin-top: 2cm;
+  }
+
+  /* Section styles */
+  .section {
+    margin-bottom: 1.5cm;
+    page-break-inside: avoid;
+  }
+  .section-title {
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 0.4cm;
+    padding-bottom: 0.2cm;
+    border-bottom: 2px solid var(--primary);
+  }
+
+  /* Header section */
+  .section-header .section-title {
+    font-size: 18pt;
+    border-bottom: 3px solid var(--primary);
+  }
+  .section-header .header-content {
+    font-size: 12pt;
+    color: #555;
+    margin-top: 0.3cm;
+  }
+
+  /* Text section */
+  .section-text p {
+    margin-bottom: 0.3cm;
+  }
+
+  /* Table section */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 0.3cm;
+    font-size: 10pt;
+  }
+  .data-table th {
+    background: var(--dark);
+    color: white;
+    padding: 6pt 8pt;
+    text-align: left;
+    font-weight: 600;
+  }
+  .data-table td {
+    padding: 5pt 8pt;
+    border-bottom: 1px solid #e5e7eb;
+  }
+  .data-table tr:nth-child(even) td {
+    background: #f9fafb;
+  }
+
+  /* Key-Value section */
+  .kv-table {
+    width: 100%;
+    margin-top: 0.3cm;
+  }
+  .kv-table td {
+    padding: 4pt 8pt;
+    border-bottom: 1px solid #e5e7eb;
+  }
+  .kv-table td:first-child {
+    font-weight: 600;
+    width: 35%;
+    color: var(--dark);
+  }
+
+  /* Metric section */
+  .metric-box {
+    text-align: center;
+    padding: 1cm;
+    background: #f9fafb;
+    border-radius: 4pt;
+    border-left: 4pt solid var(--primary);
+    margin-top: 0.3cm;
+  }
+  .metric-value {
+    font-size: 36pt;
+    font-weight: 700;
+    color: var(--primary);
+  }
+  .metric-label {
+    font-size: 11pt;
+    color: #666;
+    margin-top: 0.2cm;
+  }
+  .metric-unit {
+    font-size: 10pt;
+    color: #999;
+  }
+
+  /* List section */
+  .section-list ul {
+    padding-left: 1cm;
+    margin-top: 0.3cm;
+  }
+  .section-list li {
+    margin-bottom: 0.2cm;
+  }
+
+  /* Checklist section */
+  .checklist-item {
+    padding: 3pt 0;
+    margin-bottom: 0.15cm;
+  }
+  .check-pass { color: #10B981; font-weight: 600; }
+  .check-fail { color: #EF4444; font-weight: 600; }
+
+  /* Alert section */
+  .alert-box {
+    padding: 0.5cm;
+    border-radius: 4pt;
+    margin-top: 0.3cm;
+    border-left: 4pt solid var(--primary);
+    background: #fff7ed;
+  }
+  .alert-box.alert-warning { border-left-color: #F59E0B; background: #fffbeb; }
+  .alert-box.alert-error { border-left-color: #EF4444; background: #fef2f2; }
+  .alert-box.alert-success { border-left-color: #10B981; background: #ecfdf5; }
+  .alert-box.alert-info { border-left-color: #3B82F6; background: #eff6ff; }
+
+  /* Timeline section */
+  .timeline-item {
+    padding: 0.3cm 0;
+    padding-left: 0.8cm;
+    border-left: 2pt solid var(--primary);
+    margin-bottom: 0.3cm;
+  }
+  .timeline-date {
+    font-size: 9pt;
+    color: #999;
+  }
+  .timeline-event {
+    font-weight: 600;
+    margin-top: 0.1cm;
+  }
+  .timeline-status {
+    font-size: 9pt;
+    color: var(--primary);
+  }
+
+  /* Flashcard section */
+  .flashcard {
+    border: 1pt solid #e5e7eb;
+    border-radius: 4pt;
+    padding: 0.4cm;
+    margin-bottom: 0.3cm;
+    page-break-inside: avoid;
+  }
+  .flashcard-front {
+    font-weight: 600;
+    color: var(--dark);
+    margin-bottom: 0.2cm;
+    padding-bottom: 0.2cm;
+    border-bottom: 1px dashed #ccc;
+  }
+  .flashcard-back {
+    color: #555;
+  }
+
+  /* Quiz section */
+  .quiz-question {
+    margin-bottom: 0.4cm;
+    page-break-inside: avoid;
+  }
+  .quiz-q {
+    font-weight: 600;
+    margin-bottom: 0.15cm;
+  }
+  .quiz-options {
+    padding-left: 0.8cm;
+    font-size: 10pt;
+  }
+  .quiz-answer {
+    color: var(--primary);
+    font-weight: 600;
+    font-size: 10pt;
+    margin-top: 0.1cm;
+  }
+
+  /* Citation section */
+  .citation-item {
+    padding: 0.2cm 0;
+    border-bottom: 1px solid #e5e7eb;
+    font-size: 10pt;
+  }
+  .citation-source {
+    font-weight: 600;
+    color: var(--dark);
+  }
+
+  /* Chart section (data table fallback — no JS in PDF) */
+  .chart-note {
+    font-size: 9pt;
+    color: #999;
+    font-style: italic;
+    margin-bottom: 0.2cm;
+  }
+</style>
+</head>
+<body>
+
+<!-- Cover page -->
+<div class="cover">
+  <div class="brand">{{ brand.company_name }}</div>
+  <h1>{{ title }}</h1>
+  {% if subtitle %}<div class="subtitle">{{ subtitle }}</div>{% endif %}
+  <div class="meta">Generated on {{ generated_at }}</div>
+</div>
+
+<!-- Sections -->
+{% for section in sections %}
+<div class="section section-{{ section.type }}">
+
+  {% if section.type == 'header' %}
+    <div class="section-title">{{ section.title }}</div>
+    {% if section.data.get('content') or section.data.get('text') %}
+      <div class="header-content">{{ section.data.get('content', section.data.get('text', '')) }}</div>
+    {% endif %}
+
+  {% elif section.type == 'text' %}
+    <div class="section-title">{{ section.title }}</div>
+    <div>{{ section.data.get('content', section.data.get('text', '')) }}</div>
+
+  {% elif section.type == 'table' %}
+    <div class="section-title">{{ section.title }}</div>
+    <table class="data-table">
+      <thead>
+        <tr>
+          {% for h in section.data.get('headers', []) %}
+            <th>{{ h }}</th>
+          {% endfor %}
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in section.data.get('rows', []) %}
+          <tr>
+            {% for cell in row %}
+              <td>{{ cell }}</td>
+            {% endfor %}
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+  {% elif section.type == 'key_value' %}
+    <div class="section-title">{{ section.title }}</div>
+    <table class="kv-table">
+      {% for item in section.data.get('pairs', section.data.get('items', [])) %}
+        <tr>
+          <td>{{ item.get('key', item.get('label', '')) }}</td>
+          <td>{{ item.get('value', '') }}</td>
+        </tr>
+      {% endfor %}
+    </table>
+
+  {% elif section.type == 'metric' %}
+    <div class="section-title">{{ section.title }}</div>
+    <div class="metric-box">
+      <div class="metric-value">{{ section.data.get('value', '') }}</div>
+      <div class="metric-label">{{ section.data.get('label', section.title) }}</div>
+      {% if section.data.get('unit') %}
+        <div class="metric-unit">{{ section.data.get('unit') }}</div>
+      {% endif %}
+    </div>
+
+  {% elif section.type == 'list' %}
+    <div class="section-title">{{ section.title }}</div>
+    <ul>
+      {% for item in section.data.get('items', []) %}
+        <li>{{ item }}</li>
+      {% endfor %}
+    </ul>
+
+  {% elif section.type == 'checklist' %}
+    <div class="section-title">{{ section.title }}</div>
+    {% for item in section.data.get('items', []) %}
+      <div class="checklist-item">
+        {% if item.get('checked', item.get('passed', false)) %}
+          <span class="check-pass">&#10003;</span>
+        {% else %}
+          <span class="check-fail">&#10007;</span>
+        {% endif %}
+        {{ item.get('text', item.get('label', '')) }}
+      </div>
+    {% endfor %}
+
+  {% elif section.type == 'alert' %}
+    <div class="section-title">{{ section.title }}</div>
+    <div class="alert-box alert-{{ section.data.get('severity', 'info') }}">
+      {{ section.data.get('message', section.data.get('content', '')) }}
+    </div>
+
+  {% elif section.type == 'timeline' %}
+    <div class="section-title">{{ section.title }}</div>
+    {% for event in section.data.get('events', section.data.get('items', [])) %}
+      <div class="timeline-item">
+        <div class="timeline-date">{{ event.get('date', event.get('time', '')) }}</div>
+        <div class="timeline-event">{{ event.get('event', event.get('title', event.get('description', ''))) }}</div>
+        {% if event.get('status') %}
+          <div class="timeline-status">{{ event.get('status') }}</div>
+        {% endif %}
+      </div>
+    {% endfor %}
+
+  {% elif section.type == 'flashcard' %}
+    <div class="section-title">{{ section.title }}</div>
+    {% for card in section.data.get('cards', []) %}
+      <div class="flashcard">
+        <div class="flashcard-front">Q: {{ card.get('front', '') }}</div>
+        <div class="flashcard-back">A: {{ card.get('back', '') }}</div>
+      </div>
+    {% endfor %}
+
+  {% elif section.type == 'quiz' %}
+    <div class="section-title">{{ section.title }}</div>
+    {% for q in section.data.get('questions', []) %}
+      <div class="quiz-question">
+        <div class="quiz-q">{{ loop.index }}. {{ q.get('question', '') }}</div>
+        <div class="quiz-options">
+          {% for opt in q.get('options', []) %}
+            <div>{{ loop.index0 | string | replace('0','A') | replace('1','B') | replace('2','C') | replace('3','D') }}. {{ opt }}</div>
+          {% endfor %}
+        </div>
+        <div class="quiz-answer">Answer: {{ q.get('answer', '') }}</div>
+      </div>
+    {% endfor %}
+
+  {% elif section.type == 'citation' %}
+    <div class="section-title">{{ section.title }}</div>
+    {% for src in section.data.get('sources', section.data.get('items', [])) %}
+      <div class="citation-item">
+        <span class="citation-source">[{{ loop.index }}]</span>
+        {{ src.get('source', src.get('title', '')) }}:
+        {{ src.get('text', src.get('content', '')) }}
+      </div>
+    {% endfor %}
+
+  {% elif section.type in ('chart_bar', 'chart_pie', 'chart_line') %}
+    <div class="section-title">{{ section.title }}</div>
+    <div class="chart-note">Chart data ({{ section.type.replace('chart_', '') }} chart):</div>
+    <table class="data-table">
+      <thead>
+        <tr><th>Label</th><th>Value</th></tr>
+      </thead>
+      <tbody>
+        {% for i in range(section.data.get('values', []) | length) %}
+          <tr>
+            <td>{{ section.data.get('labels', [])[i] if i < section.data.get('labels', []) | length else '' }}</td>
+            <td>{{ section.data.get('values', [])[i] }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+  {% else %}
+    {# Fallback for unknown types #}
+    <div class="section-title">{{ section.title }}</div>
+    <div>{{ section.data.get('content', section.data.get('text', '')) }}</div>
+  {% endif %}
+
+</div>
+{% endfor %}
+
+<div style="text-align: center; padding: 20px 0 10px; margin-top: 30px; border-top: 1px solid #eee; color: #999; font-size: 9pt;">
+  Generated with <a href="https://leepi.ai" style="color: #F97316; text-decoration: none;">leepi.ai</a> — AI for all your knowledge sources
+</div>
+
+</body>
+</html>

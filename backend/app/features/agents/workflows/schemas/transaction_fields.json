@@ -1,0 +1,47 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "TransactionFields",
+  "description": "Extracted transaction records from a bank statement or financial document",
+  "type": "object",
+  "properties": {
+    "transactions": {
+      "type": "array",
+      "description": "List of individual financial transactions",
+      "items": {
+        "type": "object",
+        "description": "A single financial transaction record",
+        "properties": {
+          "date": {
+            "type": "string",
+            "description": "Transaction date in ISO 8601 format (YYYY-MM-DD)"
+          },
+          "description": {
+            "type": "string",
+            "description": "Transaction description or merchant name"
+          },
+          "amount": {
+            "type": "number",
+            "description": "Transaction amount as a positive number"
+          },
+          "type": {
+            "type": "string",
+            "description": "Whether the transaction is a debit (money out) or credit (money in)",
+            "enum": ["debit", "credit"]
+          },
+          "category": {
+            "type": "string",
+            "description": "Spending or income category (e.g., groceries, salary, utilities, rent)"
+          },
+          "account": {
+            "type": "string",
+            "description": "Account name or number the transaction belongs to"
+          }
+        },
+        "required": ["date", "description", "amount", "type", "category", "account"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["transactions"],
+  "additionalProperties": false
+}

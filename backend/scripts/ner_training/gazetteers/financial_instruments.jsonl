@@ -1,0 +1,105 @@
+{"label": "financial_instrument", "pattern": "corporate bond"}
+{"label": "financial_instrument", "pattern": "government bond"}
+{"label": "financial_instrument", "pattern": "municipal bond"}
+{"label": "financial_instrument", "pattern": "treasury bond"}
+{"label": "financial_instrument", "pattern": "zero-coupon bond"}
+{"label": "financial_instrument", "pattern": "convertible bond"}
+{"label": "financial_instrument", "pattern": "convertible note"}
+{"label": "financial_instrument", "pattern": "callable bond"}
+{"label": "financial_instrument", "pattern": "puttable bond"}
+{"label": "financial_instrument", "pattern": "junk bond"}
+{"label": "financial_instrument", "pattern": "high-yield bond"}
+{"label": "financial_instrument", "pattern": "investment-grade bond"}
+{"label": "financial_instrument", "pattern": "sovereign bond"}
+{"label": "financial_instrument", "pattern": "inflation-linked bond"}
+{"label": "financial_instrument", "pattern": "TIPS"}
+{"label": "financial_instrument", "pattern": "I-Bond"}
+{"label": "financial_instrument", "pattern": "savings bond"}
+{"label": "financial_instrument", "pattern": "eurobond"}
+{"label": "financial_instrument", "pattern": "green bond"}
+{"label": "financial_instrument", "pattern": "catastrophe bond"}
+{"label": "financial_instrument", "pattern": "perpetual bond"}
+{"label": "financial_instrument", "pattern": "subordinated bond"}
+{"label": "financial_instrument", "pattern": "senior unsecured bond"}
+{"label": "financial_instrument", "pattern": "floating rate note"}
+{"label": "financial_instrument", "pattern": "fixed rate bond"}
+{"label": "financial_instrument", "pattern": "structured note"}
+{"label": "financial_instrument", "pattern": "call option"}
+{"label": "financial_instrument", "pattern": "put option"}
+{"label": "financial_instrument", "pattern": "stock option"}
+{"label": "financial_instrument", "pattern": "futures contract"}
+{"label": "financial_instrument", "pattern": "forward contract"}
+{"label": "financial_instrument", "pattern": "interest rate swap"}
+{"label": "financial_instrument", "pattern": "credit default swap"}
+{"label": "financial_instrument", "pattern": "CDS"}
+{"label": "financial_instrument", "pattern": "total return swap"}
+{"label": "financial_instrument", "pattern": "currency swap"}
+{"label": "financial_instrument", "pattern": "equity swap"}
+{"label": "financial_instrument", "pattern": "variance swap"}
+{"label": "financial_instrument", "pattern": "swaption"}
+{"label": "financial_instrument", "pattern": "cap"}
+{"label": "financial_instrument", "pattern": "floor"}
+{"label": "financial_instrument", "pattern": "collar"}
+{"label": "financial_instrument", "pattern": "straddle"}
+{"label": "financial_instrument", "pattern": "strangle"}
+{"label": "financial_instrument", "pattern": "iron condor"}
+{"label": "financial_instrument", "pattern": "butterfly spread"}
+{"label": "financial_instrument", "pattern": "bull spread"}
+{"label": "financial_instrument", "pattern": "bear spread"}
+{"label": "financial_instrument", "pattern": "calendar spread"}
+{"label": "financial_instrument", "pattern": "covered call"}
+{"label": "financial_instrument", "pattern": "protective put"}
+{"label": "financial_instrument", "pattern": "naked put"}
+{"label": "financial_instrument", "pattern": "mortgage-backed security"}
+{"label": "financial_instrument", "pattern": "MBS"}
+{"label": "financial_instrument", "pattern": "collateralized debt obligation"}
+{"label": "financial_instrument", "pattern": "CDO"}
+{"label": "financial_instrument", "pattern": "collateralized loan obligation"}
+{"label": "financial_instrument", "pattern": "CLO"}
+{"label": "financial_instrument", "pattern": "asset-backed security"}
+{"label": "financial_instrument", "pattern": "ABS"}
+{"label": "financial_instrument", "pattern": "commercial mortgage-backed security"}
+{"label": "financial_instrument", "pattern": "CMBS"}
+{"label": "financial_instrument", "pattern": "residential mortgage-backed security"}
+{"label": "financial_instrument", "pattern": "RMBS"}
+{"label": "financial_instrument", "pattern": "credit-linked note"}
+{"label": "financial_instrument", "pattern": "principal-protected note"}
+{"label": "financial_instrument", "pattern": "common stock"}
+{"label": "financial_instrument", "pattern": "preferred stock"}
+{"label": "financial_instrument", "pattern": "ADR"}
+{"label": "financial_instrument", "pattern": "American depositary receipt"}
+{"label": "financial_instrument", "pattern": "GDR"}
+{"label": "financial_instrument", "pattern": "global depositary receipt"}
+{"label": "financial_instrument", "pattern": "convertible preferred"}
+{"label": "financial_instrument", "pattern": "participating preferred"}
+{"label": "financial_instrument", "pattern": "warrant"}
+{"label": "financial_instrument", "pattern": "rights issue"}
+{"label": "financial_instrument", "pattern": "restricted stock unit"}
+{"label": "financial_instrument", "pattern": "RSU"}
+{"label": "financial_instrument", "pattern": "stock appreciation right"}
+{"label": "financial_instrument", "pattern": "commercial paper"}
+{"label": "financial_instrument", "pattern": "certificate of deposit"}
+{"label": "financial_instrument", "pattern": "CD"}
+{"label": "financial_instrument", "pattern": "repurchase agreement"}
+{"label": "financial_instrument", "pattern": "repo"}
+{"label": "financial_instrument", "pattern": "reverse repo"}
+{"label": "financial_instrument", "pattern": "banker's acceptance"}
+{"label": "financial_instrument", "pattern": "treasury bill"}
+{"label": "financial_instrument", "pattern": "T-bill"}
+{"label": "financial_instrument", "pattern": "money market fund"}
+{"label": "financial_instrument", "pattern": "overnight rate"}
+{"label": "financial_instrument", "pattern": "annuity"}
+{"label": "financial_instrument", "pattern": "fixed annuity"}
+{"label": "financial_instrument", "pattern": "variable annuity"}
+{"label": "financial_instrument", "pattern": "index fund"}
+{"label": "financial_instrument", "pattern": "commodity futures"}
+{"label": "financial_instrument", "pattern": "commodity option"}
+{"label": "financial_instrument", "pattern": "binary option"}
+{"label": "financial_instrument", "pattern": "CFD"}
+{"label": "financial_instrument", "pattern": "contract for difference"}
+{"label": "financial_instrument", "pattern": "SPAC warrant"}
+{"label": "financial_instrument", "pattern": "unit investment trust"}
+{"label": "financial_instrument", "pattern": "exchange-traded note"}
+{"label": "financial_instrument", "pattern": "ETN"}
+{"label": "financial_instrument", "pattern": "leveraged ETF"}
+{"label": "financial_instrument", "pattern": "inverse ETF"}

@@ -1,0 +1,69 @@
+{
+  "name": "resume_analyzer",
+  "vertical": "personal",
+  "description": "Extract resume sections and generate structured profile summary",
+  "rag_config": {
+    "enabled": true,
+    "top_k": 10,
+    "rerank": true,
+    "min_score": 0.3,
+    "context_max_tokens": 4000
+  },
+  "steps": [
+    {
+      "agent": "retriever",
+      "name": "retrieve_context",
+      "config": {
+        "queries": [
+          "work experience education skills qualifications",
+          "achievements projects certifications"
+        ],
+        "top_k": 10,
+        "scope": "document_ids"
+      },
+      "transitions": [
+        {
+          "default": "extract_resume_sections"
+        }
+      ]
+    },
+    {
+      "agent": "extractor",
+      "name": "extract_resume_sections",
+      "config": {
+        "schema": "resume_fields",
+        "use_rag_context": true
+      },
+      "transitions": [
+        {
+          "default": "generate_profile"
+        }
+      ]
+    },
+    {
+      "agent": "generator",
+      "name": "generate_profile",
+      "config": {
+        "template": "resume_profile",
+        "format": "structured_json",
+        "use_rag_context": true,
+        "section_blueprint": [
+          {"type": "header", "source": "llm", "title": "Candidate Profile"},
+          {"type": "key_value", "source": "extract_resume_sections.contact_info", "title": "Contact Information", "flatten": true},
+          {"type": "text", "source": "extract_resume_sections.summary", "title": "Professional Summary"},
+          {"type": "table", "source": "extract_resume_sections.work_experience", "title": "Work Experience"},
+          {"type": "table", "source": "extract_resume_sections.education", "title": "Education"},
+          {"type": "list", "source": "extract_resume_sections.skills", "title": "Skills"},
+          {"type": "list", "source": "extract_resume_sections.certifications", "title": "Certifications"},
+          {"type": "list", "source": "extract_resume_sections.languages", "title": "Languages"},
+          {"type": "metric", "source": "llm", "title": "Experience Level", "label": "Years of Experience"},
+          {"type": "chart_bar", "source": "llm", "title": "Skills Assessment"},
+          {"type": "alert", "source": "llm", "title": "Profile Assessment"},
+          {"type": "checklist", "source": "llm", "title": "Resume Quality Check"}
+        ]
+      }
+    }
+  ],
+  "reference_packs": [],
+  "output_schema": "resume_profile"
+}

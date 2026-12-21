@@ -1,0 +1,22 @@
+Leepi.ai Test Document
+
+This is a sample document for E2E testing.
+It contains multiple paragraphs of text.
+
+Section 1: Introduction
+The purpose of this document is to verify upload and processing.
+Leepi.ai can parse this content and create searchable chunks.
+
+Section 2: Content
+This section has the main content that will be chunked.
+We include various topics to test the RAG system effectively.
+
+Section 3: Technical Details
+The document processing pipeline includes:
+- Text extraction
+- Chunk generation
+- Vector embedding
+- Storage in Qdrant
+
+Section 4: Conclusion
+This document serves as a baseline for testing document operations.

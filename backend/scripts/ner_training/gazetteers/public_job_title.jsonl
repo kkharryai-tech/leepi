@@ -1,0 +1,160 @@
+{"label": "job_title", "pattern": "CEO"}
+{"label": "job_title", "pattern": "CFO"}
+{"label": "job_title", "pattern": "CIO"}
+{"label": "job_title", "pattern": "CMO"}
+{"label": "job_title", "pattern": "COO"}
+{"label": "job_title", "pattern": "CTO"}
+{"label": "job_title", "pattern": "DevOps engineer"}
+{"label": "job_title", "pattern": "HR manager"}
+{"label": "job_title", "pattern": "UX designer"}
+{"label": "job_title", "pattern": "UX researcher"}
+{"label": "job_title", "pattern": "accountant"}
+{"label": "job_title", "pattern": "actuary"}
+{"label": "job_title", "pattern": "administrator"}
+{"label": "job_title", "pattern": "analyst"}
+{"label": "job_title", "pattern": "architect"}
+{"label": "job_title", "pattern": "attorney"}
+{"label": "job_title", "pattern": "auditor"}
+{"label": "job_title", "pattern": "biologist"}
+{"label": "job_title", "pattern": "bookkeeper"}
+{"label": "job_title", "pattern": "broker"}
+{"label": "job_title", "pattern": "business analyst"}
+{"label": "job_title", "pattern": "cardiologist"}
+{"label": "job_title", "pattern": "chief executive officer"}
+{"label": "job_title", "pattern": "chief financial officer"}
+{"label": "job_title", "pattern": "chief information officer"}
+{"label": "job_title", "pattern": "chief marketing officer"}
+{"label": "job_title", "pattern": "chief operating officer"}
+{"label": "job_title", "pattern": "chief technology officer"}
+{"label": "job_title", "pattern": "civil engineer"}
+{"label": "job_title", "pattern": "compliance officer"}
+{"label": "job_title", "pattern": "consultant"}
+{"label": "job_title", "pattern": "controller"}
+{"label": "job_title", "pattern": "copywriter"}
+{"label": "job_title", "pattern": "counselor"}
+{"label": "job_title", "pattern": "curator"}
+{"label": "job_title", "pattern": "data analyst"}
+{"label": "job_title", "pattern": "data engineer"}
+{"label": "job_title", "pattern": "data scientist"}
+{"label": "job_title", "pattern": "dentist"}
+{"label": "job_title", "pattern": "dermatologist"}
+{"label": "job_title", "pattern": "designer"}
+{"label": "job_title", "pattern": "developer"}
+{"label": "job_title", "pattern": "dietitian"}
+{"label": "job_title", "pattern": "director"}
+{"label": "job_title", "pattern": "economist"}
+{"label": "job_title", "pattern": "editor"}
+{"label": "job_title", "pattern": "electrician"}
+{"label": "job_title", "pattern": "endocrinologist"}
+{"label": "job_title", "pattern": "engineer"}
+{"label": "job_title", "pattern": "epidemiologist"}
+{"label": "job_title", "pattern": "executive"}
+{"label": "job_title", "pattern": "financial advisor"}
+{"label": "job_title", "pattern": "financial analyst"}
+{"label": "job_title", "pattern": "firefighter"}
+{"label": "job_title", "pattern": "front-end developer"}
+{"label": "job_title", "pattern": "full-stack developer"}
+{"label": "job_title", "pattern": "gastroenterologist"}
+{"label": "job_title", "pattern": "general manager"}
+{"label": "job_title", "pattern": "general practitioner"}
+{"label": "job_title", "pattern": "geneticist"}
+{"label": "job_title", "pattern": "geologist"}
+{"label": "job_title", "pattern": "graphic designer"}
+{"label": "job_title", "pattern": "human resources manager"}
+{"label": "job_title", "pattern": "immunologist"}
+{"label": "job_title", "pattern": "industrial engineer"}
+{"label": "job_title", "pattern": "information security analyst"}
+{"label": "job_title", "pattern": "insurance agent"}
+{"label": "job_title", "pattern": "intern"}
+{"label": "job_title", "pattern": "investment banker"}
+{"label": "job_title", "pattern": "journalist"}
+{"label": "job_title", "pattern": "judge"}
+{"label": "job_title", "pattern": "laboratory technician"}
+{"label": "job_title", "pattern": "lawyer"}
+{"label": "job_title", "pattern": "legal assistant"}
+{"label": "job_title", "pattern": "librarian"}
+{"label": "job_title", "pattern": "loan officer"}
+{"label": "job_title", "pattern": "logistics manager"}
+{"label": "job_title", "pattern": "machine learning engineer"}
+{"label": "job_title", "pattern": "managing director"}
+{"label": "job_title", "pattern": "market analyst"}
+{"label": "job_title", "pattern": "marketing manager"}
+{"label": "job_title", "pattern": "mechanical engineer"}
+{"label": "job_title", "pattern": "mediator"}
+{"label": "job_title", "pattern": "medical assistant"}
+{"label": "job_title", "pattern": "microbiologist"}
+{"label": "job_title", "pattern": "neurologist"}
+{"label": "job_title", "pattern": "neurosurgeon"}
+{"label": "job_title", "pattern": "nurse"}
+{"label": "job_title", "pattern": "nurse practitioner"}
+{"label": "job_title", "pattern": "nutritionist"}
+{"label": "job_title", "pattern": "obstetrician"}
+{"label": "job_title", "pattern": "occupational therapist"}
+{"label": "job_title", "pattern": "oncologist"}
+{"label": "job_title", "pattern": "operations manager"}
+{"label": "job_title", "pattern": "ophthalmologist"}
+{"label": "job_title", "pattern": "optometrist"}
+{"label": "job_title", "pattern": "orthodontist"}
+{"label": "job_title", "pattern": "orthopedic surgeon"}
+{"label": "job_title", "pattern": "paralegal"}
+{"label": "job_title", "pattern": "paramedic"}
+{"label": "job_title", "pattern": "pathologist"}
+{"label": "job_title", "pattern": "pediatrician"}
+{"label": "job_title", "pattern": "pharmacist"}
+{"label": "job_title", "pattern": "phlebotomist"}
+{"label": "job_title", "pattern": "physical therapist"}
+{"label": "job_title", "pattern": "physician"}
+{"label": "job_title", "pattern": "physician assistant"}
+{"label": "job_title", "pattern": "pilot"}
+{"label": "job_title", "pattern": "plumber"}
+{"label": "job_title", "pattern": "podiatrist"}
+{"label": "job_title", "pattern": "police officer"}
+{"label": "job_title", "pattern": "political scientist"}
+{"label": "job_title", "pattern": "president"}
+{"label": "job_title", "pattern": "product manager"}
+{"label": "job_title", "pattern": "professor"}
+{"label": "job_title", "pattern": "program manager"}
+{"label": "job_title", "pattern": "programmer"}
+{"label": "job_title", "pattern": "project manager"}
+{"label": "job_title", "pattern": "prosthodontist"}
+{"label": "job_title", "pattern": "psychiatrist"}
+{"label": "job_title", "pattern": "psychologist"}
+{"label": "job_title", "pattern": "public relations specialist"}
+{"label": "job_title", "pattern": "pulmonologist"}
+{"label": "job_title", "pattern": "quality assurance engineer"}
+{"label": "job_title", "pattern": "radiologist"}
+{"label": "job_title", "pattern": "real estate agent"}
+{"label": "job_title", "pattern": "receptionist"}
+{"label": "job_title", "pattern": "recruiter"}
+{"label": "job_title", "pattern": "registered nurse"}
+{"label": "job_title", "pattern": "research analyst"}
+{"label": "job_title", "pattern": "research scientist"}
+{"label": "job_title", "pattern": "respiratory therapist"}
+{"label": "job_title", "pattern": "rheumatologist"}
+{"label": "job_title", "pattern": "risk analyst"}
+{"label": "job_title", "pattern": "sales manager"}
+{"label": "job_title", "pattern": "scientist"}
+{"label": "job_title", "pattern": "secretary"}
+{"label": "job_title", "pattern": "senior vice president"}
+{"label": "job_title", "pattern": "social worker"}
+{"label": "job_title", "pattern": "software architect"}
+{"label": "job_title", "pattern": "software developer"}
+{"label": "job_title", "pattern": "software engineer"}
+{"label": "job_title", "pattern": "solutions architect"}
+{"label": "job_title", "pattern": "speech pathologist"}
+{"label": "job_title", "pattern": "statistician"}
+{"label": "job_title", "pattern": "stockbroker"}
+{"label": "job_title", "pattern": "surgeon"}
+{"label": "job_title", "pattern": "systems administrator"}
+{"label": "job_title", "pattern": "systems analyst"}
+{"label": "job_title", "pattern": "tax advisor"}
+{"label": "job_title", "pattern": "teacher"}
+{"label": "job_title", "pattern": "technical writer"}
+{"label": "job_title", "pattern": "therapist"}
+{"label": "job_title", "pattern": "trader"}
+{"label": "job_title", "pattern": "underwriter"}
+{"label": "job_title", "pattern": "urologist"}
+{"label": "job_title", "pattern": "venture capitalist"}
+{"label": "job_title", "pattern": "veterinarian"}
+{"label": "job_title", "pattern": "vice president"}
+{"label": "job_title", "pattern": "web developer"}

@@ -1,0 +1,43 @@
+{"label": "framework", "pattern": "React"}
+{"label": "framework", "pattern": "Angular"}
+{"label": "framework", "pattern": "Vue.js"}
+{"label": "framework", "pattern": "Next.js"}
+{"label": "framework", "pattern": "Nuxt.js"}
+{"label": "framework", "pattern": "Svelte"}
+{"label": "framework", "pattern": "Django"}
+{"label": "framework", "pattern": "Flask"}
+{"label": "framework", "pattern": "FastAPI"}
+{"label": "framework", "pattern": "Express.js"}
+{"label": "framework", "pattern": "Spring Boot"}
+{"label": "framework", "pattern": "Rails"}
+{"label": "framework", "pattern": "Laravel"}
+{"label": "framework", "pattern": "ASP.NET"}
+{"label": "framework", "pattern": ".NET"}
+{"label": "framework", "pattern": "TensorFlow"}
+{"label": "framework", "pattern": "PyTorch"}
+{"label": "framework", "pattern": "Keras"}
+{"label": "framework", "pattern": "scikit-learn"}
+{"label": "framework", "pattern": "spaCy"}
+{"label": "framework", "pattern": "Hugging Face"}
+{"label": "framework", "pattern": "LangChain"}
+{"label": "framework", "pattern": "LlamaIndex"}
+{"label": "framework", "pattern": "Bootstrap"}
+{"label": "framework", "pattern": "Tailwind CSS"}
+{"label": "framework", "pattern": "Material UI"}
+{"label": "framework", "pattern": "Chakra UI"}
+{"label": "framework", "pattern": "Node.js"}
+{"label": "framework", "pattern": "Deno"}
+{"label": "framework", "pattern": "Bun"}
+{"label": "framework", "pattern": "Electron"}
+{"label": "framework", "pattern": "React Native"}
+{"label": "framework", "pattern": "Flutter"}
+{"label": "framework", "pattern": "SwiftUI"}
+{"label": "framework", "pattern": "Jetpack Compose"}
+{"label": "framework", "pattern": "Unity"}
+{"label": "framework", "pattern": "Unreal Engine"}
+{"label": "framework", "pattern": "Hadoop"}
+{"label": "framework", "pattern": "Spark"}
+{"label": "framework", "pattern": "Kafka"}
+{"label": "framework", "pattern": "Airflow"}
+{"label": "framework", "pattern": "dbt"}
+{"label": "framework", "pattern": "Prefect"}

@@ -1,0 +1,65 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ExpenseCategories",
+  "description": "Categorized expense summary from financial transactions over a period",
+  "type": "object",
+  "properties": {
+    "categories": {
+      "type": "array",
+      "description": "Breakdown of spending by category",
+      "items": {
+        "type": "object",
+        "description": "A single expense category with aggregated totals",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Name of the expense category (e.g., Food & Dining, Transportation, Utilities)"
+          },
+          "total_amount": {
+            "type": "number",
+            "description": "Total amount spent in this category during the period"
+          },
+          "transaction_count": {
+            "type": "integer",
+            "description": "Number of transactions in this category"
+          },
+          "percentage_of_total": {
+            "type": "number",
+            "description": "Percentage this category represents of total expenses (0-100)"
+          }
+        },
+        "required": ["name", "total_amount", "transaction_count", "percentage_of_total"],
+        "additionalProperties": false
+      }
+    },
+    "total_income": {
+      "type": "number",
+      "description": "Total income received during the period"
+    },
+    "total_expenses": {
+      "type": "number",
+      "description": "Total expenses incurred during the period"
+    },
+    "net_balance": {
+      "type": "number",
+      "description": "Net balance (total_income minus total_expenses)"
+    },
+    "period_start": {
+      "type": "string",
+      "description": "Start date of the analysis period in ISO 8601 format (YYYY-MM-DD)"
+    },
+    "period_end": {
+      "type": "string",
+      "description": "End date of the analysis period in ISO 8601 format (YYYY-MM-DD)"
+    }
+  },
+  "required": [
+    "categories",
+    "total_income",
+    "total_expenses",
+    "net_balance",
+    "period_start",
+    "period_end"
+  ],
+  "additionalProperties": false
+}

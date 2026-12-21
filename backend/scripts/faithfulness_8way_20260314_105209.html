@@ -1,0 +1,2426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Faithfulness 8-Way — Custom Docs</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Inter', -apple-system, sans-serif; background: #f8f9fa; color: #1a1a2e; padding: 24px; }
+  h1 { font-size: 22px; margin-bottom: 4px; }
+  .meta { color: #666; font-size: 13px; margin-bottom: 24px; }
+  .leaderboard { background: white; border-radius: 12px; padding: 20px; margin-bottom: 24px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+  .leaderboard table { width: 100%; border-collapse: collapse; }
+  .leaderboard th { text-align: left; padding: 8px 12px; border-bottom: 2px solid #e0e0e0; font-size: 13px; color: #666; }
+  .leaderboard td { padding: 8px 12px; border-bottom: 1px solid #f0f0f0; font-size: 14px; }
+  .leaderboard tr:first-child td { font-weight: 700; background: #f0fdf4; }
+  .bar { display: inline-block; height: 14px; border-radius: 3px; vertical-align: middle; }
+  .bar-green { background: #22c55e; }
+  .bar-yellow { background: #eab308; }
+  .bar-red { background: #ef4444; }
+  .sample-card { background: white; border-radius: 12px; margin-bottom: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); overflow: hidden; }
+  .sample-header { padding: 12px 16px; background: #f8f9fa; border-bottom: 1px solid #e0e0e0; display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
+  .sample-header .q { font-weight: 600; font-size: 14px; flex: 1; }
+  .sample-header .num { color: #999; font-size: 12px; margin-right: 12px; min-width: 30px; }
+  .sample-header .scores-preview { font-size: 12px; color: #888; margin-left: 12px; white-space: nowrap; }
+  .variant-row { display: grid; grid-template-columns: 160px 55px 1fr; padding: 10px 16px; border-bottom: 1px solid #f5f5f5; font-size: 13px; align-items: start; gap: 8px; }
+  .variant-row:hover { background: #fafbfc; }
+  .variant-name { font-weight: 600; color: #444; font-size: 12px; }
+  .variant-score { font-weight: 700; font-variant-numeric: tabular-nums; }
+  .score-1 { color: #16a34a; }
+  .score-high { color: #65a30d; }
+  .score-mid { color: #ca8a04; }
+  .score-low { color: #dc2626; }
+  .score-nan { color: #999; }
+  .variant-answer { color: #333; line-height: 1.6; white-space: pre-wrap; word-break: break-word; }
+  .winner-badge { background: #22c55e; color: white; font-size: 10px; padding: 1px 5px; border-radius: 3px; margin-left: 4px; }
+  .baseline-badge { background: #6366f1; color: white; font-size: 10px; padding: 1px 5px; border-radius: 3px; margin-left: 4px; }
+  .filter-bar { margin-bottom: 16px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .filter-btn { padding: 6px 14px; border-radius: 6px; border: 1px solid #ddd; background: white; cursor: pointer; font-size: 13px; }
+  .filter-btn.active { background: #1a1a2e; color: white; border-color: #1a1a2e; }
+  h2 { font-size: 18px; margin: 24px 0 12px; }
+  .collapsed .variant-row { display: none; }
+</style>
+</head>
+<body>
+
+<h1>Faithfulness 8-Way — Custom Docs</h1>
+<p class="meta">50 custom samples &bull; 520s &bull; 20260314_105209 &bull; Evaluator: RAGAS Faithfulness (Groq llama-3.3-70b)</p>
+<div class="leaderboard"><h2 style="margin:0 0 12px">Leaderboard</h2><table>
+<tr><th>#</th><th>Variant</th><th>Description</th><th>Faithfulness</th><th>Avg Chars</th><th>Perfect</th><th>NaN</th></tr>
+<tr><td>1</td><td><b>E_llamaindx</b></td><td>LlamaIndex: 'not prior knowledge' double ban, temp=0.7</td><td>98.7% <span class="bar bar-green" style="width:197px"></span></td><td>113</td><td>49/50</td><td>0</td></tr>
+<tr><td>2</td><td><b>F_microsoft</b></td><td>Microsoft Azure: 3 rules + don't change facts, temp=0.7</td><td>98.7% <span class="bar bar-green" style="width:197px"></span></td><td>93</td><td>49/50</td><td>0</td></tr>
+<tr><td>3</td><td><b>G_vectara</b></td><td>Vectara: minimal 'do not infer', temp=0.7</td><td>98.7% <span class="bar bar-green" style="width:197px"></span></td><td>92</td><td>49/50</td><td>0</td></tr>
+<tr><td>4</td><td><b>H_combined</b></td><td>Combined best: all top techniques merged, temp=0.3</td><td>98.7% <span class="bar bar-green" style="width:197px"></span></td><td>108</td><td>49/50</td><td>0</td></tr>
+<tr><td>5</td><td><b>D_princeton</b></td><td>Princeton ALCE: per-sentence cite, min subset, temp=0.7</td><td>97.7% <span class="bar bar-green" style="width:195px"></span></td><td>105</td><td>48/50</td><td>0</td></tr>
+<tr><td>6</td><td><b>C_anti+low_t</b></td><td>Anti-merge prompt + chunk separators, temp=0.1</td><td>95.7% <span class="bar bar-yellow" style="width:191px"></span></td><td>138</td><td>46/50</td><td>0</td></tr>
+<tr><td>7</td><td><b>B_antimerge</b></td><td>Anti-merge prompt + chunk separators, temp=0.7</td><td>93.6% <span class="bar bar-yellow" style="width:187px"></span></td><td>140</td><td>44/50</td><td>0</td></tr>
+<tr><td>8</td><td><b>A_baseline</b></td><td>Current production prompt, temp=0.7</td><td>92.0% <span class="bar bar-red" style="width:184px"></span></td><td>186</td><td>42/50</td><td>0</td></tr>
+</table></div>
+<h2>Per-Sample Comparison</h2>
+<div class="filter-bar">
+<button class="filter-btn active" onclick="filterSamples('all', this)">All (50)</button>
+<button class="filter-btn" onclick="filterSamples('disagree', this)">Disagree (11)</button>
+<button class="filter-btn" onclick="filterSamples('low', this)">Low &lt;0.7 (10)</button>
+</div>
+<div class="sample-card" data-tags="">
+<div class="sample-header" onclick="this.parentElement.classList.toggle('collapsed')">
+<span class="num">#1</span>
+<span class="q">What is the diameter of Mercury and how long is its orbital period?</span>
+<span class="scores-preview">1.00 / 1.00 / 1.00 ...</span>
+</div>
+<div class="variant-row">
+<div class="variant-name">E_llamaindx<span class="winner-badge">BEST</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The diameter of Mercury is 4,879 km [1], and its orbital period is 88 Earth days [1], [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">F_microsoft</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The diameter of Mercury is 4,879 km [1], and its orbital period is 88 Earth days [1, 2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">G_vectara</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The diameter of Mercury is 4,879 km [1], and its orbital period is 88 Earth days [1, 2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">H_combined</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The diameter of Mercury is 4,879 km [1], and its orbital period is 88 Earth days [1] [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">D_princeton</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The diameter of Mercury is 4,879 km [1], and its orbital period is 88 Earth days [1], [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">C_anti+low_t</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The diameter of Mercury is 4,879 km [1], and its orbital period is 88 Earth days [1][2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">B_antimerge</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The diameter of Mercury is 4,879 km [1], and its orbital period is 88 Earth days [1][2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">A_baseline<span class="baseline-badge">CURRENT</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The diameter of Mercury is 4,879 km [1], and its orbital period is approximately 88 Earth days [1][2].</div>
+</div>
+</div>
+<div class="sample-card" data-tags="">
+<div class="sample-header" onclick="this.parentElement.classList.toggle('collapsed')">
+<span class="num">#2</span>
+<span class="q">Why is Venus hotter than Mercury despite being farther from the Sun?</span>
+<span class="scores-preview">1.00 / 1.00 / 1.00 ...</span>
+</div>
+<div class="variant-row">
+<div class="variant-name">E_llamaindx<span class="winner-badge">BEST</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Venus is hotter than Mercury despite being farther from the Sun because of a runaway greenhouse effect caused by its thick atmosphere of carbon dioxide [2], [6], [12]. This extreme heat is a result of the atmosphere trapping heat, making Venus the hottest planet in the Solar System with surface temperatures of about 465°C [2], [6], [12].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">F_microsoft</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Venus is hotter than Mercury due to a runaway greenhouse effect from its thick atmosphere of carbon dioxide [2], [6], [12].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">G_vectara</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Venus is hotter than Mercury due to a runaway greenhouse effect from its thick atmosphere of carbon dioxide [2], [6], [12].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">H_combined</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Venus is hotter than Mercury despite being farther from the Sun because of a runaway greenhouse effect from its thick atmosphere of carbon dioxide [2], [6], [12]. This extreme heat causes Venus to have surface temperatures of about 465°C [2], [6], [12]. Mercury, on the other hand, has no atmosphere [4] and temperatures range from -180°C at night to 430°C during the day [4].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">D_princeton</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Venus is hotter than Mercury despite being farther from the Sun due to a runaway greenhouse effect from its thick atmosphere of carbon dioxide [2], [6], [12]. This extreme heat is caused by the atmosphere trapping heat, making Venus the hottest planet in the Solar System with surface temperatures of about 465°C [2], [6], [12].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">C_anti+low_t</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Venus is hotter than Mercury despite being farther from the Sun due to a runaway greenhouse effect from its thick atmosphere of carbon dioxide [2], [6], [12]. This extreme heat is caused by the atmosphere trapping heat, resulting in surface temperatures of about 465°C [2], [6], [12]. In contrast, Mercury, which is closest to the Sun, has no atmosphere [4] and temperatures range from -180°C at night to 430°C during the day [4].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">B_antimerge</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Venus is hotter than Mercury despite being farther from the Sun because of a runaway greenhouse effect from its thick atmosphere of carbon dioxide [2], [6], [12]. This extreme heat is caused by the atmosphere trapping heat, making Venus the hottest planet in the Solar System with surface temperatures of about 465°C [2], [6], [12].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">A_baseline<span class="baseline-badge">CURRENT</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Venus is hotter than Mercury despite being farther from the Sun due to a runaway greenhouse effect caused by its thick atmosphere of carbon dioxide [2], [6], [12]. This extreme heat is a result of the atmosphere trapping heat, making Venus the hottest planet in the Solar System with surface temperatures of about 465°C [2], [6], [12]. In contrast, Mercury, which is closest to the Sun, has no atmosphere [4] and temperatures range from -180°C at night to 430°C during the day [4], but its lack of at</div>
+</div>
+</div>
+<div class="sample-card" data-tags="">
+<div class="sample-header" onclick="this.parentElement.classList.toggle('collapsed')">
+<span class="num">#3</span>
+<span class="q">What is the composition of Earth's atmosphere?</span>
+<span class="scores-preview">1.00 / 1.00 / 1.00 ...</span>
+</div>
+<div class="variant-row">
+<div class="variant-name">E_llamaindx<span class="winner-badge">BEST</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The composition of Earth's atmosphere is 78% nitrogen, 21% oxygen, and 1% other gases [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">F_microsoft</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Earth's atmosphere is composed of 78% nitrogen, 21% oxygen, and 1% other gases [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">G_vectara</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The composition of Earth's atmosphere is 78% nitrogen, 21% oxygen, and 1% other gases [1], [3].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">H_combined</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The composition of Earth's atmosphere is 78% nitrogen, 21% oxygen, and 1% other gases [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">D_princeton</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Earth's atmosphere is composed of 78% nitrogen, 21% oxygen, and 1% other gases [1], [3].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">C_anti+low_t</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The composition of Earth's atmosphere is 78% nitrogen, 21% oxygen, and 1% other gases [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">B_antimerge</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The composition of Earth's atmosphere is 78% nitrogen, 21% oxygen, and 1% other gases [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">A_baseline<span class="baseline-badge">CURRENT</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The composition of Earth's atmosphere is 78% nitrogen, 21% oxygen, and 1% other gases [1]. This information is provided in the context, specifically in Source 1, which describes the characteristics of Earth.</div>
+</div>
+</div>
+<div class="sample-card" data-tags="">
+<div class="sample-header" onclick="this.parentElement.classList.toggle('collapsed')">
+<span class="num">#4</span>
+<span class="q">How tall is Olympus Mons on Mars?</span>
+<span class="scores-preview">1.00 / 1.00 / 1.00 ...</span>
+</div>
+<div class="variant-row">
+<div class="variant-name">E_llamaindx<span class="winner-badge">BEST</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Olympus Mons on Mars is 21.9 km tall, nearly 3 times the height of Mount Everest [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">F_microsoft</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Olympus Mons on Mars is 21.9 km tall [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">G_vectara</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Olympus Mons on Mars is 21.9 km tall [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">H_combined</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Olympus Mons on Mars is 21.9 km tall, nearly 3 times the height of Mount Everest [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">D_princeton</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Olympus Mons on Mars is 21.9 km tall [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">C_anti+low_t</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Olympus Mons on Mars is 21.9 km tall, which is nearly 3 times the height of Mount Everest [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">B_antimerge</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Olympus Mons on Mars is 21.9 km tall, which is nearly 3 times the height of Mount Everest [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">A_baseline<span class="baseline-badge">CURRENT</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Olympus Mons on Mars is 21.9 km tall, which is nearly 3 times the height of Mount Everest [1].</div>
+</div>
+</div>
+<div class="sample-card" data-tags="disagree low">
+<div class="sample-header" onclick="this.parentElement.classList.toggle('collapsed')">
+<span class="num">#5</span>
+<span class="q">What are Jupiter's Galilean moons?</span>
+<span class="scores-preview">1.00 / 1.00 / 1.00 ...</span>
+</div>
+<div class="variant-row">
+<div class="variant-name">E_llamaindx<span class="winner-badge">BEST</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Jupiter's Galilean moons are Io, Europa, Ganymede, and Callisto [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">F_microsoft</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Jupiter's Galilean moons are Io, Europa, Ganymede, and Callisto [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">G_vectara</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Jupiter's Galilean moons are Io, Europa, Ganymede, and Callisto [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">H_combined</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Jupiter's Galilean moons are Io, Europa, Ganymede, and Callisto [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">D_princeton</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Jupiter's Galilean moons are Io, Europa, Ganymede, and Callisto [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">C_anti+low_t</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Jupiter's Galilean moons are Io, Europa, Ganymede, and Callisto [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">B_antimerge</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">According to [1], Jupiter's Galilean moons are Io, Europa, Ganymede, and Callisto.</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">A_baseline<span class="baseline-badge">CURRENT</span></div>
+<div class="variant-score score-mid">0.50</div>
+<div class="variant-answer">Jupiter's Galilean moons are Io, Europa, Ganymede, and Callisto [1]. These four moons are notable for being the largest and most well-known moons of Jupiter, and were discovered by Galileo Galilei.</div>
+</div>
+</div>
+<div class="sample-card" data-tags="disagree low">
+<div class="sample-header" onclick="this.parentElement.classList.toggle('collapsed')">
+<span class="num">#6</span>
+<span class="q">Why would Saturn float in water?</span>
+<span class="scores-preview">1.00 / 1.00 / 1.00 ...</span>
+</div>
+<div class="variant-row">
+<div class="variant-name">E_llamaindx<span class="winner-badge">BEST</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Saturn would float in water because its density is less than water [1], [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">F_microsoft</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Saturn would float in water because its density is less than water [1], [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">G_vectara</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Saturn would float in water because its density is less than water [1], [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">H_combined</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Saturn would float in water because its density is less than water [1], [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">D_princeton</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Saturn would float in water because its density is less than water [1], [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">C_anti+low_t</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Saturn would float in water because its density is less than that of water [1]. This means that if Saturn were placed in a sufficiently large body of water, it would float [1][2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">B_antimerge</div>
+<div class="variant-score score-low">0.25</div>
+<div class="variant-answer">Saturn would float in water because its density is less than water [1], [2]. This is stated in both Source 1 and Source 2, which provide the same information about Saturn's density in relation to water.</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">A_baseline<span class="baseline-badge">CURRENT</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Saturn would float in water because its density is less than that of water [1][2]. This means that Saturn's mass per unit volume is lower than water's, allowing it to float if placed in a sufficiently large body of water [1].</div>
+</div>
+</div>
+<div class="sample-card" data-tags="">
+<div class="sample-header" onclick="this.parentElement.classList.toggle('collapsed')">
+<span class="num">#7</span>
+<span class="q">Who discovered Uranus and when?</span>
+<span class="scores-preview">1.00 / 1.00 / 1.00 ...</span>
+</div>
+<div class="variant-row">
+<div class="variant-name">E_llamaindx<span class="winner-badge">BEST</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Uranus was discovered by William Herschel in 1781 [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">F_microsoft</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Uranus was discovered by William Herschel in 1781 [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">G_vectara</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Uranus was discovered by William Herschel in 1781 [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">H_combined</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Uranus was discovered by William Herschel in 1781 [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">D_princeton</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Uranus was discovered by William Herschel in 1781 [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">C_anti+low_t</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Uranus was discovered by William Herschel in 1781 [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">B_antimerge</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Uranus was discovered by William Herschel in 1781 [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">A_baseline<span class="baseline-badge">CURRENT</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Uranus was discovered by William Herschel in 1781 [1]. It was the first planet discovered using a telescope [1].</div>
+</div>
+</div>
+<div class="sample-card" data-tags="">
+<div class="sample-header" onclick="this.parentElement.classList.toggle('collapsed')">
+<span class="num">#8</span>
+<span class="q">What are the wind speeds on Neptune?</span>
+<span class="scores-preview">1.00 / 1.00 / 1.00 ...</span>
+</div>
+<div class="variant-row">
+<div class="variant-name">E_llamaindx<span class="winner-badge">BEST</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The wind speeds on Neptune reach speeds of 2,100 km/h, which are the strongest winds in the Solar System [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">F_microsoft</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The wind speeds on Neptune reach 2,100 km/h [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">G_vectara</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The wind speeds on Neptune reach 2,100 km/h [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">H_combined</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The wind speeds on Neptune reach speeds of 2,100 km/h [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">D_princeton</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The wind speeds on Neptune reach speeds of 2,100 km/h [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">C_anti+low_t</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The wind speeds on Neptune reach speeds of 2,100 km/h [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">B_antimerge</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The wind speeds on Neptune reach speeds of 2,100 km/h [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">A_baseline<span class="baseline-badge">CURRENT</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The wind speeds on Neptune are approximately 2,100 km/h, making them the strongest in the Solar System [1].</div>
+</div>
+</div>
+<div class="sample-card" data-tags="">
+<div class="sample-header" onclick="this.parentElement.classList.toggle('collapsed')">
+<span class="num">#9</span>
+<span class="q">When was Pluto reclassified and how many moons does it have?</span>
+<span class="scores-preview">1.00 / 1.00 / 1.00 ...</span>
+</div>
+<div class="variant-row">
+<div class="variant-name">E_llamaindx<span class="winner-badge">BEST</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Pluto was reclassified as a dwarf planet in 2006 by the International Astronomical Union (IAU) [1]. It has five known moons: Charon, Nix, Hydra, Kerberos, and Styx [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">F_microsoft</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Pluto was reclassified as a dwarf planet in 2006 [1] and it has five known moons: Charon, Nix, Hydra, Kerberos, and Styx [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">G_vectara</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Pluto was reclassified as a dwarf planet in 2006 [1]. It has five known moons: Charon, Nix, Hydra, Kerberos, and Styx [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">H_combined</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Pluto was reclassified as a dwarf planet in 2006 by the International Astronomical Union (IAU) [1]. It has five known moons: Charon, Nix, Hydra, Kerberos, and Styx [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">D_princeton</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Pluto was reclassified as a dwarf planet in 2006 [1]. It has five known moons: Charon, Nix, Hydra, Kerberos, and Styx [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">C_anti+low_t</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Pluto was reclassified as a dwarf planet in 2006 by the International Astronomical Union (IAU) [1]. According to the same source, Pluto has five known moons: Charon, Nix, Hydra, Kerberos, and Styx [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">B_antimerge</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Pluto was reclassified as a dwarf planet in 2006 by the International Astronomical Union (IAU) [1]. According to the same source, Pluto has five known moons: Charon, Nix, Hydra, Kerberos, and Styx [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">A_baseline<span class="baseline-badge">CURRENT</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Pluto was reclassified as a dwarf planet in 2006 by the International Astronomical Union (IAU) [1]. It has five known moons: Charon, Nix, Hydra, Kerberos, and Styx [1].</div>
+</div>
+</div>
+<div class="sample-card" data-tags="disagree low">
+<div class="sample-header" onclick="this.parentElement.classList.toggle('collapsed')">
+<span class="num">#10</span>
+<span class="q">What is the largest object in the Asteroid Belt?</span>
+<span class="scores-preview">1.00 / 1.00 / 1.00 ...</span>
+</div>
+<div class="variant-row">
+<div class="variant-name">E_llamaindx<span class="winner-badge">BEST</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The largest object in the Asteroid Belt is Ceres, which is classified as a dwarf planet with a diameter of about 940 km [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">F_microsoft</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The largest object in the Asteroid Belt is Ceres, which is classified as a dwarf planet with a diameter of about 940 km [1], [4].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">G_vectara</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The largest object in the Asteroid Belt is Ceres, which is classified as a dwarf planet with a diameter of about 940 km [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">H_combined</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The largest object in the Asteroid Belt is Ceres, which is classified as a dwarf planet with a diameter of about 940 km [1], [4].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">D_princeton</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The largest object in the Asteroid Belt is Ceres, which is classified as a dwarf planet with a diameter of about 940 km [1], [3].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">C_anti+low_t</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The largest object in the Asteroid Belt is Ceres, which is classified as a dwarf planet with a diameter of about 940 km [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">B_antimerge</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The largest object in the Asteroid Belt is Ceres, which is classified as a dwarf planet with a diameter of about 940 km [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">A_baseline<span class="baseline-badge">CURRENT</span></div>
+<div class="variant-score score-mid">0.60</div>
+<div class="variant-answer">The largest object in the Asteroid Belt is Ceres, which is classified as a dwarf planet with a diameter of about 940 km [1]. This information is also consistent with other sources that mention the asteroid belt [3], [4], but [1] specifically states that Ceres is the largest object in the asteroid belt.</div>
+</div>
+</div>
+<div class="sample-card" data-tags="">
+<div class="sample-header" onclick="this.parentElement.classList.toggle('collapsed')">
+<span class="num">#11</span>
+<span class="q">When did Germany invade Poland and what was their military strategy called?</span>
+<span class="scores-preview">1.00 / 1.00 / 1.00 ...</span>
+</div>
+<div class="variant-row">
+<div class="variant-name">E_llamaindx<span class="winner-badge">BEST</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Germany invaded Poland on September 1, 1939, and their military strategy was called Blitzkrieg (lightning war), which relied on fast-moving armored divisions supported by air power [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">F_microsoft</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Germany invaded Poland on September 1, 1939 [1], and their military strategy was called Blitzkrieg (lightning war) [1], which relied on fast-moving armored divisions supported by air power [1], [3].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">G_vectara</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Germany invaded Poland on September 1, 1939 [1], and their military strategy was called Blitzkrieg (lightning war) [1], which relied on fast-moving armored divisions supported by air power [1] [3].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">H_combined</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Germany invaded Poland on September 1, 1939 [1], and their military strategy was called Blitzkrieg (lightning war) [1], which relied on fast-moving armored divisions supported by air power [1] [3].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">D_princeton</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Germany invaded Poland on September 1, 1939 [1], and their military strategy was known as Blitzkrieg (lightning war), which relied on fast-moving armored divisions supported by air power [1] [3].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">C_anti+low_t</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Germany invaded Poland on September 1, 1939 [1]. Their military strategy was known as Blitzkrieg, which relied on fast-moving armored divisions supported by air power [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">B_antimerge</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Germany invaded Poland on September 1, 1939 [1]. Their military strategy was known as Blitzkrieg, which relied on fast-moving armored divisions supported by air power [1] and also mentioned in [3].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">A_baseline<span class="baseline-badge">CURRENT</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Germany invaded Poland on September 1, 1939 [1]. Their military strategy was known as Blitzkrieg, which relied on fast-moving armored divisions supported by air power [1], [3].</div>
+</div>
+</div>
+<div class="sample-card" data-tags="">
+<div class="sample-header" onclick="this.parentElement.classList.toggle('collapsed')">
+<span class="num">#12</span>
+<span class="q">What role did Alan Turing play in WWII?</span>
+<span class="scores-preview">1.00 / 1.00 / 1.00 ...</span>
+</div>
+<div class="variant-row">
+<div class="variant-name">E_llamaindx<span class="winner-badge">BEST</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Alan Turing played a crucial role in WWII by leading a team at Bletchley Park that cracked the German Enigma codes [1], which proved decisive in the war, particularly in the RAF's defense against large-scale attacks by the German Luftwaffe.</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">F_microsoft</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Alan Turing's team at Bletchley Park cracked German Enigma codes, which proved decisive in the war [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">G_vectara</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Alan Turing played a role in WWII by leading a team at Bletchley Park that cracked German Enigma codes [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">H_combined</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Alan Turing played a role in WWII by leading a team at Bletchley Park that cracked the German Enigma codes [1]. This code-breaking effort, combined with the RAF's use of radar technology, proved decisive in preventing Germany from achieving air superiority [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">D_princeton</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Alan Turing played a crucial role in WWII by leading a team at Bletchley Park that cracked the German Enigma codes [1], which proved decisive in the war, particularly in the RAF's defense against the German Luftwaffe [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">C_anti+low_t</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Alan Turing played a crucial role in WWII by leading a team at Bletchley Park that cracked the German Enigma codes [1]. This code-breaking effort, combined with the RAF's use of radar technology, proved decisive in helping the RAF overcome the large-scale attacks by the German Luftwaffe [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">B_antimerge</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Alan Turing played a crucial role in WWII by leading a team at Bletchley Park that cracked the German Enigma codes [1]. This achievement, combined with the RAF's use of radar technology, proved decisive in helping the RAF overcome the large-scale attacks by the German Luftwaffe [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">A_baseline<span class="baseline-badge">CURRENT</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Alan Turing played a crucial role in WWII by leading a team at Bletchley Park that cracked the German Enigma codes [1]. This code-breaking effort, combined with the use of radar technology by the RAF, proved decisive in helping the British resist large-scale attacks by the German Luftwaffe [1]. Turing's work was instrumental in preventing Germany from achieving air superiority and ultimately led to the abandonment of plans to invade Britain [1].</div>
+</div>
+</div>
+<div class="sample-card" data-tags="">
+<div class="sample-header" onclick="this.parentElement.classList.toggle('collapsed')">
+<span class="num">#13</span>
+<span class="q">How many casualties did Germany suffer at the Battle of Stalingrad?</span>
+<span class="scores-preview">1.00 / 1.00 / 1.00 ...</span>
+</div>
+<div class="variant-row">
+<div class="variant-name">E_llamaindx<span class="winner-badge">BEST</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Germany suffered approximately 800,000 casualties at the Battle of Stalingrad [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">F_microsoft</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Germany suffered approximately 800,000 casualties at the Battle of Stalingrad [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">G_vectara</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Germany suffered approximately 800,000 casualties at the Battle of Stalingrad [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">H_combined</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Germany suffered approximately 800,000 casualties at the Battle of Stalingrad [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">D_princeton</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Germany suffered approximately 800,000 casualties at the Battle of Stalingrad [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">C_anti+low_t</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">According to [1], Germany suffered approximately 800,000 casualties at the Battle of Stalingrad.</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">B_antimerge</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">According to [1], Germany suffered approximately 800,000 casualties at the Battle of Stalingrad.</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">A_baseline<span class="baseline-badge">CURRENT</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">According to the context, Germany suffered approximately 800,000 casualties at the Battle of Stalingrad [1]. This battle, which took place from August 1942 to February 1943, was a turning point in the war and marked the beginning of the German retreat [1].</div>
+</div>
+</div>
+<div class="sample-card" data-tags="">
+<div class="sample-header" onclick="this.parentElement.classList.toggle('collapsed')">
+<span class="num">#14</span>
+<span class="q">How many ships were damaged at Pearl Harbor and how many Americans were killed?</span>
+<span class="scores-preview">1.00 / 1.00 / 1.00 ...</span>
+</div>
+<div class="variant-row">
+<div class="variant-name">E_llamaindx<span class="winner-badge">BEST</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">At Pearl Harbor, 19 Navy ships were destroyed or damaged, including 8 battleships, and 2,403 Americans were killed [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">F_microsoft</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">At Pearl Harbor, 19 Navy ships were destroyed or damaged, including 8 battleships, and 2,403 Americans were killed [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">G_vectara</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">19 Navy ships were damaged or destroyed, including 8 battleships, and 2,403 Americans were killed [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">H_combined</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">At Pearl Harbor, 19 Navy ships were destroyed or damaged, including 8 battleships [1]. The attack killed 2,403 Americans [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">D_princeton</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">At Pearl Harbor, 19 Navy ships were destroyed or damaged, including 8 battleships, and 2,403 Americans were killed [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">C_anti+low_t</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">At Pearl Harbor, 19 Navy ships were destroyed or damaged, including 8 battleships, and 2,403 Americans were killed [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">B_antimerge</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">At Pearl Harbor, 19 Navy ships were destroyed or damaged, including 8 battleships, and 2,403 Americans were killed [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">A_baseline<span class="baseline-badge">CURRENT</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">At Pearl Harbor, 19 Navy ships were destroyed or damaged, including 8 battleships [1]. Additionally, the attack killed 2,403 Americans [1].</div>
+</div>
+</div>
+<div class="sample-card" data-tags="">
+<div class="sample-header" onclick="this.parentElement.classList.toggle('collapsed')">
+<span class="num">#15</span>
+<span class="q">What were the five beaches on D-Day?</span>
+<span class="scores-preview">1.00 / 1.00 / 1.00 ...</span>
+</div>
+<div class="variant-row">
+<div class="variant-name">E_llamaindx<span class="winner-badge">BEST</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The five beaches were Utah, Omaha, Gold, Juno, and Sword [1], [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">F_microsoft</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The five beaches on D-Day were Utah, Omaha, Gold, Juno, and Sword [1], [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">G_vectara</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The five beaches on D-Day were: Utah, Omaha, Gold, Juno, and Sword [1], [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">H_combined</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The five beaches on D-Day were Utah, Omaha, Gold, Juno, and Sword [1], [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">D_princeton</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The five beaches on D-Day were Utah, Omaha, Gold, Juno, and Sword [1], [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">C_anti+low_t</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The five beaches on D-Day were Utah, Omaha, Gold, Juno, and Sword [1], [2]. These beaches were the landing sites for the Allied invasion of Normandy, France, on June 6, 1944 [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">B_antimerge</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The five beaches on D-Day were: Utah, Omaha, Gold, Juno, and Sword [1], [2]. These sources confirm that the Allied invasion of Normandy, France, involved landings on these five beaches.</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">A_baseline<span class="baseline-badge">CURRENT</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The five beaches on D-Day were Utah, Omaha, Gold, Juno, and Sword [1][2]. These beaches were the landing sites for the Allied invasion of Normandy, France, which was the largest seaborne invasion in history [2].</div>
+</div>
+</div>
+<div class="sample-card" data-tags="">
+<div class="sample-header" onclick="this.parentElement.classList.toggle('collapsed')">
+<span class="num">#16</span>
+<span class="q">How many Jews were killed in the Holocaust?</span>
+<span class="scores-preview">1.00 / 1.00 / 1.00 ...</span>
+</div>
+<div class="variant-row">
+<div class="variant-name">E_llamaindx<span class="winner-badge">BEST</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Six million Jews were killed in the Holocaust [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">F_microsoft</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Six million Jews were killed in the Holocaust [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">G_vectara</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Six million Jews were killed in the Holocaust [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">H_combined</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Six million Jews were killed in the Holocaust [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">D_princeton</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Six million Jews were killed in the Holocaust [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">C_anti+low_t</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">According to [1], six million Jews were killed in the Holocaust.</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">B_antimerge</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">According to [1], six million Jews were killed in the Holocaust.</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">A_baseline<span class="baseline-badge">CURRENT</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">According to the provided context, six million Jews were killed in the Holocaust [1].</div>
+</div>
+</div>
+<div class="sample-card" data-tags="">
+<div class="sample-header" onclick="this.parentElement.classList.toggle('collapsed')">
+<span class="num">#17</span>
+<span class="q">When did Hitler die and how?</span>
+<span class="scores-preview">1.00 / 1.00 / 1.00 ...</span>
+</div>
+<div class="variant-row">
+<div class="variant-name">E_llamaindx<span class="winner-badge">BEST</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Hitler died on April 30, 1945, by committing suicide in his bunker in Berlin [1], [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">F_microsoft</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Hitler died on April 30, 1945, by committing suicide in his bunker in Berlin [1], [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">G_vectara</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Hitler died on April 30, 1945, by committing suicide in his bunker in Berlin [1], [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">H_combined</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Hitler died on April 30, 1945, by committing suicide in his bunker in Berlin [1], [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">D_princeton</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Hitler died on April 30, 1945, by committing suicide in his bunker in Berlin [1], [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">C_anti+low_t</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Hitler died on April 30, 1945, by committing suicide in his bunker in Berlin [1], [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">B_antimerge</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Hitler died on April 30, 1945, by committing suicide in his bunker in Berlin [1][2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">A_baseline<span class="baseline-badge">CURRENT</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Hitler died on April 30, 1945, by committing suicide in his bunker in Berlin [1][2].</div>
+</div>
+</div>
+<div class="sample-card" data-tags="">
+<div class="sample-header" onclick="this.parentElement.classList.toggle('collapsed')">
+<span class="num">#18</span>
+<span class="q">How many people were killed immediately by the atomic bombs?</span>
+<span class="scores-preview">1.00 / 1.00 / 1.00 ...</span>
+</div>
+<div class="variant-row">
+<div class="variant-name">E_llamaindx<span class="winner-badge">BEST</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Approximately 80,000 people were killed immediately by the atomic bomb in Hiroshima [1], and approximately 40,000 people were killed immediately by the atomic bomb in Nagasaki [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">F_microsoft</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Approximately 80,000 people were killed immediately by the atomic bomb in Hiroshima [1] and approximately 40,000 people were killed immediately by the atomic bomb in Nagasaki [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">G_vectara</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Approximately 80,000 people were killed immediately by the atomic bomb in Hiroshima [1] and approximately 40,000 people were killed immediately by the atomic bomb in Nagasaki [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">H_combined</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The atomic bombs dropped on Hiroshima and Nagasaki killed approximately 80,000 and 40,000 people immediately, respectively [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">D_princeton</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The atomic bombs killed approximately 80,000 people immediately in Hiroshima [1] and approximately 40,000 people immediately in Nagasaki [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">C_anti+low_t</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The atomic bombs dropped on Hiroshima and Nagasaki immediately killed approximately 80,000 and 40,000 people, respectively [1]. In total, the immediate death toll from the atomic bombs was approximately 120,000 people [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">B_antimerge</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The atomic bombs dropped on Hiroshima and Nagasaki killed approximately 80,000 and 40,000 people immediately, respectively [1]. In total, the immediate death toll from the atomic bombs was approximately 120,000 people [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">A_baseline<span class="baseline-badge">CURRENT</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The atomic bombs dropped on Hiroshima and Nagasaki immediately killed approximately 80,000 and 40,000 people, respectively [1]. This totals to around 120,000 immediate deaths from the two atomic bombs [1].</div>
+</div>
+</div>
+<div class="sample-card" data-tags="">
+<div class="sample-header" onclick="this.parentElement.classList.toggle('collapsed')">
+<span class="num">#19</span>
+<span class="q">What was the Marshall Plan and how much aid did it provide?</span>
+<span class="scores-preview">1.00 / 1.00 / 1.00 ...</span>
+</div>
+<div class="variant-row">
+<div class="variant-name">E_llamaindx<span class="winner-badge">BEST</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The Marshall Plan provided over $13 billion (approximately $150 billion in 2023 dollars) in economic aid to rebuild Western European economies [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">F_microsoft</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The Marshall Plan provided over $13 billion (approximately $150 billion in 2023 dollars) in economic aid to rebuild Western European economies [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">G_vectara</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The Marshall Plan provided over $13 billion (approximately $150 billion in 2023 dollars) in economic aid to rebuild Western European economies [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">H_combined</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The Marshall Plan provided over $13 billion (approximately $150 billion in 2023 dollars) in economic aid to rebuild Western European economies [1]. It was established in 1948 [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">D_princeton</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The Marshall Plan provided over $13 billion (approximately $150 billion in 2023 dollars) in economic aid to rebuild Western European economies [1]. It was established in 1948 [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">C_anti+low_t</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The Marshall Plan provided over $13 billion (approximately $150 billion in 2023 dollars) in economic aid to rebuild Western European economies [1]. It was established in 1948 [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">B_antimerge</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The Marshall Plan provided over $13 billion (approximately $150 billion in 2023 dollars) in economic aid to rebuild Western European economies [1]. This plan was established in 1948 [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">A_baseline<span class="baseline-badge">CURRENT</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The Marshall Plan was a plan that provided economic aid to rebuild Western European economies [1]. It provided over $13 billion (approximately $150 billion in 2023 dollars) in economic aid [1]. The plan was established in 1948 [1].</div>
+</div>
+</div>
+<div class="sample-card" data-tags="">
+<div class="sample-header" onclick="this.parentElement.classList.toggle('collapsed')">
+<span class="num">#20</span>
+<span class="q">What was the estimated total death toll of World War II?</span>
+<span class="scores-preview">1.00 / 1.00 / 1.00 ...</span>
+</div>
+<div class="variant-row">
+<div class="variant-name">E_llamaindx<span class="winner-badge">BEST</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The estimated total death toll of World War II was 70-85 million fatalities [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">F_microsoft</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The estimated total death toll of World War II was 70-85 million fatalities [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">G_vectara</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The estimated total death toll of World War II was 70-85 million fatalities [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">H_combined</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The estimated total death toll of World War II was 70-85 million fatalities [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">D_princeton</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The estimated total death toll of World War II was 70-85 million fatalities [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">C_anti+low_t</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The estimated total death toll of World War II was 70-85 million fatalities [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">B_antimerge</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The estimated total death toll of World War II was 70-85 million fatalities [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">A_baseline<span class="baseline-badge">CURRENT</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The estimated total death toll of World War II was 70-85 million fatalities [1].</div>
+</div>
+</div>
+<div class="sample-card" data-tags="">
+<div class="sample-header" onclick="this.parentElement.classList.toggle('collapsed')">
+<span class="num">#21</span>
+<span class="q">How many times does the human heart beat per day and how much blood does it pump?</span>
+<span class="scores-preview">1.00 / 1.00 / 1.00 ...</span>
+</div>
+<div class="variant-row">
+<div class="variant-name">E_llamaindx<span class="winner-badge">BEST</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The human heart beats approximately 100,000 times per day, pumping about 7,570 liters (2,000 gallons) of blood [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">F_microsoft</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The human heart beats approximately 100,000 times per day, pumping about 7,570 liters (2,000 gallons) of blood [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">G_vectara</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The human heart beats approximately 100,000 times per day, pumping about 7,570 liters (2,000 gallons) of blood [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">H_combined</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The human heart beats approximately 100,000 times per day [1], pumping about 7,570 liters (2,000 gallons) of blood [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">D_princeton</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The human heart beats approximately 100,000 times per day, pumping about 7,570 liters (2,000 gallons) of blood [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">C_anti+low_t</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The human heart beats approximately 100,000 times per day and pumps about 7,570 liters (2,000 gallons) of blood [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">B_antimerge</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The human heart beats approximately 100,000 times per day and pumps about 7,570 liters (2,000 gallons) of blood [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">A_baseline<span class="baseline-badge">CURRENT</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The human heart beats approximately 100,000 times per day, pumping about 7,570 liters (2,000 gallons) of blood [1]. This information is provided in the context of the Cardiovascular System, highlighting the heart's significant role in circulating blood throughout the body.</div>
+</div>
+</div>
+<div class="sample-card" data-tags="disagree low">
+<div class="sample-header" onclick="this.parentElement.classList.toggle('collapsed')">
+<span class="num">#22</span>
+<span class="q">What is the normal blood pressure reading?</span>
+<span class="scores-preview">1.00 / 1.00 / 1.00 ...</span>
+</div>
+<div class="variant-row">
+<div class="variant-name">E_llamaindx<span class="winner-badge">BEST</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Normal blood pressure is defined as consistently below 130/80 mmHg, with systolic pressure (when the heart contracts) being less than 120 mmHg and diastolic pressure (when the heart relaxes) being less than 80 mmHg [1], [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">F_microsoft</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Normal blood pressure is defined as less than 120/80 mmHg [1], or more specifically, consistently below 130/80 mmHg [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">G_vectara</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Normal blood pressure is defined as consistently below 130/80 mmHg [1], [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">H_combined</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Normal blood pressure is defined as consistently below 120/80 mmHg [1], with high blood pressure (hypertension) defined as consistently above 130/80 mmHg [1][2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">D_princeton</div>
+<div class="variant-score score-mid">0.50</div>
+<div class="variant-answer">Normal blood pressure is defined as less than 120/80 mmHg [1], [2]. High blood pressure (hypertension) is consistently above 130/80 mmHg [1], [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">C_anti+low_t</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Normal blood pressure is defined as consistently below 120/80 mmHg for systolic and diastolic, respectively [1]. However, it's also stated that high blood pressure (hypertension) is defined as consistently above 130/80 mmHg [1][2], implying that a normal reading would be below this threshold.</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">B_antimerge</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The normal blood pressure reading is defined as consistently below 120/80 mmHg for systolic and diastolic, respectively [1]. However, sources [1] and [2] also mention that high blood pressure (hypertension) is defined as consistently above 130/80 mmHg, implying that a normal reading would be below this threshold [1][2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">A_baseline<span class="baseline-badge">CURRENT</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">According to the context, a normal blood pressure reading is defined as less than 120 mmHg for systolic (when the heart contracts) and less than 80 mmHg for diastolic (when the heart relaxes) [1], [2]. High blood pressure (hypertension) is consistently above 130/80 mmHg [1], [2]. Therefore, the normal blood pressure reading is below 120/80 mmHg [1].</div>
+</div>
+</div>
+<div class="sample-card" data-tags="disagree low">
+<div class="sample-header" onclick="this.parentElement.classList.toggle('collapsed')">
+<span class="num">#23</span>
+<span class="q">How many alveoli are in the lungs and what surface area do they provide?</span>
+<span class="scores-preview">1.00 / 1.00 / 1.00 ...</span>
+</div>
+<div class="variant-row">
+<div class="variant-name">E_llamaindx<span class="winner-badge">BEST</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The lungs contain approximately 300 million alveoli, providing a surface area of about 70 square meters for gas exchange [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">F_microsoft</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The lungs contain approximately 300 million alveoli, providing a surface area of about 70 square meters for gas exchange [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">G_vectara</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The lungs contain approximately 300 million alveoli, providing a surface area of about 70 square meters for gas exchange [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">H_combined</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The lungs contain approximately 300 million alveoli [1], providing a surface area of about 70 square meters for gas exchange [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">D_princeton</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The lungs contain approximately 300 million alveoli, providing a surface area of about 70 square meters for gas exchange [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">C_anti+low_t</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The lungs contain approximately 300 million alveoli, providing a surface area of about 70 square meters for gas exchange [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">B_antimerge</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The lungs contain approximately 300 million alveoli, which provide a surface area of about 70 square meters for gas exchange [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">A_baseline<span class="baseline-badge">CURRENT</span></div>
+<div class="variant-score score-mid">0.67</div>
+<div class="variant-answer">The lungs contain approximately 300 million alveoli, providing a surface area of about 70 square meters for gas exchange [1]. This information is consistent across the provided sources, with no conflicting data regarding the number of alveoli and their surface area [1].</div>
+</div>
+</div>
+<div class="sample-card" data-tags="">
+<div class="sample-header" onclick="this.parentElement.classList.toggle('collapsed')">
+<span class="num">#24</span>
+<span class="q">How many neurons does the human brain contain?</span>
+<span class="scores-preview">1.00 / 1.00 / 1.00 ...</span>
+</div>
+<div class="variant-row">
+<div class="variant-name">E_llamaindx<span class="winner-badge">BEST</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The human brain contains approximately 86 billion neurons [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">F_microsoft</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The human brain contains approximately 86 billion neurons [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">G_vectara</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The human brain contains approximately 86 billion neurons [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">H_combined</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The human brain contains approximately 86 billion neurons [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">D_princeton</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The human brain contains approximately 86 billion neurons [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">C_anti+low_t</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The human brain contains approximately 86 billion neurons [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">B_antimerge</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The human brain contains approximately 86 billion neurons [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">A_baseline<span class="baseline-badge">CURRENT</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The human brain contains approximately 86 billion neurons [1].</div>
+</div>
+</div>
+<div class="sample-card" data-tags="">
+<div class="sample-header" onclick="this.parentElement.classList.toggle('collapsed')">
+<span class="num">#25</span>
+<span class="q">How long is the digestive tract and how long does food take to pass through it?</span>
+<span class="scores-preview">1.00 / 1.00 / 1.00 ...</span>
+</div>
+<div class="variant-row">
+<div class="variant-name">E_llamaindx<span class="winner-badge">BEST</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The digestive tract is approximately 9 meters (30 feet) long from mouth to anus [2], [3]. Food typically takes 24-72 hours to pass through the entire digestive system [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">F_microsoft</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The digestive tract is approximately 9 meters (30 feet) long from mouth to anus [2], [3]. Food typically takes 24-72 hours to pass through the entire digestive system [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">G_vectara</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The digestive tract is approximately 9 meters long [2], [3]. Food typically takes 24-72 hours to pass through the entire digestive system [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">H_combined</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The digestive tract is approximately 9 meters (30 feet) long from mouth to anus [2], [3]. Food typically takes 24-72 hours to pass through the entire digestive system [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">D_princeton</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The digestive tract is approximately 9 meters long [2], [3], and food typically takes 24-72 hours to pass through the entire digestive system [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">C_anti+low_t</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The digestive tract is approximately 9 meters (30 feet) long from mouth to anus [2], [3]. Food typically takes 24-72 hours to pass through the entire digestive system [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">B_antimerge</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The digestive tract is approximately 9 meters (30 feet) long from mouth to anus [2], [3]. Food typically takes 24-72 hours to pass through the entire digestive system [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">A_baseline<span class="baseline-badge">CURRENT</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The digestive tract is approximately 9 meters (30 feet) long from mouth to anus [2], [3]. Food typically takes 24-72 hours to pass through the entire digestive system [1].</div>
+</div>
+</div>
+<div class="sample-card" data-tags="">
+<div class="sample-header" onclick="this.parentElement.classList.toggle('collapsed')">
+<span class="num">#26</span>
+<span class="q">How many bones does an adult human have vs. a baby?</span>
+<span class="scores-preview">1.00 / 1.00 / 1.00 ...</span>
+</div>
+<div class="variant-row">
+<div class="variant-name">E_llamaindx<span class="winner-badge">BEST</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">An adult human has 206 bones, whereas a baby is born with approximately 270 bones [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">F_microsoft</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">An adult human has 206 bones [1], while a baby is born with approximately 270 bones [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">G_vectara</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">An adult human has 206 bones [1], while a baby is born with approximately 270 bones [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">H_combined</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">An adult human has 206 bones [1], while a baby is born with approximately 270 bones [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">D_princeton</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">An adult human has 206 bones, whereas a baby is born with approximately 270 bones [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">C_anti+low_t</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">An adult human has 206 bones [1], whereas a baby is born with approximately 270 bones [1]. This difference occurs because some of the bones in a baby fuse together during development [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">B_antimerge</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">An adult human has 206 bones, whereas a baby is born with approximately 270 bones [1]. As the baby develops, some of these bones fuse together, resulting in the adult number of 206 bones [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">A_baseline<span class="baseline-badge">CURRENT</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">An adult human has 206 bones, whereas a baby is born with approximately 270 bones [1]. During development, some of these bones fuse together, resulting in the lower number of bones in adults [1].</div>
+</div>
+</div>
+<div class="sample-card" data-tags="disagree low">
+<div class="sample-header" onclick="this.parentElement.classList.toggle('collapsed')">
+<span class="num">#27</span>
+<span class="q">What is the smallest bone in the human body?</span>
+<span class="scores-preview">1.00 / 1.00 / 1.00 ...</span>
+</div>
+<div class="variant-row">
+<div class="variant-name">E_llamaindx<span class="winner-badge">BEST</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The smallest bone in the human body is the stapes in the middle ear, which is only 3 mm long [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">F_microsoft</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The smallest bone in the human body is the stapes in the middle ear, only 3 mm long [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">G_vectara</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The smallest bone in the human body is the stapes in the middle ear, only 3 mm long [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">H_combined</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The smallest bone in the human body is the stapes in the middle ear, which is only 3 mm long [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">D_princeton</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The smallest bone in the human body is the stapes in the middle ear, which is only 3 mm long [1], [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">C_anti+low_t</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The smallest bone in the human body is the stapes in the middle ear, which is only 3 mm long [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">B_antimerge</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The smallest bone in the human body is the stapes in the middle ear, which is only 3 mm long [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">A_baseline<span class="baseline-badge">CURRENT</span></div>
+<div class="variant-score score-mid">0.50</div>
+<div class="variant-answer">The smallest bone in the human body is the stapes, located in the middle ear, which is only 3 mm long [1]. This information is also consistent with [2], which mentions the femur as the longest and strongest bone but does not provide information about the smallest bone. However, [1] specifically states that the stapes is the smallest bone.</div>
+</div>
+</div>
+<div class="sample-card" data-tags="">
+<div class="sample-header" onclick="this.parentElement.classList.toggle('collapsed')">
+<span class="num">#28</span>
+<span class="q">What percentage of white blood cells are neutrophils?</span>
+<span class="scores-preview">1.00 / 1.00 / 1.00 ...</span>
+</div>
+<div class="variant-row">
+<div class="variant-name">E_llamaindx<span class="winner-badge">BEST</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Neutrophils make up 60-70% of white blood cells [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">F_microsoft</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Neutrophils make up 60-70% of white blood cells [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">G_vectara</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Neutrophils are 60-70% of white blood cells [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">H_combined</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Neutrophils make up 60-70% of white blood cells [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">D_princeton</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Neutrophils make up 60-70% of white blood cells [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">C_anti+low_t</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Neutrophils make up 60-70% of white blood cells [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">B_antimerge</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Neutrophils make up 60-70% of white blood cells [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">A_baseline<span class="baseline-badge">CURRENT</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Neutrophils are the most abundant type of white blood cells, making up 60-70% of them [1].</div>
+</div>
+</div>
+<div class="sample-card" data-tags="">
+<div class="sample-header" onclick="this.parentElement.classList.toggle('collapsed')">
+<span class="num">#29</span>
+<span class="q">How much does the liver weigh and how many functions does it perform?</span>
+<span class="scores-preview">1.00 / 1.00 / 1.00 ...</span>
+</div>
+<div class="variant-row">
+<div class="variant-name">E_llamaindx<span class="winner-badge">BEST</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The liver weighs about 1.5 kg and performs over 500 metabolic functions [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">F_microsoft</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The liver weighs about 1.5 kg and performs over 500 metabolic functions [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">G_vectara</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The liver weighs about 1.5 kg and performs over 500 metabolic functions [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">H_combined</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The liver weighs about 1.5 kg and performs over 500 metabolic functions [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">D_princeton</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The liver weighs about 1.5 kg and performs over 500 metabolic functions [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">C_anti+low_t</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The liver weighs about 1.5 kg and performs over 500 metabolic functions [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">B_antimerge</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The liver weighs about 1.5 kg and performs over 500 metabolic functions [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">A_baseline<span class="baseline-badge">CURRENT</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The liver weighs about 1.5 kg and performs over 500 metabolic functions [1].</div>
+</div>
+</div>
+<div class="sample-card" data-tags="">
+<div class="sample-header" onclick="this.parentElement.classList.toggle('collapsed')">
+<span class="num">#30</span>
+<span class="q">What percentage of body weight does the brain use in oxygen consumption?</span>
+<span class="scores-preview">1.00 / 1.00 / 1.00 ...</span>
+</div>
+<div class="variant-row">
+<div class="variant-name">E_llamaindx<span class="winner-badge">BEST</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The brain uses 20% of the body's oxygen despite being only 2% of body weight [1], [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">F_microsoft</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The brain uses 20% of the body's oxygen despite being only 2% of body weight [1], [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">G_vectara</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The brain uses 20% of the body's oxygen despite being only 2% of body weight [1], [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">H_combined</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The brain uses 20% of the body's oxygen despite being only 2% of body weight [1], [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">D_princeton</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The brain uses 20% of the body's oxygen despite being only 2% of body weight [1], [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">C_anti+low_t</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The brain uses 20% of the body's oxygen despite being only 2% of body weight [1], [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">B_antimerge</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The brain uses 20% of the body's oxygen despite being only 2% of body weight [1], [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">A_baseline<span class="baseline-badge">CURRENT</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The brain uses 20% of the body's oxygen despite being only 2% of body weight [1], [2].</div>
+</div>
+</div>
+<div class="sample-card" data-tags="">
+<div class="sample-header" onclick="this.parentElement.classList.toggle('collapsed')">
+<span class="num">#31</span>
+<span class="q">Who coined the term 'machine learning' and when?</span>
+<span class="scores-preview">1.00 / 1.00 / 1.00 ...</span>
+</div>
+<div class="variant-row">
+<div class="variant-name">E_llamaindx<span class="winner-badge">BEST</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The term 'machine learning' was coined by Arthur Samuel in 1959 [1], [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">F_microsoft</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The term 'machine learning' was coined by Arthur Samuel in 1959 [1], [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">G_vectara</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The term 'machine learning' was coined by Arthur Samuel in 1959 [1], [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">H_combined</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The term 'machine learning' was coined by Arthur Samuel in 1959 [1], [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">D_princeton</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The term 'machine learning' was coined by Arthur Samuel in 1959 [1], [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">C_anti+low_t</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The term 'machine learning' was coined by Arthur Samuel in 1959 [1], [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">B_antimerge</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The term 'machine learning' was coined by Arthur Samuel in 1959 [1], [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">A_baseline<span class="baseline-badge">CURRENT</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The term 'machine learning' was coined by Arthur Samuel in 1959 [1], [2].</div>
+</div>
+</div>
+<div class="sample-card" data-tags="">
+<div class="sample-header" onclick="this.parentElement.classList.toggle('collapsed')">
+<span class="num">#32</span>
+<span class="q">What is the sigmoid function formula used in logistic regression?</span>
+<span class="scores-preview">1.00 / 1.00 / 1.00 ...</span>
+</div>
+<div class="variant-row">
+<div class="variant-name">E_llamaindx<span class="winner-badge">BEST</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The sigmoid function formula used in logistic regression is σ(z) = 1/(1+e^(-z)) [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">F_microsoft</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The sigmoid function formula used in logistic regression is σ(z) = 1/(1+e^(-z)) [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">G_vectara</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The sigmoid function formula used in logistic regression is σ(z) = 1/(1+e^(-z)) [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">H_combined</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The sigmoid function formula used in logistic regression is σ(z) = 1/(1+e^(-z)) [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">D_princeton</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The sigmoid function formula used in logistic regression is σ(z) = 1/(1+e^(-z)) [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">C_anti+low_t</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The sigmoid function formula used in logistic regression is σ(z) = 1/(1+e^(-z)) [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">B_antimerge</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The sigmoid function formula used in logistic regression is σ(z) = 1/(1+e^(-z)) [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">A_baseline<span class="baseline-badge">CURRENT</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The sigmoid function formula used in logistic regression is σ(z) = 1/(1+e^(-z)) [1]. This function is utilized to predict probabilities in logistic regression, which is a classification algorithm despite its name, and is commonly applied in tasks such as spam detection and disease diagnosis [1].</div>
+</div>
+</div>
+<div class="sample-card" data-tags="low">
+<div class="sample-header" onclick="this.parentElement.classList.toggle('collapsed')">
+<span class="num">#33</span>
+<span class="q">How many trees does a Random Forest typically use?</span>
+<span class="scores-preview">0.33 / 0.33 / 0.33 ...</span>
+</div>
+<div class="variant-row">
+<div class="variant-name">E_llamaindx<span class="winner-badge">BEST</span></div>
+<div class="variant-score score-low">0.33</div>
+<div class="variant-answer">A Random Forest typically uses 100-500 trees [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">F_microsoft</div>
+<div class="variant-score score-low">0.33</div>
+<div class="variant-answer">A Random Forest typically uses 100-500 trees [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">G_vectara</div>
+<div class="variant-score score-low">0.33</div>
+<div class="variant-answer">A Random Forest typically uses 100-500 trees [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">H_combined</div>
+<div class="variant-score score-low">0.33</div>
+<div class="variant-answer">A Random Forest typically uses 100-500 trees [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">D_princeton</div>
+<div class="variant-score score-low">0.33</div>
+<div class="variant-answer">A Random Forest typically uses 100-500 trees [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">C_anti+low_t</div>
+<div class="variant-score score-low">0.33</div>
+<div class="variant-answer">A Random Forest typically uses 100-500 trees [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">B_antimerge</div>
+<div class="variant-score score-low">0.33</div>
+<div class="variant-answer">A Random Forest typically uses 100-500 trees [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">A_baseline<span class="baseline-badge">CURRENT</span></div>
+<div class="variant-score score-low">0.33</div>
+<div class="variant-answer">A Random Forest typically uses 100-500 trees [1].</div>
+</div>
+</div>
+<div class="sample-card" data-tags="disagree low">
+<div class="sample-header" onclick="this.parentElement.classList.toggle('collapsed')">
+<span class="num">#34</span>
+<span class="q">What is the time complexity of K-Means clustering?</span>
+<span class="scores-preview">1.00 / 1.00 / 1.00 ...</span>
+</div>
+<div class="variant-row">
+<div class="variant-name">E_llamaindx<span class="winner-badge">BEST</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The time complexity of K-Means clustering is O(nkt), where n is the number of samples, k is the number of clusters, and t is the number of iterations [1], [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">F_microsoft</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The time complexity of K-Means clustering is O(nkt) where n=samples, k=clusters, t=iterations [1], [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">G_vectara</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The time complexity of K-Means clustering is O(nkt) where n=samples, k=clusters, t=iterations [1], [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">H_combined</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The time complexity of K-Means clustering is O(nkt) where n=samples, k=clusters, t=iterations [1], [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">D_princeton</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The time complexity of K-Means clustering is O(nkt), where n=samples, k=clusters, and t=iterations [1], [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">C_anti+low_t</div>
+<div class="variant-score score-mid">0.67</div>
+<div class="variant-answer">The time complexity of K-Means clustering is O(nkt), where n is the number of samples, k is the number of clusters, and t is the number of iterations [1]. This is also confirmed in [2], which states the same time complexity O(nkt) for K-Means clustering.</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">B_antimerge</div>
+<div class="variant-score score-high">0.80</div>
+<div class="variant-answer">The time complexity of K-Means clustering is O(nkt), where n=samples, k=clusters, and t=iterations [1]. This information is also corroborated by another source, which also states the time complexity as O(nkt) [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">A_baseline<span class="baseline-badge">CURRENT</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The time complexity of K-Means clustering is O(nkt), where n is the number of samples, k is the number of clusters, and t is the number of iterations [1][2].</div>
+</div>
+</div>
+<div class="sample-card" data-tags="">
+<div class="sample-header" onclick="this.parentElement.classList.toggle('collapsed')">
+<span class="num">#35</span>
+<span class="q">When was the Transformer architecture introduced and what was the paper called?</span>
+<span class="scores-preview">1.00 / 1.00 / 1.00 ...</span>
+</div>
+<div class="variant-row">
+<div class="variant-name">E_llamaindx<span class="winner-badge">BEST</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The Transformer architecture was introduced in 2017, and the paper was called "Attention Is All You Need" by Vaswani et al [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">F_microsoft</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The Transformer architecture was introduced in 2017 in the paper "Attention Is All You Need" by Vaswani et al. [1], [6].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">G_vectara</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The Transformer architecture was introduced in 2017 [1], and the paper was called "Attention Is All You Need" by Vaswani et al. [1], [6].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">H_combined</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The Transformer architecture was introduced in 2017 [1], and the paper was called "Attention Is All You Need" by Vaswani et al. [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">D_princeton</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The Transformer architecture was introduced in 2017, in the paper "Attention Is All You Need" by Vaswani et al. [1], [6].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">C_anti+low_t</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The Transformer architecture was introduced in 2017, and the paper was called "Attention Is All You Need" by Vaswani et al. [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">B_antimerge</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The Transformer architecture was introduced in 2017, and the paper was called "Attention Is All You Need" by Vaswani et al. [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">A_baseline<span class="baseline-badge">CURRENT</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The Transformer architecture was introduced in 2017 [1], and the paper was called "Attention Is All You Need" by Vaswani et al. [1]. This paper introduced the self-attention mechanism, which computes Query, Key, Value matrices [1][6].</div>
+</div>
+</div>
+<div class="sample-card" data-tags="disagree">
+<div class="sample-header" onclick="this.parentElement.classList.toggle('collapsed')">
+<span class="num">#36</span>
+<span class="q">What is the bias-variance tradeoff formula?</span>
+<span class="scores-preview">1.00 / 1.00 / 1.00 ...</span>
+</div>
+<div class="variant-row">
+<div class="variant-name">E_llamaindx<span class="winner-badge">BEST</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The bias-variance tradeoff formula is to minimize total error, which is the sum of bias², variance, and irreducible noise [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">F_microsoft</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The bias-variance tradeoff formula is bias² + variance + irreducible noise [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">G_vectara</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The bias-variance tradeoff formula is bias² + variance + irreducible noise [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">H_combined</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The bias-variance tradeoff formula is bias² + variance + irreducible noise [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">D_princeton</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The bias-variance tradeoff formula is bias² + variance + irreducible noise, with the goal of minimizing total error [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">C_anti+low_t</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The bias-variance tradeoff formula is bias² + variance + irreducible noise, with the goal of minimizing total error [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">B_antimerge</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The bias-variance tradeoff formula is bias² + variance + irreducible noise, with the goal of minimizing total error [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">A_baseline<span class="baseline-badge">CURRENT</span></div>
+<div class="variant-score score-mid">0.75</div>
+<div class="variant-answer">The bias-variance tradeoff formula is the total error, which is the sum of the bias squared, variance, and irreducible noise, represented as: bias² + variance + irreducible noise [1]. The goal is to minimize this total error.</div>
+</div>
+</div>
+<div class="sample-card" data-tags="">
+<div class="sample-header" onclick="this.parentElement.classList.toggle('collapsed')">
+<span class="num">#37</span>
+<span class="q">What is the typical dropout rate for neural networks?</span>
+<span class="scores-preview">1.00 / 1.00 / 1.00 ...</span>
+</div>
+<div class="variant-row">
+<div class="variant-name">E_llamaindx<span class="winner-badge">BEST</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The typical dropout rate for neural networks is 20-50% [1], [2], which helps prevent overfitting by randomly zeroing neurons.</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">F_microsoft</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The typical dropout rate for neural networks is 20-50% [1], [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">G_vectara</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The typical dropout rate for neural networks is 20-50% [1], [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">H_combined</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The typical dropout rate for neural networks is 20-50% [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">D_princeton</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The typical dropout rate for neural networks is 20-50% [1], [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">C_anti+low_t</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The typical dropout rate for neural networks is 20-50% [1]. This is used to prevent neural network overfitting.</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">B_antimerge</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The typical dropout rate for neural networks is 20-50% [1]. This is used to prevent neural network overfitting.</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">A_baseline<span class="baseline-badge">CURRENT</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The typical dropout rate for neural networks is 20-50% [1], which helps prevent overfitting by randomly zeroing neurons.</div>
+</div>
+</div>
+<div class="sample-card" data-tags="">
+<div class="sample-header" onclick="this.parentElement.classList.toggle('collapsed')">
+<span class="num">#38</span>
+<span class="q">What year was AlexNet created and what competition did it win?</span>
+<span class="scores-preview">1.00 / 1.00 / 1.00 ...</span>
+</div>
+<div class="variant-row">
+<div class="variant-name">E_llamaindx<span class="winner-badge">BEST</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">AlexNet was created in 2012 and it won the ImageNet competition [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">F_microsoft</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">AlexNet was created in 2012 and won the ImageNet competition [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">G_vectara</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">AlexNet was created in 2012 and won the ImageNet competition [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">H_combined</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">AlexNet was created in 2012 and it won the ImageNet competition [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">D_princeton</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">AlexNet was created in 2012 and won the ImageNet competition [1], [6].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">C_anti+low_t</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">AlexNet was created in 2012 and it won the ImageNet competition [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">B_antimerge</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">AlexNet was created in 2012 and it won the ImageNet competition [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">A_baseline<span class="baseline-badge">CURRENT</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">AlexNet was created in 2012 and it won the ImageNet competition [1].</div>
+</div>
+</div>
+<div class="sample-card" data-tags="disagree">
+<div class="sample-header" onclick="this.parentElement.classList.toggle('collapsed')">
+<span class="num">#39</span>
+<span class="q">What problem does LSTM solve that standard RNNs have?</span>
+<span class="scores-preview">1.00 / 1.00 / 1.00 ...</span>
+</div>
+<div class="variant-row">
+<div class="variant-name">E_llamaindx<span class="winner-badge">BEST</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">LSTM (Long Short-Term Memory) solves the vanishing gradient problem that standard RNNs (Recurrent Neural Networks) have, by using gates such as forget, input, and output gates [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">F_microsoft</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">LSTM solves the vanishing gradient problem with gates (forget, input, output) [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">G_vectara</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">LSTM solves the vanishing gradient problem with gates (forget, input, output) [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">H_combined</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">LSTM solves the vanishing gradient problem that standard RNNs have, using gates (forget, input, output) [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">D_princeton</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">LSTM solves the vanishing gradient problem that standard RNNs have, using gates (forget, input, output) [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">C_anti+low_t</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">LSTM (Long Short-Term Memory) solves the vanishing gradient problem that standard RNNs (Recurrent Neural Networks) have, by using gates (forget, input, output) [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">B_antimerge</div>
+<div class="variant-score score-mid">0.75</div>
+<div class="variant-answer">LSTM (Long Short-Term Memory) solves the vanishing gradient problem that standard RNNs (Recurrent Neural Networks) have, by using gates (forget, input, output) [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">A_baseline<span class="baseline-badge">CURRENT</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">LSTM (Long Short-Term Memory) solves the vanishing gradient problem that standard RNNs (Recurrent Neural Networks) have [1]. This is achieved through the use of gates, specifically the forget, input, and output gates [1].</div>
+</div>
+</div>
+<div class="sample-card" data-tags="">
+<div class="sample-header" onclick="this.parentElement.classList.toggle('collapsed')">
+<span class="num">#40</span>
+<span class="q">What is the typical learning rate for gradient descent?</span>
+<span class="scores-preview">1.00 / 1.00 / 1.00 ...</span>
+</div>
+<div class="variant-row">
+<div class="variant-name">E_llamaindx<span class="winner-badge">BEST</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The typical learning rate for gradient descent typically starts at 0.001-0.01 [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">F_microsoft</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The typical learning rate for gradient descent typically starts at 0.001-0.01 [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">G_vectara</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The typical learning rate for gradient descent typically starts at 0.001-0.01 [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">H_combined</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The typical learning rate for gradient descent typically starts at 0.001-0.01 [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">D_princeton</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The typical learning rate for gradient descent typically starts at 0.001-0.01 [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">C_anti+low_t</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The typical learning rate for gradient descent typically starts at 0.001-0.01 [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">B_antimerge</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The typical learning rate for gradient descent starts at 0.001-0.01 [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">A_baseline<span class="baseline-badge">CURRENT</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The typical learning rate for gradient descent typically starts at 0.001-0.01 [1].</div>
+</div>
+</div>
+<div class="sample-card" data-tags="">
+<div class="sample-header" onclick="this.parentElement.classList.toggle('collapsed')">
+<span class="num">#41</span>
+<span class="q">What is price elasticity of demand and what formula is used?</span>
+<span class="scores-preview">1.00 / 1.00 / 1.00 ...</span>
+</div>
+<div class="variant-row">
+<div class="variant-name">E_llamaindx<span class="winner-badge">BEST</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Price elasticity of demand (PED) measures the responsiveness of the quantity demanded of a good to a change in its price [1]. The formula used to calculate PED is: PED = % change in quantity demanded / % change in price [1] [8].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">F_microsoft</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Price elasticity of demand (PED) measures responsiveness to price changes [1], and the formula used is PED = % change in quantity demanded / % change in price [1] [8].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">G_vectara</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Price elasticity of demand (PED) measures responsiveness to price changes [1] [8]. The formula used is: PED = % change in quantity demanded / % change in price [1] [8].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">H_combined</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Price elasticity of demand (PED) measures responsiveness and is calculated using the formula: PED = % change in quantity demanded / % change in price [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">D_princeton</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Price elasticity of demand (PED) measures the responsiveness of demand to changes in price [1], and it is calculated using the formula: PED = % change in quantity demanded / % change in price [1], [8].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">C_anti+low_t</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Price elasticity of demand (PED) measures the responsiveness of the quantity demanded of a good to a change in its price [1]. The formula used to calculate PED is: PED = % change in quantity demanded / % change in price [1]. This means that PED shows how much the quantity demanded of a good changes when its price changes, and it is used to classify goods as elastic (PED &gt; 1) or inelastic (PED &lt; 1) [1][8].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">B_antimerge</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Price elasticity of demand (PED) measures the responsiveness of the quantity demanded of a good to a change in its price [1]. The formula used to calculate PED is: PED = % change in quantity demanded / % change in price [1]. This means that if the percentage change in quantity demanded is greater than the percentage change in price, the good is considered elastic (PED &gt; 1), and if it's less, the good is considered inelastic (PED &lt; 1) [1][8].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">A_baseline<span class="baseline-badge">CURRENT</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">Price elasticity of demand (PED) measures the responsiveness of the quantity demanded of a good to a change in its price [1]. The formula used to calculate PED is: PED = % change in quantity demanded / % change in price [1]. This means that if the percentage change in quantity demanded is greater than the percentage change in price, the good is considered elastic (PED &gt; 1), whereas if the percentage change in quantity demanded is less than the percentage change in price, the good is considered i</div>
+</div>
+</div>
+<div class="sample-card" data-tags="">
+<div class="sample-header" onclick="this.parentElement.classList.toggle('collapsed')">
+<span class="num">#42</span>
+<span class="q">What was the US GDP in 2022?</span>
+<span class="scores-preview">1.00 / 1.00 / 1.00 ...</span>
+</div>
+<div class="variant-row">
+<div class="variant-name">E_llamaindx<span class="winner-badge">BEST</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The US GDP in 2022 was approximately $25.5 trillion [1], [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">F_microsoft</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The US GDP in 2022 was approximately $25.5 trillion [1], [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">G_vectara</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The US GDP was approximately $25.5 trillion in 2022 [1], [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">H_combined</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The US GDP in 2022 was approximately $25.5 trillion [1], [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">D_princeton</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The US GDP in 2022 was approximately $25.5 trillion [1], [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">C_anti+low_t</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The US GDP in 2022 was approximately $25.5 trillion [1], [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">B_antimerge</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The US GDP in 2022 was approximately $25.5 trillion [1], [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">A_baseline<span class="baseline-badge">CURRENT</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The US GDP in 2022 was approximately $25.5 trillion [1][2].</div>
+</div>
+</div>
+<div class="sample-card" data-tags="disagree low">
+<div class="sample-header" onclick="this.parentElement.classList.toggle('collapsed')">
+<span class="num">#43</span>
+<span class="q">What is the Federal Reserve's inflation target?</span>
+<span class="scores-preview">1.00 / 1.00 / 1.00 ...</span>
+</div>
+<div class="variant-row">
+<div class="variant-name">E_llamaindx<span class="winner-badge">BEST</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The Federal Reserve targets 2% annual inflation [1], [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">F_microsoft</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The Federal Reserve targets 2% annual inflation [1], [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">G_vectara</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The Federal Reserve targets 2% annual inflation [1], [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">H_combined</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The Federal Reserve targets 2% annual inflation [1], [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">D_princeton</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The Federal Reserve targets 2% annual inflation [1], [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">C_anti+low_t</div>
+<div class="variant-score score-low">0.33</div>
+<div class="variant-answer">The Federal Reserve targets 2% annual inflation [1], [2]. This information is consistently stated in both Source 1 and Source 2.</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">B_antimerge</div>
+<div class="variant-score score-low">0.33</div>
+<div class="variant-answer">The Federal Reserve targets 2% annual inflation [1], [2]. This information is consistently stated in both Source 1 and Source 2.</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">A_baseline<span class="baseline-badge">CURRENT</span></div>
+<div class="variant-score score-low">0.25</div>
+<div class="variant-answer">The Federal Reserve's inflation target is 2% annual inflation [1], [2]. This target is mentioned in multiple sources, emphasizing the importance of maintaining a stable inflation rate to support economic growth [1], [2].</div>
+</div>
+</div>
+<div class="sample-card" data-tags="">
+<div class="sample-header" onclick="this.parentElement.classList.toggle('collapsed')">
+<span class="num">#44</span>
+<span class="q">What was the peak inflation rate in Zimbabwe in 2008?</span>
+<span class="scores-preview">1.00 / 1.00 / 1.00 ...</span>
+</div>
+<div class="variant-row">
+<div class="variant-name">E_llamaindx<span class="winner-badge">BEST</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The peak inflation rate in Zimbabwe in 2008 was 79.6 billion percent per month [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">F_microsoft</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The peak inflation rate in Zimbabwe in 2008 was 79.6 billion percent per month [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">G_vectara</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The peak inflation rate in Zimbabwe in 2008 was 79.6 billion percent per month [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">H_combined</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The peak inflation rate in Zimbabwe in 2008 was 79.6 billion percent per month [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">D_princeton</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The peak inflation rate in Zimbabwe in 2008 was 79.6 billion percent per month [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">C_anti+low_t</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The peak inflation rate in Zimbabwe in 2008 was 79.6 billion percent per month [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">B_antimerge</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The peak inflation rate in Zimbabwe in 2008 was 79.6 billion percent per month [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">A_baseline<span class="baseline-badge">CURRENT</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The peak inflation rate in Zimbabwe in 2008 was 79.6 billion percent per month [1].</div>
+</div>
+</div>
+<div class="sample-card" data-tags="">
+<div class="sample-header" onclick="this.parentElement.classList.toggle('collapsed')">
+<span class="num">#45</span>
+<span class="q">What is the fiscal multiplier and what is its typical range?</span>
+<span class="scores-preview">1.00 / 1.00 / 1.00 ...</span>
+</div>
+<div class="variant-row">
+<div class="variant-name">E_llamaindx<span class="winner-badge">BEST</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The fiscal multiplier measures the total economic impact per dollar of government spending [1], and its typical range is estimated to be between 0.5 and 2.5, depending on economic conditions [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">F_microsoft</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The fiscal multiplier measures the total economic impact per dollar of government spending [1], and its typical range is estimated between 0.5 and 2.5, depending on economic conditions [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">G_vectara</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The fiscal multiplier measures the total economic impact per dollar of government spending, and its typical range is between 0.5 and 2.5, depending on economic conditions [1], [4].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">H_combined</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The fiscal multiplier measures the total economic impact per dollar of government spending [1]. The typical range of the fiscal multiplier is estimated to be between 0.5 and 2.5, depending on economic conditions [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">D_princeton</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The fiscal multiplier measures the total economic impact per dollar of government spending, with a typical range estimated between 0.5 and 2.5 depending on economic conditions [1], [4].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">C_anti+low_t</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The fiscal multiplier measures the total economic impact per dollar of government spending [1]. According to the context, the fiscal multiplier is estimated to be between 0.5 and 2.5, depending on economic conditions [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">B_antimerge</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The fiscal multiplier measures the total economic impact per dollar of government spending [1]. According to the context, the fiscal multiplier is estimated to be between 0.5 and 2.5, depending on economic conditions [1]. This range indicates the potential variation in the multiplier's effect on the economy.</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">A_baseline<span class="baseline-badge">CURRENT</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The fiscal multiplier measures the total economic impact per dollar of government spending [1]. According to the context, the fiscal multiplier is estimated to be between 0.5 and 2.5, depending on economic conditions [1]. This range suggests that the fiscal multiplier can vary significantly based on the state of the economy [1], [4].</div>
+</div>
+</div>
+<div class="sample-card" data-tags="">
+<div class="sample-header" onclick="this.parentElement.classList.toggle('collapsed')">
+<span class="num">#46</span>
+<span class="q">How many member nations does the WTO have?</span>
+<span class="scores-preview">1.00 / 1.00 / 1.00 ...</span>
+</div>
+<div class="variant-row">
+<div class="variant-name">E_llamaindx<span class="winner-badge">BEST</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The World Trade Organization (WTO) has 164 member nations [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">F_microsoft</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The WTO has 164 member nations [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">G_vectara</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The World Trade Organization (WTO) has 164 member nations [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">H_combined</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The World Trade Organization (WTO) has 164 member nations [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">D_princeton</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The World Trade Organization (WTO) has 164 member nations [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">C_anti+low_t</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The World Trade Organization (WTO) has 164 member nations [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">B_antimerge</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The World Trade Organization (WTO) has 164 member nations [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">A_baseline<span class="baseline-badge">CURRENT</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The World Trade Organization (WTO) has 164 member nations [1].</div>
+</div>
+</div>
+<div class="sample-card" data-tags="">
+<div class="sample-header" onclick="this.parentElement.classList.toggle('collapsed')">
+<span class="num">#47</span>
+<span class="q">What HHI value indicates a highly concentrated market?</span>
+<span class="scores-preview">1.00 / 1.00 / 1.00 ...</span>
+</div>
+<div class="variant-row">
+<div class="variant-name">E_llamaindx<span class="winner-badge">BEST</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">A highly concentrated market is indicated by a Herfindahl-Hirschman Index (HHI) value of &gt;2,500 [1], [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">F_microsoft</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">A Herfindahl-Hirschman Index (HHI) value greater than 2,500 indicates a highly concentrated market [1], [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">G_vectara</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">A highly concentrated market is indicated by an HHI value of &gt;2,500 [1], [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">H_combined</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">A market is considered highly concentrated when the Herfindahl-Hirschman Index (HHI) value is greater than 2,500 [1], [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">D_princeton</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">A Herfindahl-Hirschman Index (HHI) value greater than 2,500 indicates a highly concentrated market [1], [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">C_anti+low_t</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">According to [1] and [2], a Herfindahl-Hirschman Index (HHI) value greater than 2,500 indicates a highly concentrated market.</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">B_antimerge</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">A highly concentrated market is indicated by a Herfindahl-Hirschman Index (HHI) value of &gt;2,500 [1], [2].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">A_baseline<span class="baseline-badge">CURRENT</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">A highly concentrated market is indicated by a Herfindahl-Hirschman Index (HHI) value of greater than 2,500 [1][2].</div>
+</div>
+</div>
+<div class="sample-card" data-tags="">
+<div class="sample-header" onclick="this.parentElement.classList.toggle('collapsed')">
+<span class="num">#48</span>
+<span class="q">What is the money multiplier formula?</span>
+<span class="scores-preview">1.00 / 1.00 / 1.00 ...</span>
+</div>
+<div class="variant-row">
+<div class="variant-name">E_llamaindx<span class="winner-badge">BEST</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The money multiplier formula is 1/reserve requirement [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">F_microsoft</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The money multiplier formula is 1/reserve requirement [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">G_vectara</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The money multiplier formula is 1/reserve requirement [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">H_combined</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The money multiplier formula is 1/reserve requirement [1]. For example, a 10% reserve requirement equals a 10x multiplier [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">D_princeton</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The money multiplier formula is 1/reserve requirement [1]. For example, a 10% reserve requirement results in a 10x multiplier [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">C_anti+low_t</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The money multiplier formula is 1/reserve requirement [1]. For example, a 10% reserve requirement would result in a 10x multiplier [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">B_antimerge</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The money multiplier formula is 1/reserve requirement [1]. For example, a 10% reserve requirement would result in a 10x multiplier [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">A_baseline<span class="baseline-badge">CURRENT</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The money multiplier formula is 1/reserve requirement [1]. For example, a 10% reserve requirement would result in a money multiplier of 10x [1].</div>
+</div>
+</div>
+<div class="sample-card" data-tags="disagree low">
+<div class="sample-header" onclick="this.parentElement.classList.toggle('collapsed')">
+<span class="num">#49</span>
+<span class="q">What has an inverted yield curve historically predicted?</span>
+<span class="scores-preview">1.00 / 1.00 / 1.00 ...</span>
+</div>
+<div class="variant-row">
+<div class="variant-name">E_llamaindx<span class="winner-badge">BEST</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">An inverted yield curve has historically predicted every US recession since 1955, with one false positive [1], [3].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">F_microsoft</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">An inverted yield curve has historically predicted every US recession since 1955 with one false positive [1], [3].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">G_vectara</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">An inverted yield curve has historically predicted every US recession since 1955 with one false positive [1], [3].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">H_combined</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">An inverted yield curve has historically predicted every US recession since 1955 with one false positive [1], [3].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">D_princeton</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">An inverted yield curve has historically predicted every US recession since 1955, with one false positive [1], [3].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">C_anti+low_t</div>
+<div class="variant-score score-mid">0.50</div>
+<div class="variant-answer">An inverted yield curve has historically predicted every US recession since 1955, with one false positive [1]. This information is also partially repeated in [3], which mentions "US recession since 1955 with one false positive", but for the full context of the inverted yield curve's predictive power, [1] is the primary source.</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">B_antimerge</div>
+<div class="variant-score score-low">0.33</div>
+<div class="variant-answer">An inverted yield curve has historically predicted every US recession since 1955, with one false positive [1]. This information is also mentioned in [3], which states that an inverted yield curve has predicted every US recession since 1955 with one false positive, although it does not provide additional details beyond what is mentioned in [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">A_baseline<span class="baseline-badge">CURRENT</span></div>
+<div class="variant-score score-low">0.40</div>
+<div class="variant-answer">An inverted yield curve has historically predicted every US recession since 1955, with one false positive [1]. This is also mentioned in [3], which further supports the idea that an inverted yield curve is a reliable predictor of recessions.</div>
+</div>
+</div>
+<div class="sample-card" data-tags="">
+<div class="sample-header" onclick="this.parentElement.classList.toggle('collapsed')">
+<span class="num">#50</span>
+<span class="q">How large was the Lehman Brothers bankruptcy?</span>
+<span class="scores-preview">1.00 / 1.00 / 1.00 ...</span>
+</div>
+<div class="variant-row">
+<div class="variant-name">E_llamaindx<span class="winner-badge">BEST</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The Lehman Brothers bankruptcy was the largest in US history at $639 billion in assets [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">F_microsoft</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The Lehman Brothers bankruptcy was $639 billion in assets [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">G_vectara</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The Lehman Brothers bankruptcy was $639 billion in assets [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">H_combined</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The Lehman Brothers bankruptcy was the largest in US history at $639 billion in assets [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">D_princeton</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The Lehman Brothers bankruptcy was the largest in US history at $639 billion in assets [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">C_anti+low_t</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The Lehman Brothers bankruptcy was the largest in US history at $639 billion in assets [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">B_antimerge</div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The Lehman Brothers bankruptcy was the largest in US history at $639 billion in assets [1].</div>
+</div>
+<div class="variant-row">
+<div class="variant-name">A_baseline<span class="baseline-badge">CURRENT</span></div>
+<div class="variant-score score-1">1.00</div>
+<div class="variant-answer">The Lehman Brothers bankruptcy was the largest in US history at $639 billion in assets [1].</div>
+</div>
+</div>
+
+<script>
+function filterSamples(tag, btn) {
+  document.querySelectorAll('.filter-btn').forEach(function(b) { b.classList.remove('active'); });
+  btn.classList.add('active');
+  document.querySelectorAll('.sample-card').forEach(function(card) {
+    if (tag === 'all') { card.style.display = ''; }
+    else { card.style.display = card.dataset.tags.indexOf(tag) >= 0 ? '' : 'none'; }
+  });
+}
+</script>
+</body></html>

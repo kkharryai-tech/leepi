@@ -1,0 +1,29 @@
+{
+  "name": "quiz_generator",
+  "vertical": "student",
+  "description": "Generate quiz questions from study material with answer keys",
+  "steps": [
+    {
+      "agent": "extractor",
+      "name": "extract_key_facts",
+      "config": {
+        "schema": "key_facts"
+      },
+      "transitions": [
+        {
+          "default": "generate_quiz"
+        }
+      ]
+    },
+    {
+      "agent": "generator",
+      "name": "generate_quiz",
+      "config": {
+        "template": "quiz_set",
+        "format": "structured_json"
+      }
+    }
+  ],
+  "reference_packs": [],
+  "output_schema": "quiz_set"
+}

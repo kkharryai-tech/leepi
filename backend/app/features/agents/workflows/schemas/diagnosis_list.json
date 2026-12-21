@@ -1,0 +1,70 @@
+{
+  "type": "object",
+  "description": "Extracted diagnosis list with ICD codes, procedure codes, status tracking, and complications from clinical documentation.",
+  "properties": {
+    "diagnoses": {
+      "type": "array",
+      "description": "List of diagnoses extracted from the clinical document, including admission, primary, and secondary diagnoses with their current status.",
+      "items": {
+        "type": "object",
+        "description": "A single diagnosis entry with classification code, type, and resolution status.",
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "ICD-10-CM diagnostic code (e.g., 'I21.0', 'E11.65', 'J96.01', 'N17.9')."
+          },
+          "description": {
+            "type": "string",
+            "description": "Human-readable description of the diagnosis (e.g., 'Acute ST-elevation myocardial infarction of anterior wall', 'Acute kidney injury, unspecified')."
+          },
+          "type": {
+            "type": "string",
+            "description": "Classification of the diagnosis relative to the encounter or admission.",
+            "enum": ["primary", "secondary", "admission"]
+          },
+          "status": {
+            "type": "string",
+            "description": "Current clinical status of the diagnosis.",
+            "enum": ["active", "resolved"]
+          }
+        },
+        "required": ["code", "description", "type", "status"],
+        "additionalProperties": false
+      }
+    },
+    "procedures_performed": {
+      "type": "array",
+      "description": "List of procedures performed during the encounter, linked to the diagnoses above.",
+      "items": {
+        "type": "object",
+        "description": "A single procedure entry with its code, description, and date performed.",
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "CPT, HCPCS, or ICD-10-PCS procedure code (e.g., '93458', '0DBN8ZZ', '99223')."
+          },
+          "description": {
+            "type": "string",
+            "description": "Human-readable description of the procedure (e.g., 'Left heart catheterization', 'Endotracheal intubation')."
+          },
+          "date": {
+            "type": "string",
+            "description": "Date the procedure was performed (e.g., '2024-03-15', 'March 15, 2024')."
+          }
+        },
+        "required": ["code", "description", "date"],
+        "additionalProperties": false
+      }
+    },
+    "complications": {
+      "type": "array",
+      "description": "List of complications that occurred during the encounter or as a result of treatment.",
+      "items": {
+        "type": "string",
+        "description": "A single complication entry (e.g., 'Post-operative wound infection', 'Hospital-acquired pneumonia', 'Contrast-induced nephropathy')."
+      }
+    }
+  },
+  "required": ["diagnoses", "procedures_performed", "complications"],
+  "additionalProperties": false
+}

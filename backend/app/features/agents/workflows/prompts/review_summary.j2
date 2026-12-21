@@ -1,0 +1,95 @@
+Generate a **Comprehensive Contract Review Summary** in markdown format based on the following extracted contract data, disclosure matches, disclosure completeness check, and any prior flagged review findings.
+
+{% set extract_full = extract_terms_detailed | default(extract_terms_simple | default({})) %}
+{% set match_disclosures = match_cfr_regulations or {} %}
+{% set check_disclosures = check_disclosures or {} %}
+{% set check_completeness = check_completeness or {} %}
+{% set generate_flagged_review = generate_flagged_review | default('') %}
+{% set flag_review = flag_review | default('') %}
+
+## Full Contract Fields
+
+- **Property Address**: {{ extract_full.property_address | default('N/A') }}
+- **Purchase Price**: ${{ extract_full.purchase_price | default('N/A') }}
+- **Earnest Money**: ${{ extract_full.earnest_money | default('N/A') }}
+- **Closing Date**: {{ extract_full.closing_date | default('N/A') }}
+- **Inspection Period**: {{ extract_full.inspection_period | default('N/A') }}
+- **Title Company**: {{ extract_full.title_company | default('N/A') }}
+
+### Parties
+{% for party in (extract_full.parties or []) %}
+- {{ party.name | default('Unknown') }} ({{ party.role | default('Unknown role') }})
+{% endfor %}
+
+### Financing Terms
+{% set financing = extract_full.financing_terms or {} %}
+- **Loan Type**: {{ financing.loan_type | default('N/A') }}
+- **Loan Amount**: ${{ financing.loan_amount | default('N/A') }}
+- **Interest Rate**: {{ financing.interest_rate | default('N/A') }}%
+- **Lender**: {{ financing.lender | default('N/A') }}
+
+### Contingencies
+{% for contingency in (extract_full.contingencies or []) %}
+- {{ contingency }}
+{% endfor %}
+
+### Prorations
+{% for proration in (extract_full.prorations or []) %}
+- {{ proration }}
+{% endfor %}
+
+### Special Conditions
+{% for condition in (extract_full.special_conditions or []) %}
+- {{ condition }}
+{% endfor %}
+
+## State Disclosure Matches
+{% if match_disclosures %}
+{% for match in (match_disclosures.matches or []) %}
+- **{{ match.reference | default('Unknown ref') }}**: {{ match.description | default('No description') }} (Relevance: {{ match.score | default('N/A') }})
+{% endfor %}
+{% else %}
+No state disclosure matches were found.
+{% endif %}
+
+## Disclosure Completeness Check
+{% if check_disclosures %}
+- **Pass Rate**: {{ check_disclosures.pass_rate | default('N/A') }}
+- **Total Items**: {{ check_disclosures.total_items | default('N/A') }}
+- **Passed**: {{ check_disclosures.passed | default('N/A') }}
+- **Failed**: {{ check_disclosures.failed | default('N/A') }}
+
+### Missing Disclosures
+{% for item in (check_disclosures.failed_items or []) %}
+- [MISSING] {{ item.requirement | default('Unknown requirement') }} (Category: {{ item.category | default('N/A') }})
+{% endfor %}
+{% else %}
+No disclosure completeness check results available.
+{% endif %}
+
+## Prior Flagged Review
+{% if generate_flagged_review %}
+{{ generate_flagged_review | default('No prior flagged review was generated.') }}
+{% else %}
+No prior flagged review was generated for this contract.
+{% endif %}
+
+## Instructions
+
+Using all of the data above, generate a final comprehensive contract review summary with the following sections:
+
+1. **Executive Summary** -- Provide a concise 3-5 sentence overview of the entire transaction, including the property, parties, price, and an overall assessment of the contract's quality and completeness.
+
+2. **Key Terms Overview** -- Summarize the essential deal terms in a clear, scannable format: price, financing, contingencies, timeline, and special conditions.
+
+3. **Disclosure Compliance** -- Analyze whether the contract meets applicable state disclosure requirements. For each missing disclosure, explain the legal significance and potential consequences.
+
+4. **Financial Analysis** -- Evaluate the financing terms, earnest money adequacy relative to purchase price, and closing cost expectations. Flag any unusual financial terms.
+
+5. **Risk Assessment** -- Consolidate all findings (from completeness gaps, disclosure deficiencies, and any prior flagged issues) into a prioritized risk table with columns: Risk Item, Severity (Low/Medium/High/Critical), Impact, Mitigation.
+
+6. **Strengths** -- Highlight what the contract does well, including any protective clauses or thorough provisions.
+
+7. **Recommendations** -- Provide 5-7 specific, actionable recommendations organized by priority. Include recommended contract amendments, additional disclosures needed, and suggested protective clauses.
+
+Format the output as clean markdown with headers, bullet points, and tables. Use professional language appropriate for presentation to a client or legal team.

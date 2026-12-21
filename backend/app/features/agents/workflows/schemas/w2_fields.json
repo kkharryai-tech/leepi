@@ -1,0 +1,108 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "W2Fields",
+  "description": "Extracted fields from an IRS W-2 Wage and Tax Statement",
+  "type": "object",
+  "properties": {
+    "employee": {
+      "type": "object",
+      "description": "Employee information from the W-2 form",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Full legal name of the employee"
+        },
+        "ssn_last4": {
+          "type": "string",
+          "description": "Last 4 digits of the employee's Social Security Number"
+        },
+        "address": {
+          "type": "string",
+          "description": "Full mailing address of the employee"
+        }
+      },
+      "required": ["name", "ssn_last4", "address"],
+      "additionalProperties": false
+    },
+    "employer": {
+      "type": "object",
+      "description": "Employer information from the W-2 form",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Name of the employer or company"
+        },
+        "ein": {
+          "type": "string",
+          "description": "Employer Identification Number (EIN)"
+        },
+        "address": {
+          "type": "string",
+          "description": "Full mailing address of the employer"
+        }
+      },
+      "required": ["name", "ein", "address"],
+      "additionalProperties": false
+    },
+    "wages": {
+      "type": "number",
+      "description": "Box 1: Total wages, tips, and other compensation"
+    },
+    "federal_tax_withheld": {
+      "type": "number",
+      "description": "Box 2: Federal income tax withheld"
+    },
+    "state_tax_withheld": {
+      "type": "number",
+      "description": "Box 17: State income tax withheld"
+    },
+    "social_security_wages": {
+      "type": "number",
+      "description": "Box 3: Social security wages"
+    },
+    "social_security_tax": {
+      "type": "number",
+      "description": "Box 4: Social security tax withheld"
+    },
+    "medicare_wages": {
+      "type": "number",
+      "description": "Box 5: Medicare wages and tips"
+    },
+    "medicare_tax": {
+      "type": "number",
+      "description": "Box 6: Medicare tax withheld"
+    },
+    "state": {
+      "type": "string",
+      "description": "Box 15: State abbreviation (e.g., CA, NY, TX)"
+    },
+    "local_wages": {
+      "type": "number",
+      "description": "Box 18: Local wages, tips, etc."
+    },
+    "local_tax": {
+      "type": "number",
+      "description": "Box 19: Local income tax withheld"
+    },
+    "tax_year": {
+      "type": "string",
+      "description": "Tax year the W-2 covers (e.g., 2024)"
+    }
+  },
+  "required": [
+    "employee",
+    "employer",
+    "wages",
+    "federal_tax_withheld",
+    "state_tax_withheld",
+    "social_security_wages",
+    "social_security_tax",
+    "medicare_wages",
+    "medicare_tax",
+    "state",
+    "local_wages",
+    "local_tax",
+    "tax_year"
+  ],
+  "additionalProperties": false
+}

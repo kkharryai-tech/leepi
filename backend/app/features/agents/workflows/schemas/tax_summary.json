@@ -1,0 +1,96 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "TaxSummary",
+  "description": "Comprehensive tax summary extracted from tax-related documents",
+  "type": "object",
+  "properties": {
+    "document_type": {
+      "type": "string",
+      "description": "Type of tax document analyzed (e.g., W-2, 1099, Tax Return, K-1)"
+    },
+    "taxpayer_name": {
+      "type": "string",
+      "description": "Full legal name of the taxpayer"
+    },
+    "tax_year": {
+      "type": "string",
+      "description": "Tax year covered by the document (e.g., 2024)"
+    },
+    "total_income": {
+      "type": "number",
+      "description": "Total gross income from all sources"
+    },
+    "total_deductions": {
+      "type": "number",
+      "description": "Total deductions claimed"
+    },
+    "deductions": {
+      "type": "array",
+      "description": "Itemized list of deductions",
+      "items": {
+        "type": "object",
+        "description": "A single deduction entry",
+        "properties": {
+          "category": {
+            "type": "string",
+            "description": "Deduction category (e.g., mortgage interest, charitable contributions, state taxes)"
+          },
+          "amount": {
+            "type": "number",
+            "description": "Dollar amount of the deduction"
+          },
+          "description": {
+            "type": "string",
+            "description": "Additional details or notes about the deduction"
+          }
+        },
+        "required": ["category", "amount", "description"],
+        "additionalProperties": false
+      }
+    },
+    "income_sources": {
+      "type": "array",
+      "description": "Breakdown of income by source",
+      "items": {
+        "type": "object",
+        "description": "A single income source entry",
+        "properties": {
+          "source": {
+            "type": "string",
+            "description": "Name of the income source (e.g., employer name, bank name, client name)"
+          },
+          "amount": {
+            "type": "number",
+            "description": "Dollar amount of income from this source"
+          },
+          "type": {
+            "type": "string",
+            "description": "Type of income (e.g., wages, interest, dividends, self-employment, rental)"
+          }
+        },
+        "required": ["source", "amount", "type"],
+        "additionalProperties": false
+      }
+    },
+    "estimated_tax_liability": {
+      "type": "number",
+      "description": "Estimated total tax liability based on income and deductions"
+    },
+    "filing_status": {
+      "type": "string",
+      "description": "Tax filing status (e.g., Single, Married Filing Jointly, Head of Household)"
+    }
+  },
+  "required": [
+    "document_type",
+    "taxpayer_name",
+    "tax_year",
+    "total_income",
+    "total_deductions",
+    "deductions",
+    "income_sources",
+    "estimated_tax_liability",
+    "filing_status"
+  ],
+  "additionalProperties": false
+}

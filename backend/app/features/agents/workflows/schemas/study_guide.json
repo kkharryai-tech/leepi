@@ -1,0 +1,62 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "StudyGuide",
+  "description": "Structured study guide extracted from course materials or textbook content",
+  "type": "object",
+  "properties": {
+    "topics": {
+      "type": "array",
+      "description": "List of topics covered in the study guide",
+      "items": {
+        "type": "object",
+        "description": "A single topic with its key learning materials",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "Title or heading of the topic"
+          },
+          "key_concepts": {
+            "type": "array",
+            "description": "Core concepts the student should understand for this topic",
+            "items": {
+              "type": "string",
+              "description": "A key concept or principle"
+            }
+          },
+          "definitions": {
+            "type": "array",
+            "description": "Important terms and their definitions for this topic",
+            "items": {
+              "type": "string",
+              "description": "A definition in 'term: definition' format"
+            }
+          },
+          "examples": {
+            "type": "array",
+            "description": "Illustrative examples that demonstrate the concepts",
+            "items": {
+              "type": "string",
+              "description": "An example or worked problem"
+            }
+          }
+        },
+        "required": ["title", "key_concepts", "definitions", "examples"],
+        "additionalProperties": false
+      }
+    },
+    "subject": {
+      "type": "string",
+      "description": "Academic subject or course name (e.g., 'Biology 101', 'US History')"
+    },
+    "difficulty_level": {
+      "type": "string",
+      "description": "Difficulty level of the material (e.g., 'introductory', 'intermediate', 'advanced')"
+    }
+  },
+  "required": [
+    "topics",
+    "subject",
+    "difficulty_level"
+  ],
+  "additionalProperties": false
+}

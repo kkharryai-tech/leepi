@@ -1,0 +1,85 @@
+Generate a **Closing Summary Report** in markdown format based on the following extracted closing fields and closing requirements check.
+
+## Closing Details
+
+- **Closing Date**: {{ extract_closing_fields.closing_date | default('N/A') }}
+- **Property**: {{ extract_closing_fields.property | default('N/A') }}
+- **Purchase Price**: ${{ extract_closing_fields.purchase_price | default('N/A') }}
+- **Loan Amount**: ${{ extract_closing_fields.loan_amount | default('N/A') }}
+
+### Buyer
+- **Name**: {{ extract_closing_fields.buyer.name | default('N/A') }}
+- **Address**: {{ extract_closing_fields.buyer.address | default('N/A') }}
+
+### Seller
+- **Name**: {{ extract_closing_fields.seller.name | default('N/A') }}
+- **Address**: {{ extract_closing_fields.seller.address | default('N/A') }}
+
+## Closing Costs
+{% for cost in (extract_closing_fields.closing_costs or []) %}
+- **{{ cost.description | default('Unknown item') }}**: ${{ cost.amount | default('N/A') }}
+{% endfor %}
+{% if not (extract_closing_fields.closing_costs or []) %}
+No closing costs were itemized.
+{% endif %}
+
+## Prorations
+{% for proration in (extract_closing_fields.prorations or []) %}
+- **{{ proration.description | default('Unknown item') }}**: ${{ proration.amount | default('N/A') }}
+{% endfor %}
+{% if not (extract_closing_fields.prorations or []) %}
+No prorations were identified.
+{% endif %}
+
+## Required Documents
+{% for doc in (extract_closing_fields.documents_required or []) %}
+- {{ doc }}
+{% endfor %}
+{% if not (extract_closing_fields.documents_required or []) %}
+No required documents were listed.
+{% endif %}
+
+## Closing Requirements Check
+{% if check_closing %}
+- **Pass Rate**: {{ check_closing.pass_rate | default('N/A') }}
+- **Total Requirements**: {{ check_closing.total_items | default('N/A') }}
+- **Met**: {{ check_closing.passed | default('N/A') }}
+- **Not Met**: {{ check_closing.failed | default('N/A') }}
+
+### Requirements Not Yet Met
+{% for item in (check_closing.failed_items or []) %}
+- [PENDING] {{ item.requirement | default('Unknown requirement') }} (Category: {{ item.category | default('N/A') }})
+{% endfor %}
+
+### Requirements Met
+{% for item in (check_closing.passed_items or []) %}
+- [COMPLETE] {{ item.requirement | default('Unknown requirement') }} (Category: {{ item.category | default('N/A') }})
+{% endfor %}
+{% else %}
+No closing requirements check results available.
+{% endif %}
+
+## Instructions
+
+Using the data above, generate a closing summary report with the following sections:
+
+1. **Transaction Overview** -- Summarize the transaction including parties, property, purchase price, and loan amount. Calculate the down payment amount (purchase price minus loan amount) and down payment percentage.
+
+2. **Closing Cost Breakdown** -- Present all closing costs in a markdown table with columns: Item, Amount, Paid By (Buyer/Seller/Split). Calculate the total closing costs. Note the closing costs as a percentage of the purchase price.
+
+3. **Prorations Summary** -- Present all prorations in a markdown table with columns: Item, Amount, Credit To. Explain the proration methodology (typically per diem from closing date). Calculate net proration credits for buyer and seller.
+
+4. **Financial Summary** -- Create a comprehensive financial summary showing:
+   - Buyer's total cash required at closing (down payment + buyer's closing costs - buyer's proration credits)
+   - Seller's net proceeds (purchase price - loan payoff - seller's closing costs - seller's proration debits)
+   - Present as a clear, itemized calculation
+
+5. **Document Readiness** -- List all required documents with their current status. Flag any documents that are missing or pending. Provide a document checklist in table format with columns: Document, Status (Ready/Pending/Missing), Responsible Party.
+
+6. **Requirements Status** -- Summarize the closing requirements check. For each unmet requirement, explain what needs to happen and who is responsible. Provide a timeline for completion if the closing date is known.
+
+7. **Pre-Closing Action Items** -- List all outstanding items that must be completed before the closing can proceed, organized by responsible party (Buyer, Seller, Lender, Title Company, Attorney).
+
+8. **Closing Day Checklist** -- Provide a final checklist of what each party should bring to closing (IDs, certified funds, etc.) and what to expect during the closing meeting.
+
+Format the output as clean markdown with headers, bullet points, and tables. Use clear, practical language that helps all parties prepare for a smooth closing.

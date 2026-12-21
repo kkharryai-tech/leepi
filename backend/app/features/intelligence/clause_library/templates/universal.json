@@ -1,0 +1,52 @@
+{
+    "templates": [
+        {
+            "name": "Force Majeure",
+            "category": "force_majeure",
+            "standard_text": "Neither party shall be liable for delays or failures in performance resulting from causes beyond reasonable control, including acts of God, war, or government action.",
+            "risk_level_if_deviated": "medium",
+            "guidance": "Standard force majeure should exclude foreseeable business risks.",
+            "is_required": false
+        },
+        {
+            "name": "Indemnification",
+            "category": "indemnification",
+            "standard_text": "Each party shall indemnify and hold harmless the other from any third-party claims arising from breach of this Agreement or negligent acts.",
+            "risk_level_if_deviated": "high",
+            "guidance": "Mutual indemnification is balanced. Review carve-outs for IP infringement.",
+            "is_required": true
+        },
+        {
+            "name": "Governing Law",
+            "category": "governing_law",
+            "standard_text": "This Agreement shall be governed by and construed in accordance with the laws of the specified jurisdiction, without regard to conflicts of law principles.",
+            "risk_level_if_deviated": "low",
+            "guidance": "Choose familiar jurisdiction. Consider dispute venue preferences.",
+            "is_required": true
+        },
+        {
+            "name": "Assignment Restrictions",
+            "category": "other",
+            "standard_text": "Neither party may assign this Agreement without prior written consent, except in connection with merger, acquisition, or sale of substantially all assets.",
+            "risk_level_if_deviated": "low",
+            "guidance": "Standard assignment clause. Ensure M&A carve-out is present.",
+            "is_required": false
+        },
+        {
+            "name": "Entire Agreement",
+            "category": "other",
+            "standard_text": "This Agreement constitutes the entire understanding between the parties and supersedes all prior negotiations, representations, and agreements.",
+            "risk_level_if_deviated": "low",
+            "guidance": "Standard merger clause. Ensures no side agreements affect interpretation.",
+            "is_required": true
+        },
+        {
+            "name": "Amendment Requirements",
+            "category": "other",
+            "standard_text": "This Agreement may only be amended by a written instrument signed by authorized representatives of both parties.",
+            "risk_level_if_deviated": "low",
+            "guidance": "Prevents oral modifications. Standard protective clause.",
+            "is_required": true
+        }
+    ]
+}

@@ -1,0 +1,68 @@
+{
+  "name": "closing_checklist",
+  "vertical": "real_estate",
+  "description": "Validate closing documents are complete and generate closing summary",
+  "steps": [
+    {
+      "agent": "classifier",
+      "name": "classify_closing_docs",
+      "config": {
+        "detect": "document_type"
+      },
+      "transitions": [
+        {
+          "default": "extract_closing_fields"
+        }
+      ]
+    },
+    {
+      "agent": "extractor",
+      "name": "extract_closing_fields",
+      "config": {
+        "schema": "closing_fields"
+      },
+      "transitions": [
+        {
+          "default": "check_closing_requirements"
+        }
+      ]
+    },
+    {
+      "agent": "checklist",
+      "name": "check_closing_requirements",
+      "config": {
+        "checklist": "closing_requirements"
+      },
+      "transitions": [
+        {
+          "default": "generate_closing_summary"
+        }
+      ]
+    },
+    {
+      "agent": "generator",
+      "name": "generate_closing_summary",
+      "config": {
+        "template": "closing_summary",
+        "format": "structured_json",
+        "section_blueprint": [
+          {"type": "header", "source": "llm", "title": "Closing Summary"},
+          {"type": "key_value", "source": "extract_closing_fields.buyer", "title": "Buyer", "flatten": true},
+          {"type": "key_value", "source": "extract_closing_fields.seller", "title": "Seller", "flatten": true},
+          {"type": "key_value", "source": "extract_closing_fields", "title": "Transaction Details", "fields": ["property", "closing_date", "purchase_price", "loan_amount"]},
+          {"type": "table", "source": "extract_closing_fields.closing_costs", "title": "Closing Costs"},
+          {"type": "table", "source": "extract_closing_fields.prorations", "title": "Prorations"},
+          {"type": "metric", "source": "extract_closing_fields.purchase_price", "title": "Purchase Price", "label": "Price"},
+          {"type": "metric", "source": "extract_closing_fields.loan_amount", "title": "Loan Amount", "label": "Loan"},
+          {"type": "checklist", "source": "extract_closing_fields.documents_required", "title": "Required Documents"},
+          {"type": "alert", "source": "llm", "title": "Closing Notes"},
+          {"type": "list", "source": "llm", "title": "Required Items"},
+          {"type": "text", "source": "llm", "title": "Summary"},
+          {"type": "timeline", "source": "llm", "title": "Important Dates"}
+        ]
+      }
+    }
+  ],
+  "reference_packs": [],
+  "output_schema": "closing_fields"
+}

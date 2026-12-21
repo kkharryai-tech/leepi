@@ -1,0 +1,129 @@
+# Leepi.ai - Local Docker with Production Environment
+# Docker Compose that mirrors Railway production EXACTLY
+#
+# This connects to the SAME production services (database, redis, S3, Qdrant)
+# Only the backend runs locally for testing.
+#
+# Usage:
+#   docker compose -f docker-compose.prod.yml up --build
+#
+# Then run E2E tests:
+#   pytest backend/tests/e2e --target=local-docker --deep
+
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: leepi-backend-local
+    environment:
+      # === DATABASE (Railway PostgreSQL - PRODUCTION) ===
+      DATABASE_URL: ${DATABASE_URL}
+      DATABASE_POOL_SIZE: ${DATABASE_POOL_SIZE:-20}
+      DATABASE_MAX_OVERFLOW: ${DATABASE_MAX_OVERFLOW:-30}
+
+      # === VECTOR DB (QDrant Cloud - PRODUCTION) ===
+      QDRANT_URL: ${QDRANT_URL}
+      QDRANT_API_KEY: ${QDRANT_API_KEY}
+      QDRANT_COLLECTION: ${QDRANT_COLLECTION:-documents}
+
+      # === REDIS (Upstash - PRODUCTION) ===
+      REDIS_URL: ${REDIS_URL}
+
+      # === S3/R2 (Cloudflare R2 - PRODUCTION) ===
+      S3_ENDPOINT_URL: ${S3_ENDPOINT_URL}
+      S3_ACCESS_KEY: ${S3_ACCESS_KEY}
+      S3_SECRET_KEY: ${S3_SECRET_KEY}
+      S3_BUCKET: ${S3_BUCKET:-leepi-uploads}
+      S3_REGION: ${S3_REGION:-auto}
+      STORAGE_BACKEND: ${STORAGE_BACKEND:-s3}
+
+      # === LLM API KEYS (PRODUCTION) ===
+      OPENAI_API_KEY: ${OPENAI_API_KEY}
+      GROQ_API_KEY: ${GROQ_API_KEY}
+      GROQ_MODEL: ${GROQ_MODEL:-llama-3.3-70b-versatile}
+      COHERE_API_KEY: ${COHERE_API_KEY}
+      COHERE_RERANK_MODEL: ${COHERE_RERANK_MODEL:-rerank-english-v3.0}
+      LLAMA_CLOUD_API_KEY: ${LLAMA_CLOUD_API_KEY}
+
+      # === EMBEDDING (PRODUCTION) ===
+      OPENAI_EMBEDDING_MODEL: ${OPENAI_EMBEDDING_MODEL:-text-embedding-3-small}
+
+      # === SECURITY (PRODUCTION) ===
+      SECRET_KEY: ${SECRET_KEY}
+
+      # === OBSERVABILITY (PRODUCTION) ===
+      LANGFUSE_ENABLED: ${LANGFUSE_ENABLED:-true}
+      LANGFUSE_HOST: ${LANGFUSE_HOST}
+      LANGFUSE_PUBLIC_KEY: ${LANGFUSE_PUBLIC_KEY}
+      LANGFUSE_SECRET_KEY: ${LANGFUSE_SECRET_KEY}
+
+      # === NER/EXTRACTION (PRODUCTION) ===
+      ENABLE_DATA_DETECTION: ${ENABLE_DATA_DETECTION:-true}
+      ENABLE_KEYWORD_EXTRACTION: ${ENABLE_KEYWORD_EXTRACTION:-true}
+      ENABLE_SPACY_NER: ${ENABLE_SPACY_NER:-true}
+      ENABLE_GLINER_EXTRACTION: ${ENABLE_GLINER_EXTRACTION:-false}
+      NER_MODELS: ${NER_MODELS:-en_core_web_sm,en_leepi_medical_md,en_leepi_financial_md,en_leepi_legal_md,en_leepi_scitech_md,en_leepi_culture_md}
+      # When false (default), only base NER model warms at startup — domain
+      # models lazy-load on first enrichment. Saves ~150MB idle RAM.
+      # Set to "true" if you have 8GB+ and want zero cold-start latency.
+      WARMUP_ALL_NER_MODELS: ${WARMUP_ALL_NER_MODELS:-false}
+
+      # === RERANKING (PRODUCTION) ===
+      RERANKER_TYPE: ${RERANKER_TYPE:-remote}
+      
+      # === RAG AUTO-OPTIMIZATION ===
+      RAG_AUTO_OPTIMIZE_ENABLED: "true"
+
+      # === SETFIT CLASSIFICATION ===
+      ENABLE_SETFIT_CLASSIFICATION: "true"
+      ENABLE_AUTO_CLASSIFICATION: "true"
+
+      # === RAG SPELL CORRECTOR — MEDICAL TERMS ===
+      RAG_SPELL_CORRECTOR_MEDICAL_TERMS: "true"
+
+      # === LANGGRAPH ENGINE ===
+      USE_LANGGRAPH_ENGINE: "true"
+
+      # === KNOWLEDGE GRAPH ===
+      ENABLE_KNOWLEDGE_GRAPH: "true"
+      ENABLE_GRAPH_RAG: "true"
+
+      # === MULTIMODAL (VISION / AUDIO / VIDEO) ===
+      ENABLE_VISION_CAPTIONING: "true"
+      ENABLE_AUDIO_TRANSCRIPTION: "true"
+      ENABLE_VIDEO_PROCESSING: "true"
+
+      # === CONNECTORS (Self-Hosted Nango) ===
+      ENABLE_CONNECTORS: ${ENABLE_CONNECTORS:-false}
+      NANGO_SECRET_KEY: ${NANGO_SECRET_KEY:-}
+      NANGO_BASE_URL: ${NANGO_BASE_URL:-http://nango-server:3003}
+      ENABLE_GOOGLE_DRIVE_CONNECTOR: ${ENABLE_GOOGLE_DRIVE_CONNECTOR:-false}
+      ENABLE_NOTION_CONNECTOR: ${ENABLE_NOTION_CONNECTOR:-false}
+      ENABLE_SLACK_CONNECTOR: ${ENABLE_SLACK_CONNECTOR:-false}
+
+      # === LOCAL DOCKER SPECIFIC ===
+      ENVIRONMENT: development # Allowed values: development, staging, production
+      DEBUG: "true"
+      PORT: 8000
+
+    ports:
+      - "8001:8000" # Expose on 8001 to avoid conflicts with local dev
+    healthcheck:
+      test: [ "CMD", "curl", "-f", "http://localhost:8000/health" ]
+      interval: 10s
+      timeout: 10s
+      retries: 10
+      start_period: 30s
+
+# === HOW TO USE ===
+# 1. Export Railway env vars to a .env file:
+#    railway variables --format shell > .env
+#
+# 2. Start the local Docker container:
+#    docker compose -f docker-compose.prod.yml up --build
+#
+# 3. Run E2E tests against it:
+#    BASE_URL=http://localhost:8001 pytest backend/tests/e2e -v --deep

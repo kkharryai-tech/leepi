@@ -1,0 +1,54 @@
+{"label": "insurance_term", "pattern": "premium"}
+{"label": "insurance_term", "pattern": "deductible"}
+{"label": "insurance_term", "pattern": "copay"}
+{"label": "insurance_term", "pattern": "copayment"}
+{"label": "insurance_term", "pattern": "coinsurance"}
+{"label": "insurance_term", "pattern": "underwriting"}
+{"label": "insurance_term", "pattern": "actuary"}
+{"label": "insurance_term", "pattern": "actuarial"}
+{"label": "insurance_term", "pattern": "claims reserve"}
+{"label": "insurance_term", "pattern": "loss reserve"}
+{"label": "insurance_term", "pattern": "loss ratio"}
+{"label": "insurance_term", "pattern": "combined ratio"}
+{"label": "insurance_term", "pattern": "expense ratio"}
+{"label": "insurance_term", "pattern": "reinsurance"}
+{"label": "insurance_term", "pattern": "retrocession"}
+{"label": "insurance_term", "pattern": "ceding company"}
+{"label": "insurance_term", "pattern": "catastrophe bond"}
+{"label": "insurance_term", "pattern": "cat bond"}
+{"label": "insurance_term", "pattern": "policyholder"}
+{"label": "insurance_term", "pattern": "beneficiary"}
+{"label": "insurance_term", "pattern": "insured"}
+{"label": "insurance_term", "pattern": "indemnity"}
+{"label": "insurance_term", "pattern": "subrogation"}
+{"label": "insurance_term", "pattern": "salvage"}
+{"label": "insurance_term", "pattern": "surplus lines"}
+{"label": "insurance_term", "pattern": "admitted carrier"}
+{"label": "insurance_term", "pattern": "non-admitted carrier"}
+{"label": "insurance_term", "pattern": "captive insurance"}
+{"label": "insurance_term", "pattern": "self-insurance"}
+{"label": "insurance_term", "pattern": "risk retention group"}
+{"label": "insurance_term", "pattern": "aggregate limit"}
+{"label": "insurance_term", "pattern": "per occurrence limit"}
+{"label": "insurance_term", "pattern": "umbrella policy"}
+{"label": "insurance_term", "pattern": "excess policy"}
+{"label": "insurance_term", "pattern": "first-party coverage"}
+{"label": "insurance_term", "pattern": "third-party liability"}
+{"label": "insurance_term", "pattern": "professional liability"}
+{"label": "insurance_term", "pattern": "errors and omissions"}
+{"label": "insurance_term", "pattern": "E&O"}
+{"label": "insurance_term", "pattern": "directors and officers"}
+{"label": "insurance_term", "pattern": "D&O"}
+{"label": "insurance_term", "pattern": "fiduciary liability"}
+{"label": "insurance_term", "pattern": "general liability"}
+{"label": "insurance_term", "pattern": "product liability"}
+{"label": "insurance_term", "pattern": "workers compensation"}
+{"label": "insurance_term", "pattern": "property insurance"}
+{"label": "insurance_term", "pattern": "casualty insurance"}
+{"label": "insurance_term", "pattern": "life insurance"}
+{"label": "insurance_term", "pattern": "term life"}
+{"label": "insurance_term", "pattern": "whole life"}
+{"label": "insurance_term", "pattern": "universal life"}
+{"label": "insurance_term", "pattern": "annuitization"}
+{"label": "insurance_term", "pattern": "surrender value"}
+{"label": "insurance_term", "pattern": "cash value"}

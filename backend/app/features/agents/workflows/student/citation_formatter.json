@@ -1,0 +1,29 @@
+{
+  "name": "citation_formatter",
+  "vertical": "student",
+  "description": "Extract bibliographic data from sources and format citations",
+  "steps": [
+    {
+      "agent": "extractor",
+      "name": "extract_bibliography",
+      "config": {
+        "schema": "bibliography_fields"
+      },
+      "transitions": [
+        {
+          "default": "generate_citations"
+        }
+      ]
+    },
+    {
+      "agent": "generator",
+      "name": "generate_citations",
+      "config": {
+        "template": "citation_list",
+        "format": "structured_json"
+      }
+    }
+  ],
+  "reference_packs": [],
+  "output_schema": "citation_list"
+}

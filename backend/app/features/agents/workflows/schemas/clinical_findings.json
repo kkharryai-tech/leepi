@@ -1,0 +1,97 @@
+{
+  "type": "object",
+  "description": "Comprehensive clinical findings including chief complaint, diagnoses, procedures, vital signs, assessment, and treatment plan.",
+  "properties": {
+    "chief_complaint": {
+      "type": "string",
+      "description": "The primary reason the patient is seeking medical care, in the patient's own words or as documented (e.g., 'chest pain for 3 days', 'follow-up for diabetes management')."
+    },
+    "diagnoses": {
+      "type": "array",
+      "description": "List of diagnoses associated with this clinical encounter, including ICD codes where available.",
+      "items": {
+        "type": "object",
+        "description": "A single diagnosis entry with its classification code and type.",
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "ICD-10 or other diagnostic code (e.g., 'I21.0', 'E11.65', 'J18.9')."
+          },
+          "description": {
+            "type": "string",
+            "description": "Human-readable description of the diagnosis (e.g., 'Acute ST-elevation myocardial infarction of anterior wall', 'Type 2 diabetes with hyperglycemia')."
+          },
+          "type": {
+            "type": "string",
+            "description": "Classification of the diagnosis relative to this encounter.",
+            "enum": ["primary", "secondary"]
+          }
+        },
+        "required": ["code", "description", "type"],
+        "additionalProperties": false
+      }
+    },
+    "procedures": {
+      "type": "array",
+      "description": "List of procedures performed or ordered during this clinical encounter.",
+      "items": {
+        "type": "object",
+        "description": "A single procedure entry with its code, description, and date performed.",
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "CPT, HCPCS, or ICD-10-PCS procedure code (e.g., '99213', '93000', '0DBN8ZZ')."
+          },
+          "description": {
+            "type": "string",
+            "description": "Human-readable description of the procedure (e.g., 'Chest X-ray, 2 views', 'Percutaneous coronary intervention')."
+          },
+          "date": {
+            "type": "string",
+            "description": "Date the procedure was performed (e.g., '2024-03-15', 'March 15, 2024')."
+          }
+        },
+        "required": ["code", "description", "date"],
+        "additionalProperties": false
+      }
+    },
+    "vitals": {
+      "type": "object",
+      "description": "Vital signs recorded during the clinical encounter.",
+      "properties": {
+        "blood_pressure": {
+          "type": "string",
+          "description": "Systolic/diastolic blood pressure reading (e.g., '120/80 mmHg', '145/92')."
+        },
+        "heart_rate": {
+          "type": "string",
+          "description": "Heart rate in beats per minute (e.g., '72 bpm', '88')."
+        },
+        "temperature": {
+          "type": "string",
+          "description": "Body temperature with unit (e.g., '98.6°F', '37.0°C')."
+        },
+        "respiratory_rate": {
+          "type": "string",
+          "description": "Respiratory rate in breaths per minute (e.g., '16 breaths/min', '18')."
+        },
+        "oxygen_saturation": {
+          "type": "string",
+          "description": "Peripheral oxygen saturation (SpO2) percentage (e.g., '98% on room air', '92% on 2L NC')."
+        }
+      },
+      "required": ["blood_pressure", "heart_rate", "temperature", "respiratory_rate", "oxygen_saturation"],
+      "additionalProperties": false
+    },
+    "assessment": {
+      "type": "string",
+      "description": "Clinical assessment summarizing the provider's interpretation of the patient's condition, test results, and overall clinical picture."
+    },
+    "plan": {
+      "type": "string",
+      "description": "Treatment plan including medications ordered, follow-up instructions, referrals, lifestyle modifications, and next steps."
+    }
+  },
+  "required": ["chief_complaint", "diagnoses", "procedures", "vitals", "assessment", "plan"],
+  "additionalProperties": false
+}

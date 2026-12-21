@@ -1,0 +1,83 @@
+{
+  "name": "study_guide",
+  "vertical": "student",
+  "description": "Extract key topics and generate a structured study guide from course material",
+  "rag_config": {
+    "enabled": true,
+    "top_k": 15,
+    "rerank": true,
+    "min_score": 0.3,
+    "context_max_tokens": 6000
+  },
+  "steps": [
+    {
+      "agent": "classifier",
+      "name": "classify_material",
+      "config": {
+        "detect": "document_type"
+      },
+      "transitions": [
+        {
+          "default": "retrieve_context"
+        }
+      ]
+    },
+    {
+      "agent": "retriever",
+      "name": "retrieve_context",
+      "config": {
+        "queries": [
+          "key concepts definitions terms",
+          "important topics themes sections"
+        ],
+        "top_k": 15,
+        "scope": "document_ids"
+      },
+      "transitions": [
+        {
+          "default": "extract_topics"
+        }
+      ]
+    },
+    {
+      "agent": "extractor",
+      "name": "extract_topics",
+      "config": {
+        "schema": "study_topics",
+        "use_rag_context": true
+      },
+      "transitions": [
+        {
+          "default": "match_textbook_references"
+        }
+      ]
+    },
+    {
+      "agent": "cross_referencer",
+      "name": "match_textbook_references",
+      "config": {
+        "pack_name": "openstax",
+        "entity_key": "extracted_entities.topics",
+        "entity_field": "description"
+      },
+      "transitions": [
+        {
+          "default": "generate_guide"
+        }
+      ]
+    },
+    {
+      "agent": "generator",
+      "name": "generate_guide",
+      "config": {
+        "template": "study_guide",
+        "format": "structured_json",
+        "use_rag_context": true
+      }
+    }
+  ],
+  "reference_packs": [
+    "openstax"
+  ],
+  "output_schema": "study_topics"
+}

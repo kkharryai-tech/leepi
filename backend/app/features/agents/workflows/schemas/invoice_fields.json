@@ -1,0 +1,123 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "InvoiceFields",
+  "description": "Extracted fields from a business invoice",
+  "type": "object",
+  "properties": {
+    "invoice_number": {
+      "type": "string",
+      "description": "Unique invoice identifier or reference number"
+    },
+    "date": {
+      "type": "string",
+      "description": "Invoice issue date in ISO 8601 format (YYYY-MM-DD)"
+    },
+    "due_date": {
+      "type": "string",
+      "description": "Payment due date in ISO 8601 format (YYYY-MM-DD)"
+    },
+    "vendor": {
+      "type": "object",
+      "description": "Information about the vendor or seller issuing the invoice",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Name of the vendor or company issuing the invoice"
+        },
+        "address": {
+          "type": "string",
+          "description": "Full mailing address of the vendor"
+        },
+        "tax_id": {
+          "type": "string",
+          "description": "Tax identification number of the vendor (EIN, VAT number, etc.)"
+        }
+      },
+      "required": ["name", "address", "tax_id"],
+      "additionalProperties": false
+    },
+    "bill_to": {
+      "type": "object",
+      "description": "Information about the recipient or buyer being billed",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Name of the person or company being billed"
+        },
+        "address": {
+          "type": "string",
+          "description": "Full mailing address of the recipient"
+        }
+      },
+      "required": ["name", "address"],
+      "additionalProperties": false
+    },
+    "line_items": {
+      "type": "array",
+      "description": "List of goods or services billed on the invoice",
+      "items": {
+        "type": "object",
+        "description": "A single line item on the invoice",
+        "properties": {
+          "description": {
+            "type": "string",
+            "description": "Description of the good or service"
+          },
+          "quantity": {
+            "type": "number",
+            "description": "Quantity of the item or hours of service"
+          },
+          "unit_price": {
+            "type": "number",
+            "description": "Price per unit or hourly rate"
+          },
+          "total": {
+            "type": "number",
+            "description": "Total price for this line item (quantity x unit_price)"
+          }
+        },
+        "required": ["description", "quantity", "unit_price", "total"],
+        "additionalProperties": false
+      }
+    },
+    "subtotal": {
+      "type": "number",
+      "description": "Sum of all line item totals before tax"
+    },
+    "tax_rate": {
+      "type": "number",
+      "description": "Tax rate applied as a percentage (e.g., 8.5 for 8.5%)"
+    },
+    "tax_amount": {
+      "type": "number",
+      "description": "Total tax amount charged"
+    },
+    "total_due": {
+      "type": "number",
+      "description": "Total amount due including tax"
+    },
+    "payment_terms": {
+      "type": "string",
+      "description": "Payment terms (e.g., Net 30, Due on Receipt, Net 60)"
+    },
+    "currency": {
+      "type": "string",
+      "description": "Currency code (e.g., USD, EUR, GBP)"
+    }
+  },
+  "required": [
+    "invoice_number",
+    "date",
+    "due_date",
+    "vendor",
+    "bill_to",
+    "line_items",
+    "subtotal",
+    "tax_rate",
+    "tax_amount",
+    "total_due",
+    "payment_terms",
+    "currency"
+  ],
+  "additionalProperties": false
+}

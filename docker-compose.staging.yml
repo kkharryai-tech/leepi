@@ -1,0 +1,25 @@
+# Staging override: pull pre-built GHCR images instead of building locally.
+#
+# Usage:
+#   export IMAGE_TAG=<git-sha>
+#   docker compose -f docker-compose.yml -f docker-compose.staging.yml pull
+#   docker compose -f docker-compose.yml -f docker-compose.staging.yml up -d
+#
+# The IMAGE_TAG should be a git SHA from a successful build-and-push workflow.
+# Infrastructure services (postgres, qdrant, redis, minio, neo4j) stay local.
+# Only the 3 application services pull from GHCR.
+#
+# IMPORTANT: Run `pull` first, then `up -d` (without --build).
+
+services:
+  backend:
+    image: ghcr.io/${GHCR_OWNER:-kkharryai-tech}/leepi-api:${IMAGE_TAG:-latest}
+
+  celery-worker:
+    image: ghcr.io/${GHCR_OWNER:-kkharryai-tech}/leepi-worker:${IMAGE_TAG:-latest}
+
+  reranker-worker:
+    image: ghcr.io/${GHCR_OWNER:-kkharryai-tech}/leepi-reranker:${IMAGE_TAG:-latest}
+
+  agent-service:
+    image: ghcr.io/${GHCR_OWNER:-kkharryai-tech}/leepi-agent:${IMAGE_TAG:-latest}

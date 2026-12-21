@@ -1,0 +1,71 @@
+{
+  "name": "property_appraisal",
+  "vertical": "real_estate",
+  "description": "Extract property details from appraisal documents and generate summary report",
+  "steps": [
+    {
+      "agent": "extractor",
+      "name": "extract_property_details",
+      "config": {
+        "schema": "property_appraisal_fields"
+      },
+      "transitions": [
+        {
+          "default": "match_cfr_regulations"
+        }
+      ]
+    },
+    {
+      "agent": "cross_referencer",
+      "name": "match_cfr_regulations",
+      "config": {
+        "pack_name": "cfr_real_estate",
+        "entity_key": "extracted_entities.property_features",
+        "entity_field": "description"
+      },
+      "transitions": [
+        {
+          "default": "check_appraisal_completeness"
+        }
+      ]
+    },
+    {
+      "agent": "checklist",
+      "name": "check_appraisal_completeness",
+      "config": {
+        "checklist": "appraisal_completeness"
+      },
+      "transitions": [
+        {
+          "default": "generate_appraisal_report"
+        }
+      ]
+    },
+    {
+      "agent": "generator",
+      "name": "generate_appraisal_report",
+      "config": {
+        "template": "appraisal_summary",
+        "format": "structured_json",
+        "section_blueprint": [
+          {"type": "header", "source": "llm", "title": "Property Appraisal Report"},
+          {"type": "key_value", "source": "extract_property_details", "title": "Property Details", "fields": ["property_address", "condition_rating", "square_footage", "lot_size", "year_built"]},
+          {"type": "metric", "source": "extract_property_details.appraised_value", "title": "Appraised Value", "label": "Value"},
+          {"type": "metric", "source": "extract_property_details.land_value", "title": "Land Value", "label": "Land"},
+          {"type": "metric", "source": "extract_property_details.improvement_value", "title": "Improvement Value", "label": "Improvements"},
+          {"type": "table", "source": "extract_property_details.comparable_sales", "title": "Comparable Sales"},
+          {"type": "chart_bar", "source": "extract_property_details.comparable_sales", "title": "Comparable Prices"},
+          {"type": "text", "source": "llm", "title": "Appraisal Analysis"},
+          {"type": "alert", "source": "llm", "title": "Appraisal Notes"},
+          {"type": "chart_pie", "source": "llm", "title": "Value Breakdown"},
+          {"type": "checklist", "source": "llm", "title": "Inspection Items"},
+          {"type": "list", "source": "llm", "title": "Comparable Properties"}
+        ]
+      }
+    }
+  ],
+  "reference_packs": [
+    "cfr_real_estate"
+  ],
+  "output_schema": "property_appraisal"
+}

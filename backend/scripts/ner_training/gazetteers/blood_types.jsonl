@@ -1,0 +1,20 @@
+{"label": "blood_type", "pattern": "A+"}
+{"label": "blood_type", "pattern": "A-"}
+{"label": "blood_type", "pattern": "B+"}
+{"label": "blood_type", "pattern": "B-"}
+{"label": "blood_type", "pattern": "AB+"}
+{"label": "blood_type", "pattern": "AB-"}
+{"label": "blood_type", "pattern": "O+"}
+{"label": "blood_type", "pattern": "O-"}
+{"label": "blood_type", "pattern": "A positive"}
+{"label": "blood_type", "pattern": "A negative"}
+{"label": "blood_type", "pattern": "B positive"}
+{"label": "blood_type", "pattern": "B negative"}
+{"label": "blood_type", "pattern": "AB positive"}
+{"label": "blood_type", "pattern": "AB negative"}
+{"label": "blood_type", "pattern": "O positive"}
+{"label": "blood_type", "pattern": "O negative"}
+{"label": "blood_type", "pattern": "type A"}
+{"label": "blood_type", "pattern": "type B"}
+{"label": "blood_type", "pattern": "type AB"}
+{"label": "blood_type", "pattern": "type O"}

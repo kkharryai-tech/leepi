@@ -1,0 +1,44 @@
+{"label": "financial_instrument", "pattern": "ETF"}
+{"label": "financial_instrument", "pattern": "exchange-traded fund"}
+{"label": "financial_instrument", "pattern": "mutual fund"}
+{"label": "financial_instrument", "pattern": "index fund"}
+{"label": "financial_instrument", "pattern": "money market fund"}
+{"label": "financial_instrument", "pattern": "hedge fund"}
+{"label": "financial_instrument", "pattern": "fund of funds"}
+{"label": "financial_instrument", "pattern": "REIT"}
+{"label": "financial_instrument", "pattern": "real estate investment trust"}
+{"label": "financial_instrument", "pattern": "SPAC"}
+{"label": "financial_instrument", "pattern": "special purpose acquisition company"}
+{"label": "financial_instrument", "pattern": "BDC"}
+{"label": "financial_instrument", "pattern": "business development company"}
+{"label": "financial_instrument", "pattern": "pension fund"}
+{"label": "financial_instrument", "pattern": "defined benefit plan"}
+{"label": "financial_instrument", "pattern": "defined contribution plan"}
+{"label": "financial_instrument", "pattern": "401(k)"}
+{"label": "financial_instrument", "pattern": "403(b)"}
+{"label": "financial_instrument", "pattern": "IRA"}
+{"label": "financial_instrument", "pattern": "Roth IRA"}
+{"label": "financial_instrument", "pattern": "SEP IRA"}
+{"label": "financial_instrument", "pattern": "sovereign wealth fund"}
+{"label": "financial_instrument", "pattern": "endowment fund"}
+{"label": "financial_instrument", "pattern": "private equity fund"}
+{"label": "financial_instrument", "pattern": "venture capital fund"}
+{"label": "financial_instrument", "pattern": "growth equity fund"}
+{"label": "financial_instrument", "pattern": "buyout fund"}
+{"label": "financial_instrument", "pattern": "mezzanine fund"}
+{"label": "financial_instrument", "pattern": "distressed debt fund"}
+{"label": "financial_instrument", "pattern": "credit fund"}
+{"label": "financial_instrument", "pattern": "target date fund"}
+{"label": "financial_instrument", "pattern": "balanced fund"}
+{"label": "financial_instrument", "pattern": "lifecycle fund"}
+{"label": "financial_instrument", "pattern": "open-end fund"}
+{"label": "financial_instrument", "pattern": "closed-end fund"}
+{"label": "financial_instrument", "pattern": "interval fund"}
+{"label": "financial_instrument", "pattern": "tender offer fund"}
+{"label": "financial_instrument", "pattern": "separately managed account"}
+{"label": "financial_instrument", "pattern": "SMA"}
+{"label": "financial_instrument", "pattern": "unified managed account"}
+{"label": "financial_instrument", "pattern": "UMA"}
+{"label": "financial_instrument", "pattern": "collective investment trust"}
+{"label": "financial_instrument", "pattern": "CIT"}
+{"label": "financial_instrument", "pattern": "variable insurance trust"}

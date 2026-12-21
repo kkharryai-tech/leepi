@@ -1,0 +1,48 @@
+{
+  "type": "object",
+  "description": "Extracted patient demographic information including identification, insurance, physician, allergies, and current medications.",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Full legal name of the patient (e.g., 'John Michael Smith', 'Jane Doe')."
+    },
+    "date_of_birth": {
+      "type": "string",
+      "description": "Patient's date of birth (e.g., '1985-07-22', 'July 22, 1985')."
+    },
+    "gender": {
+      "type": "string",
+      "description": "Patient's gender as recorded in the medical record (e.g., 'Male', 'Female', 'Non-binary')."
+    },
+    "mrn": {
+      "type": "string",
+      "description": "Medical Record Number — unique patient identifier within the healthcare system (e.g., 'MRN-00123456')."
+    },
+    "insurance": {
+      "type": "string",
+      "description": "Patient's health insurance provider and plan (e.g., 'Blue Cross Blue Shield PPO', 'Medicare Part A')."
+    },
+    "primary_physician": {
+      "type": "string",
+      "description": "Name of the patient's primary care physician or attending physician (e.g., 'Dr. Sarah Johnson, MD')."
+    },
+    "allergies": {
+      "type": "array",
+      "description": "List of known patient allergies including drug, food, and environmental allergies with reactions if documented.",
+      "items": {
+        "type": "string",
+        "description": "A single allergy entry (e.g., 'Penicillin - anaphylaxis', 'Sulfa drugs - rash', 'NKDA' for no known drug allergies)."
+      }
+    },
+    "current_medications": {
+      "type": "array",
+      "description": "List of medications the patient is currently taking, including dose and frequency where available.",
+      "items": {
+        "type": "string",
+        "description": "A single medication entry (e.g., 'Metformin 500mg PO BID', 'Lisinopril 10mg PO daily')."
+      }
+    }
+  },
+  "required": ["name", "date_of_birth", "gender", "mrn", "insurance", "primary_physician", "allergies", "current_medications"],
+  "additionalProperties": false
+}

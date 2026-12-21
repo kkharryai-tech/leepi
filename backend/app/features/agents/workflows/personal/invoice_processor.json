@@ -1,0 +1,54 @@
+{
+  "name": "invoice_processor",
+  "vertical": "personal",
+  "description": "Extract invoice details and generate payment summary",
+  "steps": [
+    {
+      "agent": "extractor",
+      "name": "extract_invoice_fields",
+      "config": {
+        "schema": "invoice_fields"
+      },
+      "transitions": [
+        {
+          "default": "check_invoice_completeness"
+        }
+      ]
+    },
+    {
+      "agent": "checklist",
+      "name": "check_invoice_completeness",
+      "config": {
+        "checklist": "invoice_requirements"
+      },
+      "transitions": [
+        {
+          "default": "generate_payment_summary"
+        }
+      ]
+    },
+    {
+      "agent": "generator",
+      "name": "generate_payment_summary",
+      "config": {
+        "template": "payment_summary",
+        "format": "structured_json",
+        "section_blueprint": [
+          {"type": "header", "source": "llm", "title": "Invoice Summary"},
+          {"type": "key_value", "source": "extract_invoice_fields.vendor", "title": "Vendor Details", "flatten": true},
+          {"type": "key_value", "source": "extract_invoice_fields.bill_to", "title": "Bill To", "flatten": true},
+          {"type": "key_value", "source": "extract_invoice_fields", "title": "Invoice Details", "fields": ["invoice_number", "date", "due_date", "payment_terms", "currency"]},
+          {"type": "table", "source": "extract_invoice_fields.line_items", "title": "Line Items"},
+          {"type": "metric", "source": "extract_invoice_fields.total_due", "title": "Total Due", "label": "Amount Due"},
+          {"type": "metric", "source": "extract_invoice_fields.tax_amount", "title": "Tax", "label": "Tax Amount"},
+          {"type": "alert", "source": "llm", "title": "Payment Notes"},
+          {"type": "checklist", "source": "llm", "title": "Verification Checklist"},
+          {"type": "list", "source": "llm", "title": "Payment Instructions"},
+          {"type": "chart_bar", "source": "llm", "title": "Cost Breakdown"}
+        ]
+      }
+    }
+  ],
+  "reference_packs": [],
+  "output_schema": "invoice_fields"
+}

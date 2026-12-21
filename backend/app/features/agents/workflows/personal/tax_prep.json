@@ -1,0 +1,132 @@
+{
+  "name": "tax_prep",
+  "vertical": "personal",
+  "description": "Extract income and deductions from tax documents, match to IRS categories",
+  "rag_config": {
+    "enabled": true,
+    "top_k": 15,
+    "rerank": true,
+    "min_score": 0.4,
+    "context_max_tokens": 6000
+  },
+  "steps": [
+    {
+      "agent": "retriever",
+      "name": "retrieve_context",
+      "config": {
+        "queries": [
+          "income wages salary compensation",
+          "deductions expenses credits"
+        ],
+        "top_k": 15,
+        "scope": "document_ids"
+      },
+      "transitions": [
+        {
+          "default": "classify_tax_doc"
+        }
+      ]
+    },
+    {
+      "agent": "classifier",
+      "name": "classify_tax_doc",
+      "config": {
+        "detect": "document_type"
+      },
+      "transitions": [
+        {
+          "when": "category == 'w2'",
+          "goto": "extract_w2"
+        },
+        {
+          "when": "category == '1099'",
+          "goto": "extract_1099"
+        },
+        {
+          "default": "extract_financials"
+        }
+      ]
+    },
+    {
+      "agent": "extractor",
+      "name": "extract_w2",
+      "config": {
+        "schema": "w2_fields",
+        "use_rag_context": true
+      },
+      "transitions": [
+        {
+          "default": "match_irs_categories"
+        }
+      ]
+    },
+    {
+      "agent": "extractor",
+      "name": "extract_1099",
+      "config": {
+        "schema": "1099_fields",
+        "use_rag_context": true
+      },
+      "transitions": [
+        {
+          "default": "match_irs_categories"
+        }
+      ]
+    },
+    {
+      "agent": "extractor",
+      "name": "extract_financials",
+      "config": {
+        "schema": "tax_summary",
+        "use_rag_context": true
+      },
+      "transitions": [
+        {
+          "default": "match_irs_categories"
+        }
+      ]
+    },
+    {
+      "agent": "cross_referencer",
+      "name": "match_irs_categories",
+      "config": {
+        "pack_name": "us_tax_code",
+        "entity_key": "extracted_entities.deductions",
+        "entity_field": "description"
+      },
+      "transitions": [
+        {
+          "default": "generate_summary"
+        }
+      ]
+    },
+    {
+      "agent": "generator",
+      "name": "generate_summary",
+      "config": {
+        "template": "tax_summary_report",
+        "format": "structured_json",
+        "use_rag_context": true,
+        "section_blueprint": [
+          {"type": "header", "source": "llm", "title": "Tax Preparation Summary"},
+          {"type": "key_value", "source": "extract_financials", "title": "Taxpayer Info", "fields": ["taxpayer_name", "tax_year", "filing_status"]},
+          {"type": "key_value", "source": "extract_w2.employee", "title": "Employee (W-2)", "flatten": true},
+          {"type": "key_value", "source": "extract_w2.employer", "title": "Employer (W-2)", "flatten": true},
+          {"type": "metric", "source": "extract_financials.total_income", "title": "Total Income", "label": "Gross Income"},
+          {"type": "metric", "source": "extract_financials.total_deductions", "title": "Total Deductions", "label": "Deductions"},
+          {"type": "metric", "source": "extract_financials.estimated_tax_liability", "title": "Tax Liability", "label": "Estimated Tax"},
+          {"type": "table", "source": "extract_financials.income_sources", "title": "Income Sources"},
+          {"type": "table", "source": "extract_financials.deductions", "title": "Deductions Detail"},
+          {"type": "chart_pie", "source": "extract_financials.income_sources", "title": "Income Breakdown"},
+          {"type": "checklist", "source": "llm", "title": "Filing Checklist"},
+          {"type": "alert", "source": "llm", "title": "Tax Notes & Warnings"},
+          {"type": "list", "source": "llm", "title": "Required Documents"}
+        ]
+      }
+    }
+  ],
+  "reference_packs": [
+    "us_tax_code"
+  ],
+  "output_schema": "tax_summary"
+}

@@ -1,0 +1,62 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "StudyTopics",
+  "description": "Structured topic breakdown extracted from a course syllabus or textbook chapters",
+  "type": "object",
+  "properties": {
+    "topics": {
+      "type": "array",
+      "description": "List of topics with subtopics, learning objectives, and key terms",
+      "items": {
+        "type": "object",
+        "description": "A major topic area from the course material",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Name of the major topic or chapter"
+          },
+          "subtopics": {
+            "type": "array",
+            "description": "Subtopics or sections within this major topic",
+            "items": {
+              "type": "string",
+              "description": "A subtopic or section heading"
+            }
+          },
+          "learning_objectives": {
+            "type": "array",
+            "description": "What the student should be able to do after studying this topic",
+            "items": {
+              "type": "string",
+              "description": "A learning objective (e.g., 'Explain the process of photosynthesis')"
+            }
+          },
+          "key_terms": {
+            "type": "array",
+            "description": "Important vocabulary and terminology for this topic",
+            "items": {
+              "type": "string",
+              "description": "A key term the student should know"
+            }
+          }
+        },
+        "required": ["name", "subtopics", "learning_objectives", "key_terms"],
+        "additionalProperties": false
+      }
+    },
+    "course_name": {
+      "type": "string",
+      "description": "Full name of the course or class (e.g., 'Introduction to Organic Chemistry')"
+    },
+    "chapter_range": {
+      "type": "string",
+      "description": "Range of chapters or units covered (e.g., 'Chapters 1-5', 'Unit 3')"
+    }
+  },
+  "required": [
+    "topics",
+    "course_name",
+    "chapter_range"
+  ],
+  "additionalProperties": false
+}

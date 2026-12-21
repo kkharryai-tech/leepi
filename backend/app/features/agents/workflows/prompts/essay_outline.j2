@@ -1,0 +1,67 @@
+Generate a **Structured Essay Outline** in markdown format based on the following extracted source analysis.
+
+## Extracted Source Analysis
+
+### Analyzed Sources
+{% for source in (extract_sources.sources or []) %}
+#### Source {{ loop.index }}: {{ source.title | default('Untitled') }}
+- **Author**: {{ source.author | default('N/A') }}
+- **Relevance Score**: {{ source.relevance_score | default('N/A') }}
+
+**Key Arguments:**
+{% for argument in (source.key_arguments or []) %}
+- {{ argument }}
+{% endfor %}
+
+**Notable Quotes:**
+{% for quote in (source.quotes or []) %}
+- "{{ quote }}"
+{% endfor %}
+{% endfor %}
+{% if not (extract_sources.sources or []) %}
+No sources were extracted for analysis.
+{% endif %}
+
+### Thesis Candidates
+{% for thesis in (extract_sources.thesis_candidates or []) %}
+{{ loop.index }}. {{ thesis }}
+{% endfor %}
+{% if not (extract_sources.thesis_candidates or []) %}
+No thesis candidates were generated.
+{% endif %}
+
+## Instructions
+
+Using the source analysis above, generate a detailed essay outline with the following sections:
+
+1. **Thesis Selection and Rationale** -- Select the strongest thesis candidate from the list (or synthesize a better one from the candidates). Explain in 2-3 sentences why this thesis is the most defensible and interesting given the available sources.
+
+2. **Introduction Outline**
+   - **Hook**: Suggest an engaging opening strategy (startling statistic, provocative question, vivid anecdote, or bold claim)
+   - **Context**: 2-3 sentences establishing background context the reader needs
+   - **Thesis Statement**: The selected thesis, refined for clarity and strength
+   - **Roadmap**: A brief preview of the main arguments
+
+3. **Body Paragraphs** -- Create 3-5 body paragraph outlines, each containing:
+   - **Topic Sentence**: A clear claim that supports the thesis
+   - **Evidence**: Specific evidence from the analyzed sources (cite author and title)
+   - **Analysis**: 1-2 sentences explaining how the evidence supports the claim
+   - **Counterargument** (where applicable): A potential objection and brief rebuttal
+   - **Transition**: A sentence linking to the next paragraph's argument
+
+4. **Counterargument Section** -- Outline a dedicated paragraph or section that:
+   - Presents the strongest opposing viewpoint fairly
+   - Identifies which sources support this counterargument
+   - Provides a rebuttal using evidence from the analyzed sources
+
+5. **Conclusion Outline**
+   - **Thesis Restatement**: The thesis restated in new words
+   - **Summary of Arguments**: Brief recap of main points
+   - **Broader Implications**: Why this argument matters beyond the essay
+   - **Closing Strategy**: Suggestion for a memorable final sentence (call to action, thought-provoking question, or full-circle return to the hook)
+
+6. **Source Integration Plan** -- Create a markdown table with columns: Source (Author, Title), Used In (which body paragraphs), Type of Evidence (quote, paraphrase, data), Purpose (support, counter, context). Ensure each source is used at least once.
+
+7. **Writing Tips** -- Provide 3-4 specific tips for turning this outline into a polished essay, including suggested transitions, tone considerations, and common pitfalls to avoid.
+
+Format the output as clean markdown with nested structure that mirrors essay organization. Use indentation and numbering to show the hierarchy of ideas.

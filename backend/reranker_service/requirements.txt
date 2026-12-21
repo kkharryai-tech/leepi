@@ -1,0 +1,21 @@
+# Reranker microservice dependencies
+# Lightweight — only what's needed for cross-encoder inference + HTTP serving
+
+# Web framework
+fastapi>=0.100.0
+uvicorn>=0.27.0
+gunicorn>=21.2.0
+
+# ML model
+sentence-transformers>=2.2.0
+transformers>=4.45.0,<5.0.0
+einops>=0.7.0
+
+# Serialization
+orjson>=3.9.0
+
+# Schema validation
+pydantic>=2.0.0
+
+# Error tracking (optional — only active when SENTRY_DSN is set)
+sentry-sdk[fastapi]>=2.0.0

@@ -1,0 +1,16 @@
+{
+  "name": "Real Estate Contract Completeness",
+  "items": [
+    {"requirement": "All parties identified with full legal names", "category": "parties"},
+    {"requirement": "Property legally described with address", "category": "property"},
+    {"requirement": "Purchase price clearly stated", "category": "terms"},
+    {"requirement": "Earnest money amount and deposit terms specified", "category": "terms"},
+    {"requirement": "Financing contingency with terms or cash designation", "category": "contingencies"},
+    {"requirement": "Inspection contingency with timeline", "category": "contingencies"},
+    {"requirement": "Appraisal contingency included", "category": "contingencies"},
+    {"requirement": "Closing date specified", "category": "timeline"},
+    {"requirement": "Possession date and terms defined", "category": "timeline"},
+    {"requirement": "Title company or closing agent identified", "category": "closing"},
+    {"requirement": "Signature lines for all parties", "category": "execution"}
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "name": "lease_analyzer",
+  "vertical": "real_estate",
+  "description": "Extract and analyze lease terms, flag unusual clauses",
+  "rag_config": {
+    "enabled": true,
+    "top_k": 15,
+    "rerank": true,
+    "min_score": 0.4,
+    "context_max_tokens": 6000
+  },
+  "steps": [
+    {
+      "agent": "retriever",
+      "name": "retrieve_context",
+      "config": {
+        "queries": [
+          "lease terms rent duration obligations",
+          "clauses penalties termination conditions"
+        ],
+        "top_k": 15,
+        "scope": "document_ids"
+      },
+      "transitions": [
+        {
+          "default": "extract_lease_terms"
+        }
+      ]
+    },
+    {
+      "agent": "extractor",
+      "name": "extract_lease_terms",
+      "config": {
+        "schema": "lease_fields",
+        "use_rag_context": true
+      },
+      "transitions": [
+        {
+          "default": "check_lease_clauses"
+        }
+      ]
+    },
+    {
+      "agent": "checklist",
+      "name": "check_lease_clauses",
+      "config": {
+        "checklist": "lease_standard_clauses"
+      },
+      "transitions": [
+        {
+          "when": "pass_rate < 0.8",
+          "goto": "flag_lease_issues"
+        },
+        {
+          "default": "generate_lease_summary"
+        }
+      ]
+    },
+    {
+      "agent": "generator",
+      "name": "flag_lease_issues",
+      "config": {
+        "template": "lease_flagged_issues",
+        "format": "structured_json",
+        "use_rag_context": true,
+        "section_blueprint": [
+          {"type": "header", "source": "llm", "title": "Lease Issues \u2014 Flagged"},
+          {"type": "key_value", "source": "extract_lease_terms.landlord", "title": "Landlord", "flatten": true},
+          {"type": "key_value", "source": "extract_lease_terms.tenant", "title": "Tenant", "flatten": true},
+          {"type": "key_value", "source": "extract_lease_terms", "title": "Lease Terms", "fields": ["property", "term_start", "term_end", "monthly_rent", "security_deposit"]},
+          {"type": "list", "source": "extract_lease_terms.termination_clauses", "title": "Termination Clauses"},
+          {"type": "alert", "source": "llm", "title": "Flagged Issues"},
+          {"type": "checklist", "source": "llm", "title": "Lease Clause Assessment"},
+          {"type": "table", "source": "llm", "title": "Key Lease Terms"},
+          {"type": "timeline", "source": "llm", "title": "Important Dates"}
+        ]
+      }
+    },
+    {
+      "agent": "generator",
+      "name": "generate_lease_summary",
+      "config": {
+        "template": "lease_summary",
+        "format": "structured_json",
+        "use_rag_context": true,
+        "section_blueprint": [
+          {"type": "header", "source": "llm", "title": "Lease Analysis Summary"},
+          {"type": "key_value", "source": "extract_lease_terms.landlord", "title": "Landlord", "flatten": true},
+          {"type": "key_value", "source": "extract_lease_terms.tenant", "title": "Tenant", "flatten": true},
+          {"type": "key_value", "source": "extract_lease_terms", "title": "Lease Terms", "fields": ["property", "term_start", "term_end", "monthly_rent", "security_deposit"]},
+          {"type": "metric", "source": "extract_lease_terms.monthly_rent", "title": "Monthly Rent", "label": "Rent"},
+          {"type": "metric", "source": "extract_lease_terms.security_deposit", "title": "Security Deposit", "label": "Deposit"},
+          {"type": "text", "source": "extract_lease_terms.renewal_terms", "title": "Renewal Terms"},
+          {"type": "text", "source": "extract_lease_terms.maintenance_responsibilities", "title": "Maintenance Responsibilities"},
+          {"type": "list", "source": "extract_lease_terms.termination_clauses", "title": "Termination Clauses"},
+          {"type": "alert", "source": "llm", "title": "Lease Notes"},
+          {"type": "checklist", "source": "llm", "title": "Lease Compliance Check"},
+          {"type": "table", "source": "llm", "title": "Key Lease Terms"},
+          {"type": "timeline", "source": "llm", "title": "Important Dates"}
+        ]
+      }
+    }
+  ],
+  "reference_packs": [],
+  "output_schema": "lease_fields"
+}

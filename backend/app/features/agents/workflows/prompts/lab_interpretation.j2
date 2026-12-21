@@ -1,0 +1,60 @@
+Generate lab result interpretations with clinical significance based on the following extracted lab values and reference range matches.
+
+## Extracted Lab Values
+
+{% set labs = extract_lab_values or {} %}
+{% set lab_list = labs.lab_tests | default([]) %}
+
+{% for lab in lab_list %}
+### {{ lab.test_name | default('Unknown Test') }}
+- **Value**: {{ lab.value | default('N/A') }} {{ lab.unit | default('') }}
+- **Reference Range**: {{ lab.reference_range | default('N/A') }}
+- **Flag**: {{ lab.flag | default('Normal') }}
+- **Specimen**: {{ lab.specimen_type | default('N/A') }}
+- **Collection Date**: {{ lab.collection_date | default('N/A') }}
+{% if lab.panel is defined %}- **Panel**: {{ lab.panel }}{% endif %}
+{% endfor %}
+{% if not lab_list %}
+No lab values were extracted from the document.
+{% endif %}
+
+## Reference Range Matches
+
+{% set ref_ranges = match_reference_ranges or {} %}
+{% set range_matches = ref_ranges.matches | default([]) %}
+
+{% for match in range_matches %}
+- **{{ match.test_name | default('N/A') }}**:
+  - Patient Value: {{ match.patient_value | default('N/A') }}
+  - Standard Range: {{ match.standard_range | default('N/A') }}
+  - Status: {{ match.status | default('N/A') }}
+  - Deviation: {{ match.deviation | default('N/A') }}
+{% endfor %}
+{% if not range_matches %}
+No reference range matches were found.
+{% endif %}
+
+### Summary Statistics
+- **Total Tests**: {{ labs.total_tests | default(lab_list | length) }}
+- **Normal**: {{ ref_ranges.normal_count | default('N/A') }}
+- **Abnormal High**: {{ ref_ranges.high_count | default('N/A') }}
+- **Abnormal Low**: {{ ref_ranges.low_count | default('N/A') }}
+- **Critical**: {{ ref_ranges.critical_count | default('N/A') }}
+
+## Instructions
+
+Using the lab values and reference range data above, generate a lab interpretation report in markdown with the following sections:
+
+1. **Results Overview** - A summary table of all lab tests with columns for test name, patient value, reference range, and status (Normal/High/Low/Critical). Use bold for any abnormal values.
+2. **Critical Values Alert** - If any values are flagged as critical or significantly outside reference ranges, list them first with immediate clinical significance.
+3. **System-by-System Interpretation** - Group related lab tests by organ system or panel (e.g., metabolic panel, CBC, liver function, renal function, lipid panel) and provide a clinical interpretation of what the results indicate for that system.
+4. **Abnormal Results Analysis** - For each abnormal result, explain:
+   - What the test measures
+   - Possible causes for the abnormal value
+   - Clinical significance and what it may indicate
+   - Recommended follow-up tests or actions
+5. **Trending Indicators** - If multiple related tests point to a common condition, identify the pattern and suggest the likely clinical picture.
+6. **Clinical Correlation** - Note any results that should be correlated with patient symptoms, medications, or history for accurate interpretation.
+7. **Recommended Follow-Up** - List suggested follow-up labs, timing for repeat testing, and any specialist referrals indicated by the results.
+
+Format the output as clean markdown with headers, a summary table, and detailed bullet points for each interpretation. Use bold for critical or significantly abnormal values.

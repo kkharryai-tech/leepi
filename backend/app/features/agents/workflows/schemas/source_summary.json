@@ -1,0 +1,61 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "SourceSummary",
+  "description": "Summarized analysis of academic sources for essay or research paper preparation",
+  "type": "object",
+  "properties": {
+    "sources": {
+      "type": "array",
+      "description": "List of analyzed academic sources with key arguments and relevant quotes",
+      "items": {
+        "type": "object",
+        "description": "An individual source analyzed for relevance and key content",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "Title of the source (article, book, paper)"
+          },
+          "author": {
+            "type": "string",
+            "description": "Author(s) of the source"
+          },
+          "key_arguments": {
+            "type": "array",
+            "description": "Main arguments or claims made in the source",
+            "items": {
+              "type": "string",
+              "description": "A key argument or thesis point from the source"
+            }
+          },
+          "quotes": {
+            "type": "array",
+            "description": "Notable direct quotes that could be used as evidence",
+            "items": {
+              "type": "string",
+              "description": "A direct quote from the source with page reference if available"
+            }
+          },
+          "relevance_score": {
+            "type": "number",
+            "description": "Relevance score from 0.0 to 1.0 indicating how relevant this source is to the research topic"
+          }
+        },
+        "required": ["title", "author", "key_arguments", "quotes", "relevance_score"],
+        "additionalProperties": false
+      }
+    },
+    "thesis_candidates": {
+      "type": "array",
+      "description": "Potential thesis statements derived from the analyzed sources",
+      "items": {
+        "type": "string",
+        "description": "A candidate thesis statement"
+      }
+    }
+  },
+  "required": [
+    "sources",
+    "thesis_candidates"
+  ],
+  "additionalProperties": false
+}

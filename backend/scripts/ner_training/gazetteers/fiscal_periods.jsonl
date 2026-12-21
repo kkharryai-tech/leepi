@@ -1,0 +1,17 @@
+{"label": "DATE", "pattern": "Q1"}
+{"label": "DATE", "pattern": "Q2"}
+{"label": "DATE", "pattern": "Q3"}
+{"label": "DATE", "pattern": "Q4"}
+{"label": "DATE", "pattern": "H1"}
+{"label": "DATE", "pattern": "H2"}
+{"label": "DATE", "pattern": "1Q"}
+{"label": "DATE", "pattern": "2Q"}
+{"label": "DATE", "pattern": "3Q"}
+{"label": "DATE", "pattern": "4Q"}
+{"label": "DATE", "pattern": "first quarter"}
+{"label": "DATE", "pattern": "second quarter"}
+{"label": "DATE", "pattern": "third quarter"}
+{"label": "DATE", "pattern": "fourth quarter"}
+{"label": "DATE", "pattern": "first half"}
+{"label": "DATE", "pattern": "second half"}
+{"label": "DATE", "pattern": "fiscal year"}

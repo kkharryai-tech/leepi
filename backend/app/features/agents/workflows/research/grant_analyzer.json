@@ -1,0 +1,55 @@
+{
+  "name": "grant_analyzer",
+  "vertical": "research",
+  "description": "Extract grant proposal sections and evaluate against funding criteria",
+  "steps": [
+    {
+      "agent": "extractor",
+      "name": "extract_grant_sections",
+      "config": {
+        "schema": "grant_fields"
+      },
+      "transitions": [
+        {
+          "default": "check_grant_requirements"
+        }
+      ]
+    },
+    {
+      "agent": "checklist",
+      "name": "check_grant_requirements",
+      "config": {
+        "checklist": "grant_criteria"
+      },
+      "transitions": [
+        {
+          "default": "generate_grant_summary"
+        }
+      ]
+    },
+    {
+      "agent": "generator",
+      "name": "generate_grant_summary",
+      "config": {
+        "template": "grant_analysis",
+        "format": "structured_json",
+        "section_blueprint": [
+          {"type": "header", "source": "llm", "title": "Grant Analysis"},
+          {"type": "key_value", "source": "extract_grant_sections", "title": "Grant Details", "fields": ["title", "pi_name", "institution", "funding_amount", "duration"]},
+          {"type": "metric", "source": "extract_grant_sections.funding_amount", "title": "Funding Amount", "label": "Total Funding"},
+          {"type": "list", "source": "extract_grant_sections.objectives", "title": "Research Objectives"},
+          {"type": "text", "source": "extract_grant_sections.methodology_summary", "title": "Methodology Summary"},
+          {"type": "table", "source": "extract_grant_sections.budget_breakdown", "title": "Budget Breakdown"},
+          {"type": "chart_pie", "source": "extract_grant_sections.budget_breakdown", "title": "Budget Distribution"},
+          {"type": "text", "source": "extract_grant_sections.broader_impacts", "title": "Broader Impacts"},
+          {"type": "alert", "source": "llm", "title": "Grant Assessment Notes"},
+          {"type": "checklist", "source": "llm", "title": "Grant Compliance"},
+          {"type": "chart_bar", "source": "llm", "title": "Budget Overview"},
+          {"type": "timeline", "source": "llm", "title": "Project Timeline"}
+        ]
+      }
+    }
+  ],
+  "reference_packs": [],
+  "output_schema": "grant_analysis"
+}

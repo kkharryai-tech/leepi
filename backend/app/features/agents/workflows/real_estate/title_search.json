@@ -1,0 +1,58 @@
+{
+  "name": "title_search",
+  "vertical": "real_estate",
+  "description": "Extract title information, identify liens and encumbrances",
+  "steps": [
+    {
+      "agent": "extractor",
+      "name": "extract_title_info",
+      "config": {
+        "schema": "title_fields"
+      },
+      "transitions": [
+        {
+          "default": "cross_reference_records"
+        }
+      ]
+    },
+    {
+      "agent": "cross_referencer",
+      "name": "cross_reference_records",
+      "config": {
+        "pack_name": "cfr_real_estate",
+        "entity_key": "extracted_entities.parties",
+        "entity_field": "name"
+      },
+      "transitions": [
+        {
+          "default": "generate_title_report"
+        }
+      ]
+    },
+    {
+      "agent": "generator",
+      "name": "generate_title_report",
+      "config": {
+        "template": "title_search_report",
+        "format": "structured_json",
+        "section_blueprint": [
+          {"type": "header", "source": "llm", "title": "Title Search Report"},
+          {"type": "key_value", "source": "extract_title_info", "title": "Property Info", "fields": ["property_address", "current_owner", "legal_description"]},
+          {"type": "table", "source": "extract_title_info.liens", "title": "Liens"},
+          {"type": "timeline", "source": "extract_title_info.chain_of_title", "title": "Chain of Title"},
+          {"type": "list", "source": "extract_title_info.encumbrances", "title": "Encumbrances"},
+          {"type": "list", "source": "extract_title_info.easements", "title": "Easements"},
+          {"type": "list", "source": "extract_title_info.title_insurance_exceptions", "title": "Title Insurance Exceptions"},
+          {"type": "alert", "source": "llm", "title": "Title Issues"},
+          {"type": "checklist", "source": "llm", "title": "Title Clearance Status"},
+          {"type": "metric", "source": "llm", "title": "Key Findings"},
+          {"type": "text", "source": "llm", "title": "Title Analysis"}
+        ]
+      }
+    }
+  ],
+  "reference_packs": [
+    "cfr_real_estate"
+  ],
+  "output_schema": "title_search"
+}

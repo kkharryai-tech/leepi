@@ -1,0 +1,69 @@
+Generate a **quiz with multiple-choice questions** in JSON format based on the following extracted key facts.
+
+## Extracted Key Facts
+
+- **Subject**: {{ extract_key_facts.subject | default('N/A') }}
+- **Total Facts Extracted**: {{ extract_key_facts.total_facts | default('N/A') }}
+
+### Facts
+{% for fact in (extract_key_facts.facts or []) %}
+#### Fact {{ loop.index }}
+- **Statement**: {{ fact.statement | default('N/A') }}
+- **Topic**: {{ fact.topic | default('N/A') }}
+- **Difficulty**: {{ fact.difficulty | default('N/A') }}
+- **Source Page**: {{ fact.source_page | default('N/A') }}
+{% endfor %}
+{% if not (extract_key_facts.facts or []) %}
+No key facts were extracted from the study material.
+{% endif %}
+
+## Instructions
+
+Using the key facts above, generate a comprehensive quiz with multiple-choice questions. Follow these guidelines:
+
+1. **Coverage** -- Create at least one question for every fact provided. For complex facts, create multiple questions testing different aspects.
+
+2. **Question Types** -- Vary the question format:
+   - **Recall questions**: Directly test knowledge of a fact
+   - **Application questions**: Present a scenario requiring the student to apply a fact
+   - **Analysis questions**: Require the student to compare, contrast, or evaluate using multiple facts
+   - **Inference questions**: Ask students to draw conclusions from given information
+
+3. **Answer Choices** -- For each question:
+   - Provide exactly 4 answer choices (A, B, C, D)
+   - Include exactly one correct answer
+   - Make distractors (wrong answers) plausible but clearly wrong to someone who knows the material
+   - Avoid "all of the above" and "none of the above" options
+   - Avoid trick questions or ambiguous wording
+
+4. **Explanations** -- For each question, provide a brief explanation of why the correct answer is right and why common wrong choices are incorrect.
+
+5. **Difficulty Distribution** -- Match the difficulty level from the source facts. Aim for approximately 30% basic, 50% intermediate, and 20% advanced questions.
+
+Output the quiz as a valid JSON object with this exact structure:
+
+```json
+{
+  "subject": "the subject name",
+  "total_questions": <number>,
+  "questions": [
+    {
+      "id": 1,
+      "question": "the question text",
+      "choices": {
+        "A": "first choice",
+        "B": "second choice",
+        "C": "third choice",
+        "D": "fourth choice"
+      },
+      "correct_answer": "A",
+      "explanation": "explanation of why A is correct",
+      "topic": "the topic this tests",
+      "difficulty": "basic|intermediate|advanced",
+      "source_page": "page reference"
+    }
+  ]
+}
+```
+
+Output ONLY the JSON object with no additional text, markdown formatting, or code fences.

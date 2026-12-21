@@ -1,0 +1,81 @@
+
+========================================
+DocuMind AI E2E Tests - Global Setup
+========================================
+
+Checking backend health...
+Backend is ready
+Backend is ready.
+Starting data seeding...
+Seeding test data...
+Uploaded document: sample-doc.txt -> c43977f5-77c7-4a0c-909b-f142d49441b4
+
+========================================
+DocuMind AI E2E Tests - Global Teardown
+========================================
+
+No test data to clean up
+
+========================================
+Global Teardown Complete
+========================================
+
+{
+  "config": {
+    "configFile": "/Users/harrykk/LLM/frontend/playwright.minimal.config.ts",
+    "rootDir": "/Users/harrykk/LLM/frontend/e2e",
+    "forbidOnly": false,
+    "fullyParallel": true,
+    "globalSetup": "/Users/harrykk/LLM/frontend/e2e/global-setup.ts",
+    "globalTeardown": "/Users/harrykk/LLM/frontend/e2e/global-teardown.ts",
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {},
+    "preserveOutput": "always",
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "quiet": false,
+    "projects": [
+      {
+        "outputDir": "/Users/harrykk/LLM/frontend/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {},
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/Users/harrykk/LLM/frontend/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 180000
+      }
+    ],
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.57.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-01-18T02:50:30.572Z",
+    "duration": 34361.214,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

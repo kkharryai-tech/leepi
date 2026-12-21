@@ -1,0 +1,35 @@
+repos:
+  # Ruff - fast linting and formatting
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.4.4
+    hooks:
+      - id: ruff
+        args: [--fix]
+      - id: ruff-format
+
+  # MyPy - type checking (catches parameter mismatches)
+  - repo: https://github.com/pre-commit/mirrors-mypy
+    rev: v1.10.0
+    hooks:
+      - id: mypy
+        args: [--ignore-missing-imports, --no-error-summary]
+        additional_dependencies:
+          - pydantic
+          - sqlalchemy
+          - fastapi
+        # Only check modified files for speed
+        pass_filenames: true
+        # Focus on arg-type errors (parameter mismatches)
+        # Full check: remove 'types-or' and use --strict
+
+  # Custom mismatch checker
+  - repo: local
+    hooks:
+      - id: check-interface-mismatches
+        name: Check Interface Mismatches
+        entry: python scripts/check_types.py --quick
+        language: python
+        types: [python]
+        pass_filenames: false
+        # Only run on service/repository/events files
+        files: (service|repository|events)\.py$

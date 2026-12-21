@@ -1,0 +1,30 @@
+# Modelfile for fine-tuned Llama 3 8B
+#
+# Usage:
+#   1. Place your GGUF file (from Colab) in this directory
+#   2. Run: ollama create llama3-finetuned -f Modelfile
+#   3. Test: ollama run llama3-finetuned "Your question"
+
+# Point to your fine-tuned GGUF file
+FROM ./llama3-finetuned-unsloth.Q4_K_M.gguf
+
+# Model parameters
+PARAMETER temperature 0.3
+PARAMETER top_p 0.9
+PARAMETER top_k 40
+PARAMETER num_ctx 2048
+
+# System prompt - customize for your domain
+SYSTEM """You are a helpful AI assistant that has been fine-tuned on domain-specific documents.
+You provide accurate, well-informed answers based on your training.
+When you're not sure about something, you say so rather than making things up.
+Be concise but thorough in your responses."""
+
+# Template for the Alpaca format used during fine-tuning
+TEMPLATE """{{ if .System }}<|start_header_id|>system<|end_header_id|>
+
+{{ .System }}<|eot_id|>{{ end }}{{ if .Prompt }}<|start_header_id|>user<|end_header_id|>
+
+{{ .Prompt }}<|eot_id|>{{ end }}<|start_header_id|>assistant<|end_header_id|>
+
+{{ .Response }}<|eot_id|>"""

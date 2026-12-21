@@ -1,0 +1,15 @@
+{"label": "DATE", "pattern": "today"}
+{"label": "DATE", "pattern": "yesterday"}
+{"label": "DATE", "pattern": "tomorrow"}
+{"label": "DATE", "pattern": "last week"}
+{"label": "DATE", "pattern": "next week"}
+{"label": "DATE", "pattern": "this week"}
+{"label": "DATE", "pattern": "last month"}
+{"label": "DATE", "pattern": "next month"}
+{"label": "DATE", "pattern": "this month"}
+{"label": "DATE", "pattern": "last year"}
+{"label": "DATE", "pattern": "next year"}
+{"label": "DATE", "pattern": "this year"}
+{"label": "DATE", "pattern": "last quarter"}
+{"label": "DATE", "pattern": "next quarter"}
+{"label": "DATE", "pattern": "this quarter"}

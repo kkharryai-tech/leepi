@@ -1,0 +1,54 @@
+Generate a payment summary with completeness assessment based on the following extracted invoice data and compliance check results.
+
+## Extracted Invoice Data
+
+{% set invoice = extract_invoice_fields or {} %}
+- **Invoice Number**: {{ invoice.invoice_number | default('N/A') }}
+- **Invoice Date**: {{ invoice.invoice_date | default('N/A') }}
+- **Due Date**: {{ invoice.due_date | default('N/A') }}
+- **Vendor Name**: {{ invoice.vendor | default('N/A') }}
+- **Vendor Address**: {{ invoice.vendor_address | default('N/A') }}
+- **Bill To**: {{ invoice.bill_to | default('N/A') }}
+- **PO Number**: {{ invoice.po_number | default('N/A') }}
+- **Payment Terms**: {{ invoice.payment_terms | default('N/A') }}
+- **Currency**: {{ invoice.currency | default('USD') }}
+
+### Line Items
+{% for item in (invoice.line_items or []) %}
+| {{ item.description | default('N/A') }} | {{ item.quantity | default('N/A') }} | {{ item.unit_price | default('N/A') }} | {{ item.amount | default('N/A') }} |
+{% endfor %}
+{% if not (invoice.line_items or []) %}
+No line items extracted.
+{% endif %}
+
+### Totals
+- **Subtotal**: {{ invoice.subtotal | default('N/A') }}
+- **Tax**: {{ invoice.tax | default('N/A') }}
+- **Discount**: {{ invoice.discount | default('N/A') }}
+- **Total Due**: {{ invoice.total_due | default('N/A') }}
+
+## Invoice Completeness Check
+
+{% set completeness = check_invoice_completeness or {} %}
+- **Overall Pass Rate**: {{ completeness.pass_rate | default('N/A') }}
+
+### Checklist Items
+{% set completeness_items = completeness.get('items', []) if completeness.get is defined else [] %}
+{% for item in completeness_items %}
+- {% if item.passed | default(false) %}[PASS]{% else %}[FAIL]{% endif %} {{ item.description | default('Unknown check') }}{% if item.note is defined %} - {{ item.note }}{% endif %}
+{% endfor %}
+{% if not completeness_items %}
+No completeness checks performed.
+{% endif %}
+
+## Instructions
+
+Using the invoice data and completeness assessment above, generate a payment summary in markdown with the following sections:
+
+1. **Payment Overview** - Key details (vendor, invoice number, total due, due date) in a scannable format.
+2. **Line Item Breakdown** - A markdown table of all line items with description, quantity, unit price, and amount columns.
+3. **Financial Summary** - Subtotal, tax, discounts, and total due clearly laid out.
+4. **Completeness Assessment** - Summary of the invoice completeness check results, highlighting any failed checks that need attention before payment.
+5. **Payment Recommendation** - Based on the completeness pass rate, recommend whether the invoice is ready for payment or requires follow-up action.
+
+Format the output as clean markdown with headers, tables, and bullet points.

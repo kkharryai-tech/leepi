@@ -1,0 +1,88 @@
+Generate a **Title Search Report** in markdown format based on the following extracted title information and regulatory cross-references.
+
+## Property Identification
+
+- **Property Address**: {{ extract_title_info.property_address | default('N/A') }}
+- **Current Owner**: {{ extract_title_info.current_owner | default('N/A') }}
+- **Legal Description**: {{ extract_title_info.legal_description | default('N/A') }}
+
+## Liens
+{% for lien in (extract_title_info.liens or []) %}
+### Lien {{ loop.index }}
+- **Type**: {{ lien.type | default('N/A') }}
+- **Amount**: ${{ lien.amount | default('N/A') }}
+- **Holder**: {{ lien.holder | default('N/A') }}
+{% endfor %}
+{% if not (extract_title_info.liens or []) %}
+No liens were identified on this property.
+{% endif %}
+
+## Encumbrances
+{% for encumbrance in (extract_title_info.encumbrances or []) %}
+- {{ encumbrance }}
+{% endfor %}
+{% if not (extract_title_info.encumbrances or []) %}
+No encumbrances were identified.
+{% endif %}
+
+## Easements
+{% for easement in (extract_title_info.easements or []) %}
+- {{ easement }}
+{% endfor %}
+{% if not (extract_title_info.easements or []) %}
+No easements were identified.
+{% endif %}
+
+## Chain of Title
+{% for transfer in (extract_title_info.chain_of_title or []) %}
+- **{{ transfer.date | default('N/A') }}**: {{ transfer.owner | default('Unknown') }} (Instrument: {{ transfer.instrument | default('N/A') }})
+{% endfor %}
+{% if not (extract_title_info.chain_of_title or []) %}
+No chain of title records available.
+{% endif %}
+
+## Title Insurance Exceptions
+{% for exception in (extract_title_info.title_insurance_exceptions or []) %}
+- {{ exception }}
+{% endfor %}
+{% if not (extract_title_info.title_insurance_exceptions or []) %}
+No title insurance exceptions were identified.
+{% endif %}
+
+## CFR Cross-References
+{% if match_cfr_title %}
+{% for match in (match_cfr_title.matches or []) %}
+- **{{ match.reference | default('Unknown ref') }}**: {{ match.description | default('No description') }} (Relevance: {{ match.score | default('N/A') }})
+{% endfor %}
+{% else %}
+No CFR regulatory cross-references were found.
+{% endif %}
+
+## Instructions
+
+Using the data above, generate a title search report with the following sections:
+
+1. **Property Summary** -- Summarize the property identification including address, current owner, and legal description. Note whether the legal description is complete and properly formatted.
+
+2. **Ownership History** -- Analyze the chain of title for completeness and continuity. Flag any gaps in the chain, unusual transfer instruments, or rapid successive transfers that could indicate fraud or clouded title. Present the chain chronologically.
+
+3. **Lien Analysis** -- For each lien identified:
+   - Classify its priority (first position, subordinate, etc.)
+   - Assess whether the lien amount is proportionate to the property value
+   - Note which liens must be satisfied at closing
+   - Calculate the total lien burden
+   Provide a summary table with columns: Lien Type, Holder, Amount, Priority, Must Clear at Closing (Yes/No).
+
+4. **Encumbrances and Restrictions** -- Analyze each encumbrance for its practical impact on the property use. Distinguish between standard neighborhood covenants and potentially problematic restrictions that could affect the buyer's intended use.
+
+5. **Easement Review** -- For each easement, describe its nature, scope, and impact on the property. Flag any easements that significantly affect buildable area or property enjoyment.
+
+6. **Title Insurance Analysis** -- Review the listed exceptions and explain what each means for the buyer. Identify any exceptions that should be negotiated for removal before closing.
+
+7. **Regulatory Notes** -- Summarize any relevant CFR provisions that apply to this title transfer. Note any compliance requirements.
+
+8. **Title Opinion** -- Provide an overall title opinion: Clear, Marketable with Exceptions, or Clouded. Explain the reasoning and list any conditions that must be met to achieve clear title.
+
+9. **Recommended Actions** -- List 3-5 specific steps the buyer or their attorney should take before proceeding to close.
+
+Format the output as clean markdown with headers, bullet points, and tables. Use precise legal terminology where appropriate, but include plain-language explanations for non-attorneys.

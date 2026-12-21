@@ -1,0 +1,16 @@
+{
+  "name": "Lease Standard Clauses Review",
+  "items": [
+    {"requirement": "Monthly rent amount clearly stated", "category": "rent"},
+    {"requirement": "Rent due date and late fee terms specified", "category": "rent"},
+    {"requirement": "Security deposit amount and return conditions defined", "category": "deposit"},
+    {"requirement": "Lease term with start and end dates", "category": "term"},
+    {"requirement": "Renewal terms or auto-renewal clause present", "category": "term"},
+    {"requirement": "Maintenance and repair responsibilities defined", "category": "maintenance"},
+    {"requirement": "Subletting and assignment policy stated", "category": "occupancy"},
+    {"requirement": "Early termination clause and penalties", "category": "termination"},
+    {"requirement": "Landlord entry rights and notice requirements", "category": "access"},
+    {"requirement": "Pet policy stated if applicable", "category": "occupancy"},
+    {"requirement": "Utilities responsibility specified", "category": "expenses"}
+  ]
+}

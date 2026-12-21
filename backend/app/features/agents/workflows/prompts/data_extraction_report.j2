@@ -1,0 +1,73 @@
+Generate a **Data Extraction Report** in markdown format summarizing the following extracted tables and figures from the research document.
+
+## Extracted Tables
+{% for table in (extract_data_tables.tables or []) %}
+### Table {{ loop.index }}: {{ table.title | default('Untitled Table') }}
+
+**Headers**: {{ (table.headers or []) | join(' | ') }}
+
+{% if (table.rows or []) %}
+| {{ (table.headers or []) | join(' | ') }} |
+| {% for h in (table.headers or []) %}---{% if not loop.last %} | {% endif %}{% endfor %} |
+{% for row in (table.rows or []) %}
+| {{ row | join(' | ') }} |
+{% endfor %}
+{% endif %}
+
+**Units**: {{ (table.units or []) | join(', ') }}
+**Notes**: {{ table.notes | default('None') }}
+{% endfor %}
+{% if not (extract_data_tables.tables or []) %}
+No tables were extracted from the document.
+{% endif %}
+
+## Extracted Figures
+{% for figure in (extract_data_tables.figures or []) %}
+### Figure {{ loop.index }}: {{ figure.caption | default('Untitled Figure') }}
+
+**Key Data Points:**
+{% for point in (figure.data_points or []) %}
+- {{ point }}
+{% endfor %}
+{% endfor %}
+{% if not (extract_data_tables.figures or []) %}
+No figures were extracted from the document.
+{% endif %}
+
+## Instructions
+
+Using the extracted tables and figures above, generate a data extraction report with the following sections:
+
+1. **Data Overview** -- Provide a summary of the total data extracted: number of tables, number of figures, and the types of data represented (e.g., experimental results, demographic data, statistical analyses, time series).
+
+2. **Table-by-Table Analysis** -- For each extracted table:
+   - **Description**: What the table presents and its role in the research
+   - **Key Observations**: 3-5 notable patterns, trends, or outliers in the data
+   - **Statistical Highlights**: Min, max, mean, or range values for key numeric columns (where calculable from the data)
+   - **Data Quality Notes**: Flag any missing cells, inconsistent formatting, or potential data entry issues
+
+3. **Figure-by-Figure Analysis** -- For each extracted figure:
+   - **Description**: What the figure illustrates and its role in the research
+   - **Key Observations**: Notable trends, patterns, inflection points, or anomalies
+   - **Relationship to Tables**: If the figure data corresponds to a table, note the connection
+
+4. **Cross-Table Analysis** -- Identify relationships, patterns, or contradictions across multiple tables:
+   - Variables that appear in multiple tables
+   - Trends that are consistent or inconsistent across data sets
+   - Potential correlations suggested by the data
+
+5. **Data Summary Matrix** -- Create a markdown table summarizing the extracted data with columns: Source (Table/Figure #), Data Type (Quantitative/Qualitative), Key Variables, Sample Size (if shown), Notable Finding.
+
+6. **Data Quality Assessment** -- Evaluate the overall quality and completeness of the extracted data:
+   - Completeness of data fields
+   - Consistency of units and formatting
+   - Presence of statistical measures (p-values, confidence intervals, effect sizes)
+   - Any data that could not be fully extracted
+
+7. **Recommendations for Meta-Analysis** -- If these data are intended for meta-analysis, provide:
+   - Which data fields are suitable for quantitative synthesis
+   - Which effect sizes or statistics can be computed
+   - Any transformations needed for cross-study comparability
+   - Potential coding decisions the researcher should make
+
+Format the output as clean markdown with headers, tables, and bullet points. Use precise scientific language and maintain the original units of measurement.

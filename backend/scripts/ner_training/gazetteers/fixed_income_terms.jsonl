@@ -1,0 +1,61 @@
+{"label": "financial_metric", "pattern": "duration"}
+{"label": "financial_metric", "pattern": "modified duration"}
+{"label": "financial_metric", "pattern": "effective duration"}
+{"label": "financial_metric", "pattern": "Macaulay duration"}
+{"label": "financial_metric", "pattern": "convexity"}
+{"label": "financial_metric", "pattern": "negative convexity"}
+{"label": "financial_metric", "pattern": "yield curve"}
+{"label": "financial_metric", "pattern": "yield to maturity"}
+{"label": "financial_metric", "pattern": "YTM"}
+{"label": "financial_metric", "pattern": "yield to call"}
+{"label": "financial_metric", "pattern": "YTC"}
+{"label": "financial_metric", "pattern": "yield to worst"}
+{"label": "financial_metric", "pattern": "YTW"}
+{"label": "financial_metric", "pattern": "current yield"}
+{"label": "financial_metric", "pattern": "running yield"}
+{"label": "financial_metric", "pattern": "coupon rate"}
+{"label": "financial_metric", "pattern": "coupon payment"}
+{"label": "financial_metric", "pattern": "coupon frequency"}
+{"label": "financial_metric", "pattern": "credit spread"}
+{"label": "financial_metric", "pattern": "option-adjusted spread"}
+{"label": "financial_metric", "pattern": "OAS"}
+{"label": "financial_metric", "pattern": "Z-spread"}
+{"label": "financial_metric", "pattern": "G-spread"}
+{"label": "financial_metric", "pattern": "I-spread"}
+{"label": "financial_metric", "pattern": "SOFR"}
+{"label": "financial_metric", "pattern": "Secured Overnight Financing Rate"}
+{"label": "financial_metric", "pattern": "LIBOR"}
+{"label": "financial_metric", "pattern": "London Interbank Offered Rate"}
+{"label": "financial_metric", "pattern": "fed funds rate"}
+{"label": "financial_metric", "pattern": "federal funds rate"}
+{"label": "financial_metric", "pattern": "prime rate"}
+{"label": "financial_metric", "pattern": "discount rate"}
+{"label": "financial_metric", "pattern": "repo rate"}
+{"label": "financial_metric", "pattern": "clean price"}
+{"label": "financial_metric", "pattern": "dirty price"}
+{"label": "financial_metric", "pattern": "accrued interest"}
+{"label": "financial_metric", "pattern": "par value"}
+{"label": "financial_metric", "pattern": "face value"}
+{"label": "financial_metric", "pattern": "notional value"}
+{"label": "financial_metric", "pattern": "amortization schedule"}
+{"label": "financial_metric", "pattern": "sinking fund"}
+{"label": "financial_metric", "pattern": "call protection"}
+{"label": "financial_metric", "pattern": "make-whole call"}
+{"label": "financial_metric", "pattern": "credit rating"}
+{"label": "financial_metric", "pattern": "investment grade"}
+{"label": "financial_metric", "pattern": "speculative grade"}
+{"label": "financial_metric", "pattern": "fallen angel"}
+{"label": "financial_metric", "pattern": "rising star"}
+{"label": "financial_metric", "pattern": "high yield"}
+{"label": "financial_metric", "pattern": "distressed debt"}
+{"label": "financial_metric", "pattern": "bid-ask spread"}
+{"label": "financial_metric", "pattern": "liquidity premium"}
+{"label": "financial_metric", "pattern": "term premium"}
+{"label": "financial_metric", "pattern": "real yield"}
+{"label": "financial_metric", "pattern": "nominal yield"}
+{"label": "financial_metric", "pattern": "breakeven inflation rate"}
+{"label": "financial_metric", "pattern": "basis point"}
+{"label": "financial_metric", "pattern": "basis points"}
+{"label": "financial_metric", "pattern": "bps"}
+{"label": "financial_metric", "pattern": "benchmark rate"}
+{"label": "financial_metric", "pattern": "reference rate"}

@@ -1,0 +1,17 @@
+{
+  "name": "E/M Documentation Compliance",
+  "items": [
+    {"requirement": "History of present illness (HPI) documented", "category": "history"},
+    {"requirement": "Review of systems (ROS) documented", "category": "history"},
+    {"requirement": "Past medical, family, and social history noted", "category": "history"},
+    {"requirement": "Physical examination findings recorded", "category": "exam"},
+    {"requirement": "Medical decision-making complexity documented", "category": "mdm"},
+    {"requirement": "Number and complexity of diagnoses addressed", "category": "mdm"},
+    {"requirement": "Amount and complexity of data reviewed", "category": "mdm"},
+    {"requirement": "Risk of complications or morbidity assessed", "category": "mdm"},
+    {"requirement": "Diagnosis codes supported by documentation", "category": "coding"},
+    {"requirement": "Time spent documented if time-based billing", "category": "coding"},
+    {"requirement": "Patient encounter date recorded", "category": "administrative"},
+    {"requirement": "Provider signature present", "category": "administrative"}
+  ]
+}

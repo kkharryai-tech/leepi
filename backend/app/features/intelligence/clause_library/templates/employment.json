@@ -1,0 +1,60 @@
+{
+    "templates": [
+        {
+            "name": "At-Will Employment",
+            "category": "termination",
+            "standard_text": "Employment is at-will and may be terminated by either party at any time, with or without cause, upon reasonable notice.",
+            "risk_level_if_deviated": "high",
+            "guidance": "At-will status should be clearly stated. Review any language limiting termination rights.",
+            "is_required": true
+        },
+        {
+            "name": "Non-Compete Clause",
+            "category": "non_compete",
+            "standard_text": "Employee agrees not to engage in competitive employment for a period of twelve (12) months following termination within a fifty (50) mile radius.",
+            "risk_level_if_deviated": "medium",
+            "guidance": "Non-compete enforceability varies by state. Ensure reasonable scope and duration.",
+            "is_required": false
+        },
+        {
+            "name": "IP Assignment",
+            "category": "ip_assignment",
+            "standard_text": "Employee assigns to Company all right, title, and interest in any inventions, works, or intellectual property created during employment and related to Company's business.",
+            "risk_level_if_deviated": "high",
+            "guidance": "Essential for protecting company innovations. Include prior inventions disclosure.",
+            "is_required": true
+        },
+        {
+            "name": "Confidentiality Agreement",
+            "category": "confidentiality",
+            "standard_text": "Employee agrees to maintain strict confidentiality of all proprietary information and trade secrets, both during and after employment.",
+            "risk_level_if_deviated": "high",
+            "guidance": "Confidentiality survives termination. Ensure trade secrets are clearly defined.",
+            "is_required": true
+        },
+        {
+            "name": "Salary and Benefits",
+            "category": "payment",
+            "standard_text": "Employee shall receive an annual base salary paid in accordance with Company's standard payroll practices, subject to applicable withholdings.",
+            "risk_level_if_deviated": "low",
+            "guidance": "Ensure compensation terms, bonus structure, and benefits are clearly documented.",
+            "is_required": true
+        },
+        {
+            "name": "Notice Period",
+            "category": "termination",
+            "standard_text": "Either party may terminate employment upon two (2) weeks prior written notice, except in cases of termination for cause.",
+            "risk_level_if_deviated": "low",
+            "guidance": "Two weeks is standard. Senior roles may require longer notice periods.",
+            "is_required": false
+        },
+        {
+            "name": "Governing Law and Dispute Resolution",
+            "category": "governing_law",
+            "standard_text": "This Agreement shall be governed by the laws of the state of the Company's principal place of business, with disputes resolved through binding arbitration.",
+            "risk_level_if_deviated": "medium",
+            "guidance": "Arbitration clauses may limit employee rights. Review dispute resolution carefully.",
+            "is_required": false
+        }
+    ]
+}

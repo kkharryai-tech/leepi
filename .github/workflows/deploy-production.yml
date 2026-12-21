@@ -1,0 +1,91 @@
+name: Deploy to Production
+
+on:
+  workflow_run:
+    workflows: ["Staging Test"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      skip_staging:
+        description: "Skip staging check (emergency deploy)"
+        type: boolean
+        default: false
+
+jobs:
+  deploy:
+    name: Deploy to Railway
+    runs-on: ubuntu-latest
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Deploy API service
+        env:
+          RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
+        run: |
+          bash scripts/ci/deploy-railway.sh \
+            --service "${{ vars.RAILWAY_API_SERVICE_ID }}" \
+            --project "${{ vars.RAILWAY_PROJECT_ID }}"
+
+      - name: Deploy Celery Worker
+        env:
+          RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
+        run: |
+          bash scripts/ci/deploy-railway.sh \
+            --service "${{ vars.RAILWAY_WORKER_SERVICE_ID }}" \
+            --project "${{ vars.RAILWAY_PROJECT_ID }}"
+
+      - name: Deploy Reranker Worker
+        env:
+          RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
+        run: |
+          bash scripts/ci/deploy-railway.sh \
+            --service "${{ vars.RAILWAY_RERANKER_SERVICE_ID }}" \
+            --project "${{ vars.RAILWAY_PROJECT_ID }}"
+
+      - name: Deploy Agent Service
+        env:
+          RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
+        run: |
+          bash scripts/ci/deploy-railway.sh \
+            --service "${{ vars.RAILWAY_AGENT_SERVICE_ID }}" \
+            --project "${{ vars.RAILWAY_PROJECT_ID }}"
+
+  verify:
+    name: Post-Deploy Verification
+    runs-on: ubuntu-latest
+    needs: deploy
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install requests
+
+      - name: Wait for API healthcheck
+        run: |
+          PROD_URL="${{ vars.PRODUCTION_URL }}"
+          echo "Waiting for $PROD_URL/health ..."
+          for i in $(seq 1 60); do
+            STATUS=$(curl -s -o /dev/null -w "%{http_code}" "$PROD_URL/health" || echo "000")
+            if [ "$STATUS" = "200" ]; then
+              echo "API is healthy!"
+              break
+            fi
+            echo "  Attempt $i: status=$STATUS"
+            if [ "$i" -eq "60" ]; then
+              echo "Healthcheck timeout after 5 minutes"
+              exit 1
+            fi
+            sleep 5
+          done
+
+      - name: Run production verification
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: python backend/scripts/verify_pipeline.py --env prod

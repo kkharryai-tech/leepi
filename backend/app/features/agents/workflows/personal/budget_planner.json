@@ -1,0 +1,54 @@
+{
+  "name": "budget_planner",
+  "vertical": "personal",
+  "description": "Extract financial data from statements and generate budget plan",
+  "steps": [
+    {
+      "agent": "extractor",
+      "name": "extract_transactions",
+      "config": {
+        "schema": "transaction_fields"
+      },
+      "transitions": [
+        {
+          "default": "categorize_expenses"
+        }
+      ]
+    },
+    {
+      "agent": "extractor",
+      "name": "categorize_expenses",
+      "config": {
+        "schema": "expense_categories"
+      },
+      "transitions": [
+        {
+          "default": "generate_budget"
+        }
+      ]
+    },
+    {
+      "agent": "generator",
+      "name": "generate_budget",
+      "config": {
+        "template": "budget_plan",
+        "format": "structured_json",
+        "section_blueprint": [
+          {"type": "header", "source": "llm", "title": "Budget Analysis"},
+          {"type": "key_value", "source": "categorize_expenses", "title": "Period Overview", "fields": ["period_start", "period_end"]},
+          {"type": "metric", "source": "categorize_expenses.total_income", "title": "Total Income", "label": "Income"},
+          {"type": "metric", "source": "categorize_expenses.total_expenses", "title": "Total Expenses", "label": "Expenses"},
+          {"type": "metric", "source": "categorize_expenses.net_balance", "title": "Net Balance", "label": "Net"},
+          {"type": "table", "source": "categorize_expenses.categories", "title": "Expense Categories"},
+          {"type": "table", "source": "extract_transactions.transactions", "title": "Transactions"},
+          {"type": "chart_pie", "source": "categorize_expenses.categories", "title": "Spending Breakdown"},
+          {"type": "chart_bar", "source": "categorize_expenses.categories", "title": "Category Comparison"},
+          {"type": "alert", "source": "llm", "title": "Budget Alerts"},
+          {"type": "list", "source": "llm", "title": "Recommendations"}
+        ]
+      }
+    }
+  ],
+  "reference_packs": [],
+  "output_schema": "budget_plan"
+}

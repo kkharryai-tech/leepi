@@ -1,0 +1,22 @@
+[
+  {
+    "name": "Timeout failures",
+    "matchedStatuses": ["broken"],
+    "messageRegex": ".*[Tt]imeout.*"
+  },
+  {
+    "name": "Auth failures",
+    "matchedStatuses": ["failed"],
+    "messageRegex": ".*(401|403|login|auth).*"
+  },
+  {
+    "name": "Network failures",
+    "matchedStatuses": ["broken"],
+    "messageRegex": ".*(ECONNREFUSED|fetch failed|net::ERR).*"
+  },
+  {
+    "name": "Assertion failures",
+    "matchedStatuses": ["failed"],
+    "messageRegex": ".*expect.*"
+  }
+]

@@ -1,0 +1,53 @@
+
+> frontend@0.0.0 test
+> vitest src/components/analytics/__tests__/analytics-dashboard.test.tsx --run
+
+
+[1m[46m RUN [49m[22m [36mv4.0.16 [39m[90m/Users/harrykk/LLM/frontend[39m
+
+ [31m❯[39m src/components/analytics/__tests__/analytics-dashboard.test.tsx [2m([22m[2m5 tests[22m[2m | [22m[31m3 failed[39m[2m)[22m[32m 41[2mms[22m[39m
+[31m     [31m×[31m renders the dashboard title[39m[32m 26[2mms[22m[39m
+[31m     [31m×[31m calls fetch actions on mount[39m[32m 4[2mms[22m[39m
+[31m     [31m×[31m displays usage statistics[39m[32m 4[2mms[22m[39m
+     [32m✓[39m displays loading state[32m 5[2mms[22m[39m
+     [32m✓[39m displays error state[32m 1[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 3 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m src/components/analytics/__tests__/analytics-dashboard.test.tsx[2m > [22mAnalyticsDashboard[2m > [22mrenders the dashboard title
+[41m[1m FAIL [22m[49m src/components/analytics/__tests__/analytics-dashboard.test.tsx[2m > [22mAnalyticsDashboard[2m > [22mcalls fetch actions on mount
+[41m[1m FAIL [22m[49m src/components/analytics/__tests__/analytics-dashboard.test.tsx[2m > [22mAnalyticsDashboard[2m > [22mdisplays usage statistics
+[31m[1mError[22m: [vitest] No "AreaChart" export is defined on the "recharts" mock. Did you forget to return it from "vi.mock"?
+If you need to partially mock a module, you can use "importOriginal" helper inside:
+[39m
+vi.mock(import("recharts"), async (importOriginal) => {
+  const actual = await importOriginal()
+  return {
+    ...actual,
+    // your mocked methods
+  }
+})
+
+[36m [2m❯[22m UsageChart src/components/analytics/usage-chart.tsx:[2m16:22[22m[39m
+    [90m 14| [39m            [33m<[39m[33mCardContent[39m [33mclassName[39m[33m=[39m[32m"pl-2"[39m[33m>[39m
+    [90m 15| [39m                [33m<[39m[33mResponsiveContainer[39m [33mwidth[39m[33m=[39m[32m"100%"[39m [33mheight[39m[33m=[39m[33m{[39m[34m350[39m[33m}[39m[33m>[39m
+    [90m 16| [39m                    [33m<[39m[33mAreaChart[39m [33mdata[39m[33m=[39m[33m{[39mdata[33m}[39m[33m>[39m
+    [90m   | [39m                     [31m^[39m
+    [90m 17| [39m                        [33m<[39m[33mdefs[39m[33m>[39m
+    [90m 18| [39m                            <linearGradient id="colorTokens" x1="0" y1…
+[90m [2m❯[22m Object.react_stack_bottom_frame node_modules/react-dom/cjs/react-dom-client.development.js:[2m25904:20[22m[39m
+[90m [2m❯[22m renderWithHooks node_modules/react-dom/cjs/react-dom-client.development.js:[2m7662:22[22m[39m
+[90m [2m❯[22m updateFunctionComponent node_modules/react-dom/cjs/react-dom-client.development.js:[2m10166:19[22m[39m
+[90m [2m❯[22m beginWork node_modules/react-dom/cjs/react-dom-client.development.js:[2m11778:18[22m[39m
+[90m [2m❯[22m runWithFiberInDEV node_modules/react-dom/cjs/react-dom-client.development.js:[2m874:13[22m[39m
+[90m [2m❯[22m performUnitOfWork node_modules/react-dom/cjs/react-dom-client.development.js:[2m17641:22[22m[39m
+[90m [2m❯[22m workLoopSync node_modules/react-dom/cjs/react-dom-client.development.js:[2m17469:41[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m3 failed[39m[22m[2m | [22m[1m[32m2 passed[39m[22m[90m (5)[39m
+[2m   Start at [22m 00:37:09
+[2m   Duration [22m 886ms[2m (transform 49ms, setup 69ms, import 482ms, tests 41ms, environment 229ms)[22m
+

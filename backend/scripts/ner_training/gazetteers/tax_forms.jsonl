@@ -1,0 +1,30 @@
+{"label": "tax_form", "pattern": "Form 1040"}
+{"label": "tax_form", "pattern": "Form 1099"}
+{"label": "tax_form", "pattern": "Form W-2"}
+{"label": "tax_form", "pattern": "Form W-4"}
+{"label": "tax_form", "pattern": "Form W-9"}
+{"label": "tax_form", "pattern": "Form 1065"}
+{"label": "tax_form", "pattern": "Form 1120"}
+{"label": "tax_form", "pattern": "Form 990"}
+{"label": "tax_form", "pattern": "Form 941"}
+{"label": "tax_form", "pattern": "Form 944"}
+{"label": "tax_form", "pattern": "Form 8949"}
+{"label": "tax_form", "pattern": "Form 4506-T"}
+{"label": "tax_form", "pattern": "Schedule A"}
+{"label": "tax_form", "pattern": "Schedule B"}
+{"label": "tax_form", "pattern": "Schedule C"}
+{"label": "tax_form", "pattern": "Schedule D"}
+{"label": "tax_form", "pattern": "Schedule E"}
+{"label": "tax_form", "pattern": "Schedule K-1"}
+{"label": "tax_form", "pattern": "Form 16"}
+{"label": "tax_form", "pattern": "Form 16A"}
+{"label": "tax_form", "pattern": "Form 26AS"}
+{"label": "tax_form", "pattern": "Form ITR-1"}
+{"label": "tax_form", "pattern": "Form ITR-2"}
+{"label": "tax_form", "pattern": "Form ITR-3"}
+{"label": "tax_form", "pattern": "Form ITR-4"}
+{"label": "tax_form", "pattern": "Form 15G"}
+{"label": "tax_form", "pattern": "Form 15H"}
+{"label": "tax_form", "pattern": "Form GST R-1"}
+{"label": "tax_form", "pattern": "Form GST R-3B"}
+{"label": "tax_form", "pattern": "Form GSTR-9"}

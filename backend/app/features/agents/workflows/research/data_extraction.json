@@ -1,0 +1,77 @@
+{
+  "name": "data_extraction",
+  "vertical": "research",
+  "description": "Extract structured data tables from research papers for meta-analysis",
+  "rag_config": {
+    "enabled": true,
+    "top_k": 15,
+    "rerank": true,
+    "min_score": 0.3,
+    "context_max_tokens": 6000
+  },
+  "steps": [
+    {
+      "agent": "classifier",
+      "name": "classify_paper",
+      "config": {
+        "detect": "document_type"
+      },
+      "transitions": [
+        {
+          "default": "retrieve_context"
+        }
+      ]
+    },
+    {
+      "agent": "retriever",
+      "name": "retrieve_context",
+      "config": {
+        "queries": [
+          "data tables results statistics",
+          "measurements outcomes variables"
+        ],
+        "top_k": 15,
+        "scope": "document_ids"
+      },
+      "transitions": [
+        {
+          "default": "extract_data_tables"
+        }
+      ]
+    },
+    {
+      "agent": "extractor",
+      "name": "extract_data_tables",
+      "config": {
+        "schema": "data_table_fields",
+        "use_rag_context": true
+      },
+      "transitions": [
+        {
+          "default": "generate_extraction_report"
+        }
+      ]
+    },
+    {
+      "agent": "generator",
+      "name": "generate_extraction_report",
+      "config": {
+        "template": "data_extraction_report",
+        "format": "structured_json",
+        "use_rag_context": true,
+        "section_blueprint": [
+          {"type": "header", "source": "llm", "title": "Data Extraction Report"},
+          {"type": "table", "source": "extract_data_tables.tables", "title": "Extracted Tables"},
+          {"type": "list", "source": "extract_data_tables.figures", "title": "Extracted Figures"},
+          {"type": "metric", "source": "llm", "title": "Total Data Points", "label": "Data Points"},
+          {"type": "text", "source": "llm", "title": "Data Quality Assessment"},
+          {"type": "alert", "source": "llm", "title": "Data Notes"},
+          {"type": "chart_bar", "source": "llm", "title": "Data Distribution"},
+          {"type": "key_value", "source": "llm", "title": "Dataset Overview"}
+        ]
+      }
+    }
+  ],
+  "reference_packs": [],
+  "output_schema": "data_table_fields"
+}

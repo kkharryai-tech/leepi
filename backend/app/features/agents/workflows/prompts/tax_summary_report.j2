@@ -1,0 +1,84 @@
+Generate a comprehensive tax summary report based on the following extracted tax document data and IRS category matches.
+
+## Document Classification
+
+{% set tax_class = classify_tax_doc or {} %}
+- **Document Type**: {{ tax_class.type | default('Unknown') }}
+- **Confidence**: {{ tax_class.confidence | default('N/A') }}
+
+## Extracted Tax Data
+
+{% if tax_class.type | default('') == 'w2' %}
+### W-2 Wage and Tax Statement
+{% set w2 = extract_w2 or {} %}
+- **Employer**: {{ w2.employer_name | default('N/A') }}
+- **Employer EIN**: {{ w2.employer_ein | default('N/A') }}
+- **Employee Name**: {{ w2.employee_name | default('N/A') }}
+- **Employee SSN (last 4)**: {{ w2.ssn_last4 | default('N/A') }}
+- **Wages (Box 1)**: {{ w2.wages | default('N/A') }}
+- **Federal Tax Withheld (Box 2)**: {{ w2.federal_tax_withheld | default('N/A') }}
+- **Social Security Wages (Box 3)**: {{ w2.social_security_wages | default('N/A') }}
+- **Social Security Tax (Box 4)**: {{ w2.social_security_tax | default('N/A') }}
+- **Medicare Wages (Box 5)**: {{ w2.medicare_wages | default('N/A') }}
+- **Medicare Tax (Box 6)**: {{ w2.medicare_tax | default('N/A') }}
+- **State**: {{ w2.state | default('N/A') }}
+- **State Wages**: {{ w2.state_wages | default('N/A') }}
+- **State Tax Withheld**: {{ w2.state_tax_withheld | default('N/A') }}
+{% elif tax_class.type | default('') == '1099' %}
+### 1099 Income Statement
+{% set f1099 = extract_1099 or {} %}
+- **Payer Name**: {{ f1099.payer_name | default('N/A') }}
+- **Payer TIN**: {{ f1099.payer_tin | default('N/A') }}
+- **Recipient Name**: {{ f1099.recipient_name | default('N/A') }}
+- **1099 Type**: {{ f1099.form_type | default('N/A') }}
+- **Nonemployee Compensation**: {{ f1099.nonemployee_compensation | default('N/A') }}
+- **Other Income**: {{ f1099.other_income | default('N/A') }}
+- **Federal Tax Withheld**: {{ f1099.federal_tax_withheld | default('N/A') }}
+- **State Tax Withheld**: {{ f1099.state_tax_withheld | default('N/A') }}
+{% else %}
+### General Financial Data
+{% set financials = extract_financials or {} %}
+- **Total Income**: {{ financials.total_income | default('N/A') }}
+- **Total Deductions**: {{ financials.total_deductions | default('N/A') }}
+- **Taxable Income**: {{ financials.taxable_income | default('N/A') }}
+- **Tax Liability**: {{ financials.tax_liability | default('N/A') }}
+
+#### Income Sources
+{% for source in (financials.income_sources or []) %}
+- {{ source.type | default('N/A') }}: {{ source.amount | default('N/A') }}{% if source.payer is defined %} (from {{ source.payer }}){% endif %}
+{% endfor %}
+{% if not (financials.income_sources or []) %}
+No income sources extracted.
+{% endif %}
+
+#### Deductions
+{% for ded in (financials.deductions or []) %}
+- {{ ded.description | default('N/A') }}: {{ ded.amount | default('N/A') }} ({{ ded.category | default('Uncategorized') }})
+{% endfor %}
+{% if not (financials.deductions or []) %}
+No deductions extracted.
+{% endif %}
+{% endif %}
+
+## IRS Category Matches
+
+{% set irs = match_irs_categories or {} %}
+{% for match in (irs.matched_categories or []) %}
+- **{{ match.category | default('N/A') }}** (IRS Code: {{ match.code | default('N/A') }}): {{ match.description | default('N/A') }} - Amount: {{ match.amount | default('N/A') }}
+{% endfor %}
+{% if not (irs.matched_categories or []) %}
+No IRS category matches found.
+{% endif %}
+
+## Instructions
+
+Using the extracted tax data and IRS category matches above, generate a tax summary report in markdown with the following sections:
+
+1. **Tax Document Summary** - Identify the document type and provide a one-paragraph overview of the key financial figures.
+2. **Income Analysis** - Break down all income sources with amounts, categorized by type (wages, self-employment, investment, etc.).
+3. **Withholding Summary** - Summarize federal, state, Social Security, and Medicare taxes already withheld.
+4. **Deduction Opportunities** - List matched IRS deduction categories and suggest any commonly missed deductions based on the income profile.
+5. **Estimated Tax Position** - Based on income and withholdings, provide a rough estimate of whether the taxpayer may owe additional tax or expect a refund.
+6. **Action Items** - List specific next steps the taxpayer should take (e.g., gather additional forms, verify amounts, consult a CPA for specific situations).
+
+Format the output as clean markdown with headers, tables where appropriate, and bullet points. Include a disclaimer that this is an automated summary and not professional tax advice.

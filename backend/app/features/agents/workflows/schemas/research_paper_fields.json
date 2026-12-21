@@ -1,0 +1,73 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ResearchPaperFields",
+  "description": "Extracted metadata and key content from a scientific or academic research paper",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Full title of the research paper"
+    },
+    "authors": {
+      "type": "array",
+      "description": "List of authors who contributed to the paper",
+      "items": {
+        "type": "string",
+        "description": "Author name in 'First Last' or 'Last, First' format"
+      }
+    },
+    "abstract": {
+      "type": "string",
+      "description": "The paper's abstract summarizing the research"
+    },
+    "methodology": {
+      "type": "string",
+      "description": "Summary of the research methodology used in the study"
+    },
+    "key_findings": {
+      "type": "array",
+      "description": "List of the paper's main findings and results",
+      "items": {
+        "type": "string",
+        "description": "A key finding or result from the research"
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "description": "Limitations and caveats acknowledged by the authors",
+      "items": {
+        "type": "string",
+        "description": "A limitation or caveat of the study"
+      }
+    },
+    "journal": {
+      "type": "string",
+      "description": "Name of the journal or conference where the paper was published"
+    },
+    "year": {
+      "type": "string",
+      "description": "Year of publication (e.g., '2024')"
+    },
+    "doi": {
+      "type": "string",
+      "description": "Digital Object Identifier for the paper"
+    },
+    "citations_count": {
+      "type": "integer",
+      "description": "Number of times this paper has been cited by other works"
+    }
+  },
+  "required": [
+    "title",
+    "authors",
+    "abstract",
+    "methodology",
+    "key_findings",
+    "limitations",
+    "journal",
+    "year",
+    "doi",
+    "citations_count"
+  ],
+  "additionalProperties": false
+}

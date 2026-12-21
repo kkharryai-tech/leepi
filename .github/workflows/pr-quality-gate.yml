@@ -1,0 +1,92 @@
+name: PR Quality Gate
+
+on:
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  backend-lint:
+    name: Backend Lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+      - name: Install linters
+        run: pip install ruff==0.4.4 mypy==1.10.0 pydantic sqlalchemy fastapi
+      - name: Ruff check
+        run: ruff check backend/app/
+      - name: Ruff format check
+        run: ruff format --check backend/app/
+      - name: MyPy
+        run: cd backend && mypy app/ --ignore-missing-imports --no-error-summary
+
+  backend-tests:
+    name: Backend Unit Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+      - name: Install dependencies
+        run: pip install -r backend/requirements.txt
+      - name: Run unit tests with coverage
+        run: >-
+          cd backend && python -m pytest
+          -m "not slow and not e2e and not deep and not pipeline and not integration"
+          -x --tb=short -q
+          --cov=app --cov-report=term-missing --cov-report=xml:coverage.xml
+          --cov-fail-under=100
+      - name: Upload coverage report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-report
+          path: backend/coverage.xml
+
+  frontend-lint-test:
+    name: Frontend Lint + Tests
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Install dependencies
+        run: npm ci
+      - name: Lint
+        run: npm run lint
+      - name: Unit tests
+        run: npm run test -- --run
+      - name: Build check
+        run: npm run build
+
+  type-check:
+    name: Type Check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+      - name: Install dependencies
+        run: pip install -r backend/requirements.txt
+      - name: Run type checker
+        run: cd backend && python scripts/check_types.py --quick

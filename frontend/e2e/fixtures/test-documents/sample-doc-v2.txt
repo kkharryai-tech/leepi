@@ -1,0 +1,29 @@
+Leepi.ai Test Document - Updated Version
+
+This is a MODIFIED sample document for E2E testing.
+It contains multiple paragraphs of text with significant changes.
+
+Section 1: Introduction
+The purpose of this document is to verify upload and processing.
+Leepi.ai can parse this content and create searchable chunks.
+
+Section 2: Content (Updated)
+This section has been UPDATED with NEW content.
+We now include additional information about the diff functionality.
+Added a new line here for diff detection testing.
+
+Section 3: Technical Details (Revised)
+The document processing pipeline now includes:
+- Text extraction with OCR support
+- Semantic chunk generation
+- Multi-model vector embedding
+- Storage in Qdrant with metadata
+- Real-time indexing
+
+Section 4: New Analytics Section
+This entirely new section was added in version 2.
+It covers analytics and usage tracking features.
+
+Section 5: Conclusion
+This updated document serves as a comparison target for diff testing.
+The changes help verify the diff visualization works correctly.

@@ -1,0 +1,15 @@
+{
+  "name": "Drug Interaction and Safety Check",
+  "items": [
+    {"requirement": "No duplicate therapy detected", "category": "duplicates"},
+    {"requirement": "No known contraindications between medications", "category": "contraindications"},
+    {"requirement": "Dose within recommended range for each medication", "category": "dosing"},
+    {"requirement": "Allergy cross-check performed against medication list", "category": "allergies"},
+    {"requirement": "Renal dose adjustment considered if applicable", "category": "organ_function"},
+    {"requirement": "Hepatic dose adjustment considered if applicable", "category": "organ_function"},
+    {"requirement": "Pregnancy category reviewed if applicable", "category": "special_populations"},
+    {"requirement": "Age-appropriate dosing verified", "category": "special_populations"},
+    {"requirement": "Drug-food interactions noted", "category": "interactions"},
+    {"requirement": "Drug-drug interactions flagged with severity", "category": "interactions"}
+  ]
+}

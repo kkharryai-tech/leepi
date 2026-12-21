@@ -1,0 +1,7 @@
+# Shared config for all services with rootDirectory=backend.
+# Per-service settings (dockerfilePath, healthcheckPath) are set via
+# Railway service-level config (API/dashboard) to avoid conflicts:
+#   llm: Dockerfile, /health/ready
+#   celery-worker: Dockerfile.worker, no healthcheck
+[build]
+builder = "DOCKERFILE"

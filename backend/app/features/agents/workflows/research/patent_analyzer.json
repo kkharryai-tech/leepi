@@ -1,0 +1,86 @@
+{
+  "name": "patent_analyzer",
+  "vertical": "research",
+  "description": "Extract patent claims, prior art references, and generate analysis",
+  "rag_config": {
+    "enabled": true,
+    "top_k": 15,
+    "rerank": true,
+    "min_score": 0.3,
+    "context_max_tokens": 6000
+  },
+  "steps": [
+    {
+      "agent": "retriever",
+      "name": "retrieve_context",
+      "config": {
+        "queries": [
+          "patent claims independent dependent",
+          "prior art references citations",
+          "abstract description embodiments"
+        ],
+        "top_k": 15,
+        "scope": "document_ids"
+      },
+      "transitions": [
+        {
+          "default": "extract_patent_claims"
+        }
+      ]
+    },
+    {
+      "agent": "extractor",
+      "name": "extract_patent_claims",
+      "config": {
+        "schema": "patent_fields",
+        "use_rag_context": true
+      },
+      "transitions": [
+        {
+          "default": "cross_reference_prior_art"
+        }
+      ]
+    },
+    {
+      "agent": "cross_referencer",
+      "name": "cross_reference_prior_art",
+      "config": {
+        "pack_name": "naics",
+        "entity_key": "extracted_entities.claims",
+        "entity_field": "description"
+      },
+      "transitions": [
+        {
+          "default": "generate_patent_analysis"
+        }
+      ]
+    },
+    {
+      "agent": "generator",
+      "name": "generate_patent_analysis",
+      "config": {
+        "template": "patent_analysis",
+        "format": "structured_json",
+        "use_rag_context": true,
+        "section_blueprint": [
+          {"type": "header", "source": "llm", "title": "Patent Analysis"},
+          {"type": "key_value", "source": "extract_patent_claims", "title": "Patent Details", "fields": ["patent_number", "title", "assignee", "filing_date", "grant_date"]},
+          {"type": "list", "source": "extract_patent_claims.inventors", "title": "Inventors"},
+          {"type": "text", "source": "extract_patent_claims.abstract", "title": "Abstract"},
+          {"type": "table", "source": "extract_patent_claims.claims", "title": "Patent Claims"},
+          {"type": "list", "source": "extract_patent_claims.classification_codes", "title": "Classification Codes"},
+          {"type": "metric", "source": "llm", "title": "Total Claims", "label": "Claims"},
+          {"type": "citation", "source": "extract_patent_claims.prior_art_refs", "title": "Prior Art References"},
+          {"type": "alert", "source": "llm", "title": "Patent Assessment"},
+          {"type": "text", "source": "llm", "title": "Analysis Summary"},
+          {"type": "chart_bar", "source": "llm", "title": "Patent Landscape"},
+          {"type": "chart_pie", "source": "llm", "title": "Claims Distribution"}
+        ]
+      }
+    }
+  ],
+  "reference_packs": [
+    "naics"
+  ],
+  "output_schema": "patent_analysis"
+}

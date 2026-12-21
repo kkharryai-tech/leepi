@@ -1,0 +1,53 @@
+{
+  "name": "methodology_reviewer",
+  "vertical": "research",
+  "description": "Extract and evaluate research methodology, flag potential issues",
+  "steps": [
+    {
+      "agent": "extractor",
+      "name": "extract_methodology",
+      "config": {
+        "schema": "methodology_fields"
+      },
+      "transitions": [
+        {
+          "default": "check_methodology"
+        }
+      ]
+    },
+    {
+      "agent": "checklist",
+      "name": "check_methodology",
+      "config": {
+        "checklist": "methodology_quality"
+      },
+      "transitions": [
+        {
+          "default": "generate_review"
+        }
+      ]
+    },
+    {
+      "agent": "generator",
+      "name": "generate_review",
+      "config": {
+        "template": "methodology_review",
+        "format": "structured_json",
+        "section_blueprint": [
+          {"type": "header", "source": "llm", "title": "Methodology Review"},
+          {"type": "key_value", "source": "extract_methodology", "title": "Study Design", "fields": ["study_design", "sample_size", "sampling_method", "data_collection", "ethical_approval"]},
+          {"type": "metric", "source": "extract_methodology.sample_size", "title": "Sample Size", "label": "N"},
+          {"type": "list", "source": "extract_methodology.variables", "title": "Variables"},
+          {"type": "list", "source": "extract_methodology.analysis_methods", "title": "Analysis Methods"},
+          {"type": "list", "source": "extract_methodology.limitations", "title": "Limitations"},
+          {"type": "checklist", "source": "llm", "title": "Methodology Quality Assessment"},
+          {"type": "text", "source": "llm", "title": "Review Commentary"},
+          {"type": "alert", "source": "llm", "title": "Methodology Concerns"},
+          {"type": "table", "source": "llm", "title": "Methodology Comparison"}
+        ]
+      }
+    }
+  ],
+  "reference_packs": [],
+  "output_schema": "methodology_review"
+}

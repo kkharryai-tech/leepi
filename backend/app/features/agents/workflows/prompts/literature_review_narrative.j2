@@ -1,0 +1,82 @@
+Generate a **Literature Review Narrative** in markdown format that synthesizes the following extracted research paper data into a cohesive academic review.
+
+## Extracted Paper Fields
+
+{% for paper in extract_paper_fields | default([]) if paper is mapping %}
+### Paper {{ loop.index }}: {{ paper.title | default('Untitled') }}
+- **Authors**: {{ paper.authors | default([]) | join(', ') }}
+- **Journal**: {{ paper.journal | default('N/A') }} ({{ paper.year | default('N/A') }})
+- **DOI**: {{ paper.doi | default('N/A') }}
+- **Citations**: {{ paper.citations_count | default('N/A') }}
+
+**Abstract:**
+{{ paper.abstract | default('No abstract available.') }}
+
+**Methodology:**
+{{ paper.methodology | default('No methodology description available.') }}
+
+**Key Findings:**
+{% for finding in (paper.key_findings or []) %}
+- {{ finding }}
+{% endfor %}
+
+**Limitations:**
+{% for limitation in (paper.limitations or []) %}
+- {{ limitation }}
+{% endfor %}
+{% endfor %}
+
+{% if extract_paper_fields is not mapping and extract_paper_fields is not iterable %}
+### Single Paper: {{ extract_paper_fields.title | default('Untitled') }}
+- **Authors**: {{ extract_paper_fields.authors | default([]) | join(', ') }}
+- **Journal**: {{ extract_paper_fields.journal | default('N/A') }} ({{ extract_paper_fields.year | default('N/A') }})
+- **DOI**: {{ extract_paper_fields.doi | default('N/A') }}
+
+**Abstract:**
+{{ extract_paper_fields.abstract | default('No abstract available.') }}
+
+**Methodology:**
+{{ extract_paper_fields.methodology | default('No methodology description available.') }}
+
+**Key Findings:**
+{% for finding in (extract_paper_fields.key_findings or []) %}
+- {{ finding }}
+{% endfor %}
+
+**Limitations:**
+{% for limitation in (extract_paper_fields.limitations or []) %}
+- {{ limitation }}
+{% endfor %}
+{% endif %}
+
+## Instructions
+
+Using the extracted paper data above, generate a literature review narrative with the following sections:
+
+1. **Introduction** -- Open with a 3-5 sentence overview of the research area covered by these papers. Identify the overarching research question or theme that connects them. State the purpose and scope of this review.
+
+2. **Thematic Synthesis** -- Instead of reviewing papers one by one, organize the review by themes or research questions. For each theme:
+   - Identify which papers contribute to this theme
+   - Synthesize their findings, noting areas of agreement and disagreement
+   - Compare methodological approaches across papers studying similar questions
+   - Use parenthetical citations (Author, Year) throughout
+
+3. **Methodological Overview** -- Compare and contrast the methodologies used across the papers:
+   - Study designs (experimental, observational, qualitative, mixed methods)
+   - Sample sizes and sampling approaches
+   - Analytical methods
+   - Identify methodological strengths and weaknesses in the body of literature
+
+4. **Key Findings Summary** -- Create a consolidated summary of the most significant findings across all papers. Present them in order of importance or strength of evidence. Use a markdown table with columns: Finding, Supporting Papers, Strength of Evidence (Strong/Moderate/Weak), Consistency Across Studies.
+
+5. **Gaps and Limitations** -- Identify:
+   - Common limitations shared across multiple papers
+   - Gaps in the current research that none of the papers address
+   - Contradictions or conflicting findings between papers
+   - Populations, contexts, or variables that remain understudied
+
+6. **Future Research Directions** -- Based on the identified gaps and limitations, suggest 3-5 specific research questions or studies that would advance this field.
+
+7. **Conclusion** -- Provide a 3-5 sentence conclusion summarizing the state of knowledge in this area, the most robust findings, and the most pressing research needs.
+
+Format the output as clean academic markdown. Use formal academic writing style with proper in-text citations (Author, Year). Avoid first person. Use hedging language appropriately (e.g., "suggests," "indicates," "may").

@@ -1,0 +1,94 @@
+{
+  "name": "medication_review",
+  "vertical": "healthcare",
+  "description": "Extract medications from records, cross-reference FDA drug database for interactions",
+  "rag_config": {
+    "enabled": true,
+    "top_k": 15,
+    "rerank": true,
+    "min_score": 0.4,
+    "context_max_tokens": 6000
+  },
+  "steps": [
+    {
+      "agent": "retriever",
+      "name": "retrieve_context",
+      "config": {
+        "queries": [
+          "medications prescriptions dosages",
+          "drug interactions allergies contraindications"
+        ],
+        "top_k": 15,
+        "scope": "document_ids"
+      },
+      "transitions": [
+        {
+          "default": "extract_medications"
+        }
+      ]
+    },
+    {
+      "agent": "extractor",
+      "name": "extract_medications",
+      "config": {
+        "schema": "medication_list",
+        "use_rag_context": true
+      },
+      "transitions": [
+        {
+          "default": "match_fda"
+        }
+      ]
+    },
+    {
+      "agent": "cross_referencer",
+      "name": "match_fda",
+      "config": {
+        "pack_name": "fda_drugs",
+        "entity_key": "extracted_entities.medications",
+        "entity_field": "name"
+      },
+      "transitions": [
+        {
+          "default": "check_interactions"
+        }
+      ]
+    },
+    {
+      "agent": "checklist",
+      "name": "check_interactions",
+      "config": {
+        "checklist": "drug_interaction_check"
+      },
+      "transitions": [
+        {
+          "default": "generate_review"
+        }
+      ]
+    },
+    {
+      "agent": "generator",
+      "name": "generate_review",
+      "config": {
+        "template": "medication_review",
+        "format": "structured_json",
+        "use_rag_context": true,
+        "section_blueprint": [
+          {"type": "header", "source": "llm", "title": "Medication Review"},
+          {"type": "table", "source": "extract_medications.medications", "title": "Current Medications"},
+          {"type": "list", "source": "extract_medications.allergies", "title": "Known Allergies"},
+          {"type": "alert", "source": "llm", "title": "Drug Interactions & Warnings"},
+          {"type": "checklist", "source": "llm", "title": "Medication Appropriateness"},
+          {"type": "metric", "source": "llm", "title": "Total Medications", "label": "Active Medications"},
+          {"type": "text", "source": "llm", "title": "Review Summary"},
+          {"type": "chart_pie", "source": "llm", "title": "Medication Distribution"},
+          {"type": "key_value", "source": "llm", "title": "Patient Overview"}
+        ]
+      }
+    }
+  ],
+  "reference_packs": [
+    "fda_drugs"
+  ],
+  "output_schema": "medication_review"
+}

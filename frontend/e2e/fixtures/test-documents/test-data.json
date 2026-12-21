@@ -1,0 +1,9 @@
+{
+  "company": "Leepi.ai",
+  "quarter": "Q3 2024",
+  "metrics": {
+    "revenue": 2500000,
+    "users": 15000,
+    "documents_processed": 2300000
+  }
+}

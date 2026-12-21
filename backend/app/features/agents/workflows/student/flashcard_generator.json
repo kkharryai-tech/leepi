@@ -1,0 +1,29 @@
+{
+  "name": "flashcard_generator",
+  "vertical": "student",
+  "description": "Extract key concepts from study material, generate Q&A flashcards",
+  "steps": [
+    {
+      "agent": "extractor",
+      "name": "extract_concepts",
+      "config": {
+        "schema": "study_guide"
+      },
+      "transitions": [
+        {
+          "default": "generate_flashcards"
+        }
+      ]
+    },
+    {
+      "agent": "generator",
+      "name": "generate_flashcards",
+      "config": {
+        "template": "flashcard_set",
+        "format": "structured_json"
+      }
+    }
+  ],
+  "reference_packs": [],
+  "output_schema": "flashcard_set"
+}

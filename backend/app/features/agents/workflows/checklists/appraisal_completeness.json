@@ -1,0 +1,15 @@
+{
+  "name": "Appraisal Report Completeness",
+  "items": [
+    {"requirement": "Property identification and legal description included", "category": "identification"},
+    {"requirement": "Comparable sales provided with adjustments", "category": "comparables"},
+    {"requirement": "Minimum three comparable sales analyzed", "category": "comparables"},
+    {"requirement": "Property condition rated and described", "category": "condition"},
+    {"requirement": "Interior and exterior inspection documented", "category": "condition"},
+    {"requirement": "Appraised value reconciled from approaches used", "category": "valuation"},
+    {"requirement": "Cost approach, sales comparison, or income approach applied", "category": "valuation"},
+    {"requirement": "Photos of subject property included", "category": "documentation"},
+    {"requirement": "Location map and comparable sales map provided", "category": "documentation"},
+    {"requirement": "Appraiser certification and license number included", "category": "certification"}
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ClosingFields",
+  "description": "Extracted fields from a real estate closing statement or settlement document (HUD-1/CD)",
+  "type": "object",
+  "properties": {
+    "closing_date": {
+      "type": "string",
+      "description": "Date of the closing in ISO 8601 format (YYYY-MM-DD)"
+    },
+    "buyer": {
+      "type": "object",
+      "description": "Information about the buyer at closing",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Full legal name of the buyer"
+        },
+        "address": {
+          "type": "string",
+          "description": "Mailing address of the buyer"
+        }
+      },
+      "required": ["name", "address"],
+      "additionalProperties": false
+    },
+    "seller": {
+      "type": "object",
+      "description": "Information about the seller at closing",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Full legal name of the seller"
+        },
+        "address": {
+          "type": "string",
+          "description": "Mailing address of the seller"
+        }
+      },
+      "required": ["name", "address"],
+      "additionalProperties": false
+    },
+    "property": {
+      "type": "string",
+      "description": "Full address of the property being transferred"
+    },
+    "purchase_price": {
+      "type": "number",
+      "description": "Final purchase price of the property in dollars"
+    },
+    "loan_amount": {
+      "type": "number",
+      "description": "Total loan amount being financed in dollars"
+    },
+    "closing_costs": {
+      "type": "array",
+      "description": "Itemized list of closing costs and fees",
+      "items": {
+        "type": "object",
+        "description": "An individual closing cost line item",
+        "properties": {
+          "description": {
+            "type": "string",
+            "description": "Description of the closing cost (e.g., title insurance, recording fee, appraisal fee)"
+          },
+          "amount": {
+            "type": "number",
+            "description": "Amount of the closing cost in dollars"
+          }
+        },
+        "required": ["description", "amount"],
+        "additionalProperties": false
+      }
+    },
+    "prorations": {
+      "type": "array",
+      "description": "Itemized list of prorated amounts between buyer and seller",
+      "items": {
+        "type": "object",
+        "description": "A prorated item at closing",
+        "properties": {
+          "description": {
+            "type": "string",
+            "description": "Description of the prorated item (e.g., property taxes, HOA dues, insurance)"
+          },
+          "amount": {
+            "type": "number",
+            "description": "Prorated amount in dollars (positive = credit to buyer, negative = charge to buyer)"
+          }
+        },
+        "required": ["description", "amount"],
+        "additionalProperties": false
+      }
+    },
+    "documents_required": {
+      "type": "array",
+      "description": "List of documents required for the closing",
+      "items": {
+        "type": "string",
+        "description": "A required closing document (e.g., deed, mortgage note, title insurance policy)"
+      }
+    }
+  },
+  "required": [
+    "closing_date",
+    "buyer",
+    "seller",
+    "property",
+    "purchase_price",
+    "loan_amount",
+    "closing_costs",
+    "prorations",
+    "documents_required"
+  ],
+  "additionalProperties": false
+}

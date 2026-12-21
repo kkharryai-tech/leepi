@@ -1,0 +1,1 @@
+"""App-level tests for main.py and application startup."""

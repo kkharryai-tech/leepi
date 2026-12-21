@@ -1,0 +1,46 @@
+{"label": "currency", "pattern": "USD"}
+{"label": "currency", "pattern": "EUR"}
+{"label": "currency", "pattern": "GBP"}
+{"label": "currency", "pattern": "JPY"}
+{"label": "currency", "pattern": "INR"}
+{"label": "currency", "pattern": "CNY"}
+{"label": "currency", "pattern": "AUD"}
+{"label": "currency", "pattern": "CAD"}
+{"label": "currency", "pattern": "CHF"}
+{"label": "currency", "pattern": "KRW"}
+{"label": "currency", "pattern": "BRL"}
+{"label": "currency", "pattern": "RUB"}
+{"label": "currency", "pattern": "MXN"}
+{"label": "currency", "pattern": "SGD"}
+{"label": "currency", "pattern": "HKD"}
+{"label": "currency", "pattern": "NOK"}
+{"label": "currency", "pattern": "SEK"}
+{"label": "currency", "pattern": "DKK"}
+{"label": "currency", "pattern": "NZD"}
+{"label": "currency", "pattern": "ZAR"}
+{"label": "currency", "pattern": "THB"}
+{"label": "currency", "pattern": "MYR"}
+{"label": "currency", "pattern": "IDR"}
+{"label": "currency", "pattern": "PHP"}
+{"label": "currency", "pattern": "VND"}
+{"label": "currency", "pattern": "TWD"}
+{"label": "currency", "pattern": "US Dollar"}
+{"label": "currency", "pattern": "Euro"}
+{"label": "currency", "pattern": "British Pound"}
+{"label": "currency", "pattern": "Japanese Yen"}
+{"label": "currency", "pattern": "Indian Rupee"}
+{"label": "currency", "pattern": "Chinese Yuan"}
+{"label": "currency", "pattern": "Australian Dollar"}
+{"label": "currency", "pattern": "Canadian Dollar"}
+{"label": "currency", "pattern": "Swiss Franc"}
+{"label": "currency", "pattern": "Bitcoin"}
+{"label": "currency", "pattern": "Ethereum"}
+{"label": "currency", "pattern": "BTC"}
+{"label": "currency", "pattern": "ETH"}
+{"label": "currency", "pattern": "USDT"}
+{"label": "currency", "pattern": "USDC"}
+{"label": "currency", "pattern": "Rupee"}
+{"label": "currency", "pattern": "Dollar"}
+{"label": "currency", "pattern": "Pound"}
+{"label": "currency", "pattern": "Yen"}
+{"label": "currency", "pattern": "Won"}

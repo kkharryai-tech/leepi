@@ -1,0 +1,63 @@
+Generate a **Comprehensive Study Guide** in markdown format based on the following extracted topics and reference material matches.
+
+## Extracted Topics
+
+- **Course**: {{ extract_topics.course_name | default('N/A') }}
+- **Chapter Range**: {{ extract_topics.chapter_range | default('N/A') }}
+
+### Topic Breakdown
+{% for topic in (extract_topics.topics or []) %}
+#### {{ topic.name | default('Untitled Topic') }}
+
+**Subtopics:**
+{% for subtopic in (topic.subtopics or []) %}
+- {{ subtopic }}
+{% endfor %}
+
+**Learning Objectives:**
+{% for objective in (topic.learning_objectives or []) %}
+- {{ objective }}
+{% endfor %}
+
+**Key Terms:**
+{% for term in (topic.key_terms or []) %}
+- {{ term }}
+{% endfor %}
+{% endfor %}
+{% if not (extract_topics.topics or []) %}
+No topics were extracted from the course material.
+{% endif %}
+
+## OpenStax Reference Matches
+{% if match_openstax %}
+{% for match in (match_openstax.matches or []) %}
+- **{{ match.reference | default('Unknown ref') }}**: {{ match.description | default('No description') }} (Relevance: {{ match.score | default('N/A') }})
+{% endfor %}
+{% else %}
+No OpenStax reference matches were found.
+{% endif %}
+
+## Instructions
+
+Using the extracted topics and reference material above, generate a comprehensive study guide with the following sections:
+
+1. **Course Overview** -- Provide a 3-5 sentence introduction to the material covered, placing the topics in context within the broader subject area. Mention the chapter range and overall learning goals.
+
+2. **Topic-by-Topic Study Sections** -- For EACH topic, create a dedicated section containing:
+   - **Summary**: A clear 3-5 sentence explanation of the topic suitable for a student encountering it for the first time
+   - **Key Concepts Explained**: Take each key term and provide a student-friendly definition with a concrete example
+   - **How It Connects**: Explain how this topic relates to other topics in the guide (building conceptual links)
+   - **Common Mistakes**: List 2-3 common misconceptions or errors students make with this material
+   - **Study Tips**: Provide 2-3 specific study strategies for mastering this topic (mnemonics, practice problems, visualization techniques)
+
+3. **Concept Map** -- Describe (in text form) how the major topics connect to each other. Use arrows or relationships like "Topic A depends on Topic B" or "Topic C is an application of Topic D."
+
+4. **Key Terms Glossary** -- Compile all key terms across all topics into a single alphabetized glossary with concise definitions.
+
+5. **Practice Questions** -- Generate 2-3 practice questions per topic at varying difficulty levels. Include brief answers or answer guidelines.
+
+6. **Recommended Study Plan** -- Suggest an order for studying the topics (which may differ from the textbook order) based on prerequisite dependencies. Suggest time allocations based on topic complexity.
+
+7. **Additional Resources** -- If OpenStax references were matched, incorporate them as supplementary reading suggestions for each relevant topic.
+
+Format the output as clean markdown with clear headers and subheaders for easy navigation. Use bold for key terms on first mention. Use bullet points and numbered lists for scannability.

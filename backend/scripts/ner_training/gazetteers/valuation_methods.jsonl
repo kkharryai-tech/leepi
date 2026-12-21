@@ -1,0 +1,32 @@
+{"label": "financial_metric", "pattern": "DCF"}
+{"label": "financial_metric", "pattern": "discounted cash flow"}
+{"label": "financial_metric", "pattern": "comparable companies analysis"}
+{"label": "financial_metric", "pattern": "comps"}
+{"label": "financial_metric", "pattern": "trading multiples"}
+{"label": "financial_metric", "pattern": "precedent transactions"}
+{"label": "financial_metric", "pattern": "transaction multiples"}
+{"label": "financial_metric", "pattern": "sum-of-the-parts"}
+{"label": "financial_metric", "pattern": "SOTP"}
+{"label": "financial_metric", "pattern": "breakup value"}
+{"label": "financial_metric", "pattern": "dividend discount model"}
+{"label": "financial_metric", "pattern": "DDM"}
+{"label": "financial_metric", "pattern": "Gordon growth model"}
+{"label": "financial_metric", "pattern": "residual income model"}
+{"label": "financial_metric", "pattern": "EVA"}
+{"label": "financial_metric", "pattern": "economic value added"}
+{"label": "financial_metric", "pattern": "terminal value"}
+{"label": "financial_metric", "pattern": "exit multiple"}
+{"label": "financial_metric", "pattern": "cap rate"}
+{"label": "financial_metric", "pattern": "capitalization rate"}
+{"label": "financial_metric", "pattern": "net asset value"}
+{"label": "financial_metric", "pattern": "adjusted book value"}
+{"label": "financial_metric", "pattern": "replacement cost"}
+{"label": "financial_metric", "pattern": "liquidation value"}
+{"label": "financial_metric", "pattern": "leveraged buyout model"}
+{"label": "financial_metric", "pattern": "LBO model"}
+{"label": "financial_metric", "pattern": "accretion dilution analysis"}
+{"label": "financial_metric", "pattern": "football field chart"}
+{"label": "financial_metric", "pattern": "sensitivity table"}
+{"label": "financial_metric", "pattern": "weighted average cost of capital"}
+{"label": "financial_metric", "pattern": "unlevered free cash flow"}
+{"label": "financial_metric", "pattern": "levered free cash flow"}

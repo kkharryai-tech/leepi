@@ -1,0 +1,49 @@
+{
+  "type": "object",
+  "description": "Extracted laboratory test results with values, units, reference ranges, and flags from clinical documentation.",
+  "properties": {
+    "lab_results": {
+      "type": "array",
+      "description": "List of individual laboratory test results extracted from the document.",
+      "items": {
+        "type": "object",
+        "description": "A single laboratory test result with its value, unit, reference range, and abnormality flag.",
+        "properties": {
+          "test_name": {
+            "type": "string",
+            "description": "Name of the laboratory test (e.g., 'Hemoglobin', 'Troponin I', 'TSH', 'BUN')."
+          },
+          "value": {
+            "type": "string",
+            "description": "The measured value of the test result (e.g., '12.5', '0.04', '< 0.01'). Use string to preserve formatting and qualifiers."
+          },
+          "unit": {
+            "type": "string",
+            "description": "Unit of measurement for the test result (e.g., 'g/dL', 'ng/mL', 'mIU/L', 'mg/dL')."
+          },
+          "reference_range": {
+            "type": "string",
+            "description": "Normal reference range for the test (e.g., '12.0-16.0', '0.00-0.04', '< 5.0')."
+          },
+          "flag": {
+            "type": "string",
+            "description": "Abnormality flag indicating whether the result is within or outside the normal range.",
+            "enum": ["normal", "high", "low", "critical"]
+          }
+        },
+        "required": ["test_name", "value", "unit", "reference_range", "flag"],
+        "additionalProperties": false
+      }
+    },
+    "collection_date": {
+      "type": "string",
+      "description": "Date when the laboratory specimens were collected (e.g., '2024-03-15', 'March 15, 2024')."
+    },
+    "patient_id": {
+      "type": "string",
+      "description": "Patient identifier associated with the lab results, such as a medical record number (MRN) or encounter ID."
+    }
+  },
+  "required": ["lab_results", "collection_date", "patient_id"],
+  "additionalProperties": false
+}

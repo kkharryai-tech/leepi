@@ -1,0 +1,60 @@
+{
+    "templates": [
+        {
+            "name": "Scope of Services",
+            "category": "warranty",
+            "standard_text": "Consultant shall provide the Services described in the Statement of Work with reasonable skill and care consistent with industry standards.",
+            "risk_level_if_deviated": "high",
+            "guidance": "Clear scope prevents scope creep. Ensure deliverables are well-defined.",
+            "is_required": true
+        },
+        {
+            "name": "Fee Structure and Billing",
+            "category": "payment",
+            "standard_text": "Client shall pay Consultant's fees as specified in the Statement of Work, with invoices due within thirty (30) days of receipt.",
+            "risk_level_if_deviated": "medium",
+            "guidance": "Net-30 is standard. Document hourly rates, milestones, and expense policies.",
+            "is_required": true
+        },
+        {
+            "name": "Work Product Ownership",
+            "category": "ip_assignment",
+            "standard_text": "Upon full payment, all work product and deliverables shall become the exclusive property of Client, except for Consultant's pre-existing materials.",
+            "risk_level_if_deviated": "high",
+            "guidance": "Ensure IP assignment is contingent on payment. Protect pre-existing IP.",
+            "is_required": true
+        },
+        {
+            "name": "Independent Contractor Status",
+            "category": "other",
+            "standard_text": "Consultant is an independent contractor and not an employee. Consultant is responsible for all taxes and has no right to employee benefits.",
+            "risk_level_if_deviated": "high",
+            "guidance": "Critical for tax compliance. Avoid language suggesting employment relationship.",
+            "is_required": true
+        },
+        {
+            "name": "Limitation of Liability",
+            "category": "liability",
+            "standard_text": "Consultant's total liability shall not exceed the fees paid under the applicable Statement of Work, excluding willful misconduct.",
+            "risk_level_if_deviated": "high",
+            "guidance": "Cap liability to project fees. Consider professional liability insurance.",
+            "is_required": true
+        },
+        {
+            "name": "Confidentiality and Non-Disclosure",
+            "category": "confidentiality",
+            "standard_text": "Consultant shall maintain confidentiality of all Client information and shall not disclose to third parties without prior written consent.",
+            "risk_level_if_deviated": "medium",
+            "guidance": "Mutual NDA may be appropriate. Ensure confidentiality survives termination.",
+            "is_required": true
+        },
+        {
+            "name": "Termination and Transition",
+            "category": "termination",
+            "standard_text": "Either party may terminate with thirty (30) days written notice. Upon termination, Consultant shall provide reasonable transition assistance.",
+            "risk_level_if_deviated": "medium",
+            "guidance": "Include provisions for payment of work completed and return of materials.",
+            "is_required": false
+        }
+    ]
+}

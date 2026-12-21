@@ -1,0 +1,66 @@
+{
+  "name": "discharge_planner",
+  "vertical": "healthcare",
+  "description": "Generate discharge planning checklist from patient records",
+  "steps": [
+    {
+      "agent": "extractor",
+      "name": "extract_patient_info",
+      "config": {
+        "schema": "patient_demographics"
+      },
+      "transitions": [
+        {
+          "default": "extract_diagnoses"
+        }
+      ]
+    },
+    {
+      "agent": "extractor",
+      "name": "extract_diagnoses",
+      "config": {
+        "schema": "diagnosis_list"
+      },
+      "transitions": [
+        {
+          "default": "evaluate_discharge"
+        }
+      ]
+    },
+    {
+      "agent": "checklist",
+      "name": "evaluate_discharge",
+      "config": {
+        "checklist": "discharge_readiness"
+      },
+      "transitions": [
+        {
+          "default": "generate_plan"
+        }
+      ]
+    },
+    {
+      "agent": "generator",
+      "name": "generate_plan",
+      "config": {
+        "template": "discharge_plan",
+        "format": "structured_json",
+        "section_blueprint": [
+          {"type": "header", "source": "llm", "title": "Discharge Plan"},
+          {"type": "key_value", "source": "extract_patient_info", "title": "Patient Demographics", "flatten": true},
+          {"type": "table", "source": "extract_diagnoses.diagnoses", "title": "Diagnoses"},
+          {"type": "table", "source": "extract_diagnoses.procedures_performed", "title": "Procedures Performed"},
+          {"type": "list", "source": "extract_patient_info.allergies", "title": "Allergies"},
+          {"type": "list", "source": "extract_patient_info.current_medications", "title": "Current Medications"},
+          {"type": "list", "source": "extract_diagnoses.complications", "title": "Complications"},
+          {"type": "checklist", "source": "llm", "title": "Discharge Readiness"},
+          {"type": "alert", "source": "llm", "title": "Critical Discharge Notes"},
+          {"type": "text", "source": "llm", "title": "Follow-up Instructions"},
+          {"type": "metric", "source": "llm", "title": "Key Metrics"}
+        ]
+      }
+    }
+  ],
+  "reference_packs": [],
+  "output_schema": "discharge_plan"
+}

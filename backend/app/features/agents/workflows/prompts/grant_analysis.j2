@@ -1,0 +1,97 @@
+Generate a **Grant Proposal Analysis** report in markdown format based on the following extracted grant data and criteria assessment.
+
+## Extracted Grant Fields
+
+- **Title**: {{ extract_grant_sections.title | default('N/A') }}
+- **Principal Investigator**: {{ extract_grant_sections.pi_name | default('N/A') }}
+- **Institution**: {{ extract_grant_sections.institution | default('N/A') }}
+- **Funding Amount**: ${{ extract_grant_sections.funding_amount | default('N/A') }}
+- **Duration**: {{ extract_grant_sections.duration | default('N/A') }}
+
+### Research Objectives
+{% for objective in (extract_grant_sections.objectives or []) %}
+{{ loop.index }}. {{ objective }}
+{% endfor %}
+{% if not (extract_grant_sections.objectives or []) %}
+No objectives were extracted.
+{% endif %}
+
+### Methodology Summary
+{{ extract_grant_sections.methodology_summary | default('No methodology summary available.') }}
+
+### Budget Breakdown
+{% for item in (extract_grant_sections.budget_breakdown or []) %}
+- **{{ item.category | default('Unknown category') }}**: ${{ item.amount | default('N/A') }}
+{% endfor %}
+{% if not (extract_grant_sections.budget_breakdown or []) %}
+No budget breakdown was available.
+{% endif %}
+
+### Broader Impacts
+{{ extract_grant_sections.broader_impacts | default('No broader impacts statement available.') }}
+
+## Grant Criteria Check
+{% if check_grant %}
+- **Pass Rate**: {{ check_grant.pass_rate | default('N/A') }}
+- **Total Criteria**: {{ check_grant.total_items | default('N/A') }}
+- **Met**: {{ check_grant.passed | default('N/A') }}
+- **Not Met**: {{ check_grant.failed | default('N/A') }}
+
+### Criteria Met
+{% for item in (check_grant.passed_items or []) %}
+- [PASS] {{ item.requirement | default('Unknown criterion') }} (Category: {{ item.category | default('N/A') }})
+{% endfor %}
+
+### Criteria Not Met
+{% for item in (check_grant.failed_items or []) %}
+- [FAIL] {{ item.requirement | default('Unknown criterion') }} (Category: {{ item.category | default('N/A') }})
+{% endfor %}
+{% else %}
+No grant criteria check results available.
+{% endif %}
+
+## Instructions
+
+Using the data above, generate a grant proposal analysis with the following sections:
+
+1. **Executive Summary** -- Provide a 3-5 sentence overview of the proposal including the research area, requested funding, duration, and an overall assessment of the proposal's competitiveness (strong, competitive, needs revision, weak).
+
+2. **Research Significance and Innovation** -- Evaluate:
+   - Does the proposal address an important problem or knowledge gap?
+   - Is the approach novel or does it build meaningfully on existing work?
+   - What is the potential impact if the research succeeds?
+   - Rate significance as: Transformative / High / Moderate / Incremental
+
+3. **Objectives Assessment** -- For each research objective:
+   - Is it clearly stated and measurable?
+   - Is it achievable within the proposed timeline and budget?
+   - How does it connect to the overall research question?
+   - Are there dependencies between objectives that could create risk?
+
+4. **Methodology Evaluation** -- Assess the proposed methodology:
+   - Is the approach well-justified and appropriate for the objectives?
+   - Are potential challenges and contingency plans addressed?
+   - Is the level of detail sufficient for reviewers to assess feasibility?
+   - What are the main methodological risks?
+
+5. **Budget Analysis** -- Analyze the budget breakdown:
+   - Is the total request reasonable for the scope of work?
+   - Are the budget allocations proportionate and justifiable?
+   - Calculate the percentage breakdown by category
+   - Flag any categories that seem over- or under-funded
+   - Present a budget summary table with columns: Category, Amount, % of Total, Assessment (Appropriate/High/Low)
+
+6. **Broader Impacts Assessment** -- Evaluate the broader impacts statement:
+   - Does it go beyond the research itself to address societal benefit?
+   - Are the impacts concrete and measurable?
+   - Is there a clear plan for dissemination and outreach?
+
+7. **Criteria Compliance** -- Summarize the grant criteria check results. For each unmet criterion, explain its importance and suggest how the proposal could be revised to meet it.
+
+8. **Strengths** -- List the top 3-5 strengths of the proposal with brief explanations.
+
+9. **Weaknesses** -- List the top 3-5 weaknesses with specific, constructive suggestions for improvement.
+
+10. **Recommendations** -- Provide a prioritized list of 5-7 revisions that would most improve the proposal's chances of funding. Distinguish between critical revisions and recommended improvements.
+
+Format the output as clean markdown with headers, bullet points, and tables. Use the constructive tone typical of grant review panels.

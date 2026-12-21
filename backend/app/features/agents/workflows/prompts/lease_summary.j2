@@ -1,0 +1,81 @@
+Generate a **Comprehensive Lease Summary** in markdown format based on the following extracted lease terms, standard clauses check, and any prior flagged issues analysis.
+
+{% set lease = extract_lease_terms or {} %}
+{% set landlord = lease.landlord | default({}) if lease.landlord is mapping else {} %}
+{% set tenant = lease.tenant | default({}) if lease.tenant is mapping else {} %}
+
+## Extracted Lease Terms
+
+### Parties
+- **Landlord**: {{ landlord.name | default(lease.landlord | default('N/A')) }} ({{ landlord.address | default('N/A') }})
+- **Tenant**: {{ tenant.name | default(lease.tenant | default('N/A')) }} ({{ tenant.address | default('N/A') }})
+
+### Property
+- **Address**: {{ lease.property | default('N/A') }}
+
+### Financial Terms
+- **Monthly Rent**: ${{ lease.monthly_rent | default('N/A') }}
+- **Security Deposit**: ${{ lease.security_deposit | default('N/A') }}
+
+### Lease Duration
+- **Start Date**: {{ lease.term_start | default('N/A') }}
+- **End Date**: {{ lease.term_end | default('N/A') }}
+- **Renewal Terms**: {{ lease.renewal_terms | default('N/A') }}
+
+### Responsibilities and Conditions
+- **Maintenance**: {{ lease.maintenance_responsibilities | default('N/A') }}
+
+### Termination Clauses
+{% for clause in (lease.termination_clauses or []) %}
+- {{ clause }}
+{% endfor %}
+{% if not (lease.termination_clauses or []) %}
+No termination clauses were identified.
+{% endif %}
+
+## Standard Clauses Check
+{% if check_lease_clauses %}
+- **Pass Rate**: {{ check_lease_clauses.pass_rate | default('N/A') }}
+- **Passed**: {{ check_lease_clauses.passed | default('N/A') }} / {{ check_lease_clauses.total_items | default('N/A') }}
+
+### Clause Status
+{% for item in (check_lease_clauses.passed_items or []) %}
+- [PASS] {{ item.requirement | default('Unknown') }}
+{% endfor %}
+{% for item in (check_lease_clauses.failed_items or []) %}
+- [FAIL] {{ item.requirement | default('Unknown') }}
+{% endfor %}
+{% else %}
+No clauses check results available.
+{% endif %}
+
+## Prior Flagged Issues Analysis
+{% if generate_flagged_issues %}
+{{ generate_flagged_issues | default('No prior flagged issues analysis was generated.') }}
+{% else %}
+No prior flagged issues analysis was generated for this lease.
+{% endif %}
+
+## Instructions
+
+Using all of the data above, generate a final comprehensive lease summary with the following sections:
+
+1. **Executive Summary** -- Provide a 3-5 sentence overview of the lease including the property, parties, term, rent, and an overall assessment of the lease quality (e.g., standard, favorable to landlord, favorable to tenant, needs revision).
+
+2. **Key Terms at a Glance** -- Present a quick-reference markdown table with columns: Term, Value, Status (OK/Needs Review). Include: rent, deposit, start date, end date, renewal, maintenance, termination.
+
+3. **Financial Obligations** -- Detail all financial terms including rent, security deposit, and any mentioned fees or penalties. Calculate the total lease value (monthly rent x term length). Note the deposit-to-rent ratio.
+
+4. **Rights and Obligations Summary** -- Create two subsections:
+   - **Tenant Rights and Obligations**: What the tenant is entitled to and responsible for
+   - **Landlord Rights and Obligations**: What the landlord is entitled to and responsible for
+
+5. **Clause Compliance Summary** -- Summarize the standard clauses check results. For any missing clauses, briefly restate the risk and recommended addition. Reference the flagged issues analysis if available.
+
+6. **Strengths of This Lease** -- Highlight protective provisions and well-drafted sections that benefit both parties.
+
+7. **Areas of Concern** -- Consolidate all issues from the clauses check and flagged analysis into a prioritized list. For each concern, provide: the issue, who it affects, severity, and a one-sentence recommended fix.
+
+8. **Final Recommendations** -- Provide 5-7 actionable recommendations prioritized by importance. Distinguish between must-have amendments and nice-to-have improvements.
+
+Format the output as clean markdown with headers, bullet points, and tables. Use balanced language that considers both landlord and tenant perspectives.

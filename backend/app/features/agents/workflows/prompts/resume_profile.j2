@@ -1,0 +1,64 @@
+Generate a professional profile summary in markdown based on the following extracted resume sections.
+
+## Extracted Resume Data
+
+{% set resume = extract_resume_sections or {} %}
+
+### Contact Information
+{% set contact = resume.contact_info or {} %}
+- **Name**: {{ contact.full_name | default('N/A') }}
+- **Email**: {{ contact.email | default('N/A') }}
+- **Phone**: {{ contact.phone | default('N/A') }}
+- **Location**: {{ contact.location | default('N/A') }}
+- **LinkedIn**: {{ contact.linkedin | default('N/A') }}
+
+### Professional Summary
+{{ resume.professional_summary | default('No professional summary extracted.') }}
+
+### Work Experience
+{% for job in (resume.work_experience or []) %}
+**{{ job.title | default('Unknown Title') }}** at {{ job.company | default('Unknown Company') }}
+- Period: {{ job.start_date | default('N/A') }} - {{ job.end_date | default('Present') }}
+{% for resp in (job.responsibilities or []) %}
+  - {{ resp }}
+{% endfor %}
+{% endfor %}
+{% if not (resume.work_experience or []) %}
+No work experience extracted.
+{% endif %}
+
+### Education
+{% for edu in (resume.education or []) %}
+- **{{ edu.degree | default('N/A') }}** in {{ edu.field | default('N/A') }} from {{ edu.institution | default('N/A') }} ({{ edu.year | default('N/A') }})
+{% endfor %}
+{% if not (resume.education or []) %}
+No education records extracted.
+{% endif %}
+
+### Skills
+{% for skill in (resume.skills or []) %}
+- {{ skill }}
+{% endfor %}
+{% if not (resume.skills or []) %}
+No skills extracted.
+{% endif %}
+
+### Certifications
+{% for cert in (resume.certifications or []) %}
+- {{ cert.name | default(cert) }}{% if cert.issuer is defined %} ({{ cert.issuer }}){% endif %}
+{% endfor %}
+{% if not (resume.certifications or []) %}
+No certifications extracted.
+{% endif %}
+
+## Instructions
+
+Using the extracted resume data above, generate a polished professional profile summary in markdown with the following sections:
+
+1. **Profile Overview** - A compelling 3-4 sentence executive summary highlighting the candidate's core strengths, years of experience, and key differentiators.
+2. **Core Competencies** - A categorized list of technical and soft skills, grouped by domain.
+3. **Career Highlights** - 3-5 bullet points of the most impactful achievements from work experience.
+4. **Education & Credentials** - Formatted education and certifications.
+5. **Career Trajectory** - A brief analysis of the candidate's career progression and growth areas.
+
+Format the output as clean markdown with headers for each section. Use bold text for emphasis and bullet points for lists.

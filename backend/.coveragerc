@@ -1,0 +1,17 @@
+[run]
+source = app
+omit =
+    app/*/tests/*
+    app/**/tests/*
+    app/tests/*
+
+[report]
+fail_under = 100
+show_missing = true
+exclude_lines =
+    pragma: no cover
+    ^\s+\.\.\.$
+    if TYPE_CHECKING:
+    @abstractmethod
+    raise NotImplementedError
+    if __name__ == .__main__.:

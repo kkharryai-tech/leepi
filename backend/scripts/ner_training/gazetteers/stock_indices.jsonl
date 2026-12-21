@@ -1,0 +1,40 @@
+{"label": "stock_index", "pattern": "S&P 500"}
+{"label": "stock_index", "pattern": "S&P500"}
+{"label": "stock_index", "pattern": "Dow Jones"}
+{"label": "stock_index", "pattern": "DJIA"}
+{"label": "stock_index", "pattern": "Dow Jones Industrial Average"}
+{"label": "stock_index", "pattern": "NASDAQ Composite"}
+{"label": "stock_index", "pattern": "NASDAQ 100"}
+{"label": "stock_index", "pattern": "Nasdaq"}
+{"label": "stock_index", "pattern": "Russell 2000"}
+{"label": "stock_index", "pattern": "Russell 1000"}
+{"label": "stock_index", "pattern": "Russell 3000"}
+{"label": "stock_index", "pattern": "Wilshire 5000"}
+{"label": "stock_index", "pattern": "FTSE 100"}
+{"label": "stock_index", "pattern": "FTSE 250"}
+{"label": "stock_index", "pattern": "FTSE All-Share"}
+{"label": "stock_index", "pattern": "DAX"}
+{"label": "stock_index", "pattern": "DAX 40"}
+{"label": "stock_index", "pattern": "CAC 40"}
+{"label": "stock_index", "pattern": "Euro Stoxx 50"}
+{"label": "stock_index", "pattern": "Nikkei 225"}
+{"label": "stock_index", "pattern": "Nikkei"}
+{"label": "stock_index", "pattern": "TOPIX"}
+{"label": "stock_index", "pattern": "Hang Seng"}
+{"label": "stock_index", "pattern": "Hang Seng Index"}
+{"label": "stock_index", "pattern": "HSI"}
+{"label": "stock_index", "pattern": "Shanghai Composite"}
+{"label": "stock_index", "pattern": "SSE Composite"}
+{"label": "stock_index", "pattern": "Sensex"}
+{"label": "stock_index", "pattern": "BSE Sensex"}
+{"label": "stock_index", "pattern": "Nifty 50"}
+{"label": "stock_index", "pattern": "Nifty"}
+{"label": "stock_index", "pattern": "KOSPI"}
+{"label": "stock_index", "pattern": "TAIEX"}
+{"label": "stock_index", "pattern": "ASX 200"}
+{"label": "stock_index", "pattern": "S&P/ASX 200"}
+{"label": "stock_index", "pattern": "MSCI World"}
+{"label": "stock_index", "pattern": "MSCI Emerging Markets"}
+{"label": "stock_index", "pattern": "MSCI EAFE"}
+{"label": "stock_index", "pattern": "VIX"}
+{"label": "stock_index", "pattern": "CBOE Volatility Index"}

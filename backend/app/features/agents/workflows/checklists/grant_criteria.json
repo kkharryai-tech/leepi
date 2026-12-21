@@ -1,0 +1,16 @@
+{
+  "name": "Grant Proposal Evaluation Criteria",
+  "items": [
+    {"requirement": "Objectives clearly stated and measurable", "category": "objectives"},
+    {"requirement": "Significance and innovation adequately described", "category": "significance"},
+    {"requirement": "Methodology sound and well-described", "category": "methodology"},
+    {"requirement": "Research plan feasible within proposed timeline", "category": "feasibility"},
+    {"requirement": "Budget justified and aligned with activities", "category": "budget"},
+    {"requirement": "Timeline realistic with clear milestones", "category": "timeline"},
+    {"requirement": "Principal investigator qualifications demonstrated", "category": "team"},
+    {"requirement": "Team expertise covers all required areas", "category": "team"},
+    {"requirement": "Broader impacts addressed", "category": "impact"},
+    {"requirement": "Data management plan included", "category": "compliance"},
+    {"requirement": "Human subjects or animal use protocols addressed if applicable", "category": "compliance"}
+  ]
+}

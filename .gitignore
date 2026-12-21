@@ -1,0 +1,144 @@
+# Benchmark/test results (generated outputs)
+results/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+venv/
+ENV/
+env/
+.venv/
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Build outputs
+frontend/dist/
+*.local
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+set_railway_vars.sh
+verify_railway_env.sh
+*_railway_*.sh
+
+# Data and databases
+data/
+!frontend/src/data/
+vector_db/
+*.db
+chat_history.db
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Model cache
+models_cache/
+.cache/
+
+# Local database files
+backend/chroma_db/
+backend/qdrant_data/
+backend/uploads/
+backend/.coverage
+backend/models/
+frontend/test-results/
+frontend/playwright-report/
+!frontend/test-results/
+!frontend/src/lib/
+.vercel
+.env*.local
+
+# NER model packages (hosted on HuggingFace, not tracked in git)
+
+# SetFit Trained Model (deployment — tracked via Git LFS for model.safetensors)
+!backend/models/doc_classifier/
+!backend/models/doc_classifier/**
+
+# Query Router classifier (25KB sklearn pickle — NOT LFS)
+!backend/models/query_router/
+!backend/models/query_router/**
+.env.production
+
+# All generated reports (benchmarks, E2E, load, screenshots, design, misc)
+reports/
+
+# Legacy patterns (pre-reorganization)
+report_*.json
+report_*.txt
+*_report_*.html
+*_report_*.json
+*_benchmark_*.html
+*_benchmark_*.json
+*_per_sample_*.csv
+*_perquery_*.csv
+ragas_chunks_detail_*.jsonl
+
+# Design mockups
+leepi-*.html
+
+# Benchmark test docs (downloaded via download_docs.sh)
+backend/scripts/test_benchmark_docs/**/*.pdf
+backend/scripts/test_benchmark_docs/**/*.htm
+
+# macOS resource forks
+._*
+
+# Accidental files
+-f1
+
+# Large local-only dirs
+models/
+!backend/models/
+checkpoints/
+packages/
+training_cache/
+backend/scripts/training_cache/
+
+# Benchmark result snapshots (not source code)
+backend/scripts/faithfulness_ab_*.json
+backend/scripts/ragas_checkpoint_prod.json
+backend/scripts/squad_checkpoint.json
+backend/scripts/benchmark_data/
+
+# Never commit any env file (public snapshot)
+.env*
+**/.env*
+!**/*.example

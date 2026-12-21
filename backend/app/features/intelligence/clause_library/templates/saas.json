@@ -1,0 +1,68 @@
+{
+    "templates": [
+        {
+            "name": "SLA Uptime Guarantee",
+            "category": "sla",
+            "standard_text": "Provider guarantees 99.9% uptime measured monthly, excluding scheduled maintenance windows communicated at least 72 hours in advance.",
+            "risk_level_if_deviated": "high",
+            "guidance": "Review uptime guarantee carefully. Below 99.9% may impact customer SLAs. Negotiate credits for downtime.",
+            "is_required": true
+        },
+        {
+            "name": "Liability Cap",
+            "category": "liability",
+            "standard_text": "Total aggregate liability shall not exceed the fees paid by Customer in the twelve (12) months preceding the claim.",
+            "risk_level_if_deviated": "high",
+            "guidance": "Unlimited liability is unacceptable. Negotiate cap to 12 months of fees maximum.",
+            "is_required": true
+        },
+        {
+            "name": "Data Protection Standards",
+            "category": "data_protection",
+            "standard_text": "Provider shall implement and maintain appropriate technical and organizational measures to protect Customer Data, including encryption at rest (AES-256) and in transit (TLS 1.2+).",
+            "risk_level_if_deviated": "high",
+            "guidance": "Ensure SOC 2 Type II compliance and encryption standards are explicitly stated.",
+            "is_required": true
+        },
+        {
+            "name": "Termination for Convenience",
+            "category": "termination",
+            "standard_text": "Either party may terminate this Agreement for convenience upon thirty (30) days prior written notice to the other party.",
+            "risk_level_if_deviated": "medium",
+            "guidance": "30 days is standard. Shorter notice periods may create operational challenges.",
+            "is_required": false
+        },
+        {
+            "name": "IP Rights Retention",
+            "category": "ip_assignment",
+            "standard_text": "Customer retains all right, title, and interest in and to Customer Data. Provider retains all right, title, and interest in and to the Service.",
+            "risk_level_if_deviated": "high",
+            "guidance": "Never assign IP rights to provider. Ensure clear data ownership.",
+            "is_required": true
+        },
+        {
+            "name": "Confidentiality Obligations",
+            "category": "confidentiality",
+            "standard_text": "Each party agrees to keep confidential all non-public information disclosed by the other party and to use such information only for purposes of this Agreement.",
+            "risk_level_if_deviated": "medium",
+            "guidance": "Standard mutual confidentiality is expected. Check for perpetuity clauses.",
+            "is_required": true
+        },
+        {
+            "name": "Payment Terms",
+            "category": "payment",
+            "standard_text": "Customer shall pay all invoices within thirty (30) days of invoice date. Late payments shall accrue interest at 1.5% per month or the maximum rate permitted by law.",
+            "risk_level_if_deviated": "low",
+            "guidance": "Net-30 is standard. Negotiate for Net-45 or Net-60 if needed.",
+            "is_required": false
+        },
+        {
+            "name": "Warranty Disclaimer",
+            "category": "warranty",
+            "standard_text": "Provider warrants that the Service will perform substantially in accordance with the Documentation. EXCEPT AS EXPRESSLY PROVIDED HEREIN, PROVIDER DISCLAIMS ALL OTHER WARRANTIES.",
+            "risk_level_if_deviated": "medium",
+            "guidance": "Functional warranty is expected. Full disclaimer may indicate quality concerns.",
+            "is_required": false
+        }
+    ]
+}

@@ -1,0 +1,50 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "KeyFacts",
+  "description": "Key facts and study points extracted from educational materials for review and memorization",
+  "type": "object",
+  "properties": {
+    "facts": {
+      "type": "array",
+      "description": "List of key facts extracted from the source material",
+      "items": {
+        "type": "object",
+        "description": "A single fact or study point",
+        "properties": {
+          "statement": {
+            "type": "string",
+            "description": "The factual statement or key point to remember"
+          },
+          "topic": {
+            "type": "string",
+            "description": "Topic or category this fact belongs to"
+          },
+          "difficulty": {
+            "type": "string",
+            "description": "Difficulty level for this fact (e.g., 'basic', 'intermediate', 'advanced')"
+          },
+          "source_page": {
+            "type": "string",
+            "description": "Page number or section reference where this fact appears in the source material"
+          }
+        },
+        "required": ["statement", "topic", "difficulty", "source_page"],
+        "additionalProperties": false
+      }
+    },
+    "subject": {
+      "type": "string",
+      "description": "Academic subject or course name the facts relate to"
+    },
+    "total_facts": {
+      "type": "integer",
+      "description": "Total number of facts extracted"
+    }
+  },
+  "required": [
+    "facts",
+    "subject",
+    "total_facts"
+  ],
+  "additionalProperties": false
+}
